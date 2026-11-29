@@ -103,7 +103,7 @@
       <section class="deck" id="deck" aria-roledescription="carousel" aria-label="What's new">
         <div class="deck__track">
 
-          <article class="deck__slide is-on" data-deck="club" data-sec="club">
+          <article class="deck__slide is-on" data-deck="club">
             <img class="deck__art" src="assets/img/hero_stickers.webp" alt="Sticker Club stickers, fanned out" style="object-position: center 20%;" fetchpriority="high" />
             <div class="hero__panel">
               <span class="hero__flag">MONTHLY · MAILED TO YOU</span>
@@ -118,7 +118,7 @@
             </div>
           </article>
 
-          <article class="deck__slide" data-deck="shop" data-sec="shop" data-shop-slide>
+          <article class="deck__slide" data-deck="shop" data-shop-slide>
             <div class="deck__mosaic deck__mosaic--shop" data-shop-mosaic aria-hidden="true">
               <img src="assets/img/drop/sticker-cate.webp" alt="" loading="lazy" />
               <img src="assets/img/drop/card-lace.webp" alt="" loading="lazy" />
@@ -138,7 +138,7 @@
             </div>
           </article>
 
-          <article class="deck__slide" data-deck="watch" data-sec="anim">
+          <article class="deck__slide" data-deck="watch">
             <div class="deck__mosaic deck__mosaic--yt" aria-hidden="true">
               <img data-yt-img data-yt-index="0" data-big alt="" loading="lazy" />
               <img data-yt-img data-yt-index="1" data-big alt="" loading="lazy" />
@@ -154,7 +154,7 @@
             </div>
           </article>
 
-          <article class="deck__slide" data-deck="comms" data-sec="comms">
+          <article class="deck__slide" data-deck="comms">
             <div class="deck__mosaic deck__mosaic--comms" aria-hidden="true">
               <img src="assets/img/comms/fullbody.webp" alt="" loading="lazy" />
               <img src="assets/img/comms/icon.webp" alt="" loading="lazy" />
@@ -194,23 +194,23 @@
            the live shop, the club's from the newest pack, the animations' from
            the newest video. -->
       <nav class="doors" aria-label="Start here">
-        <a class="door" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener" data-shop-door data-sec="shop">
+        <a class="door" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener" data-shop-door>
           <span class="door__pic"><img src="assets/img/drop/sticker-cate.webp" alt="" loading="lazy" width="240" height="240" /></span>
           <span class="door__txt"><b class="door__title">THE <span>SHOP</span></b><span class="door__foot"><span data-shop-from></span><span class="door__go">GO →</span></span></span>
         </a>
-        <a class="door" href="stickerclub" data-sec="club">
+        <a class="door" href="stickerclub">
           <span class="door__pic"><img data-club-img="0" alt="" /></span>
           <span class="door__txt"><b class="door__title">STICKER <span>CLUB</span></b><span class="door__foot"><span class="tag">$15/MO</span><span class="door__go">GO →</span></span></span>
         </a>
-        <a class="door" href="#watch" data-sec="anim">
+        <a class="door" href="#watch">
           <span class="door__pic"><img data-yt-img alt="" /></span>
           <span class="door__txt"><b class="door__title">THE <span>ANIMATIONS</span></b><span class="door__foot"><span>FREE</span><span class="door__go">WATCH →</span></span></span>
         </a>
-        <a class="door" href="https://vgen.co/jiansketch" target="_blank" rel="noopener" data-sec="comms">
+        <a class="door" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">
           <span class="door__pic"><img src="assets/img/comms/icon.webp" alt="" loading="lazy" width="240" height="288" /></span>
           <span class="door__txt"><b class="door__title">GET <span>DRAWN</span></b><span class="door__foot"><span class="tag">FROM $30</span><span class="door__go">GO →</span></span></span>
         </a>
-        <a class="door" href="free" data-sec="free">
+        <a class="door" href="free">
           <span class="door__pic"><img src="assets/img/thumbs/sketch.webp" alt="" loading="lazy" width="240" height="240" /></span>
           <span class="door__txt"><b class="door__title">FREE <span>STUFF</span></b><span class="door__foot"><span class="tag">$0</span><span class="door__go">GO →</span></span></span>
         </a>
@@ -224,8 +224,8 @@
            a sale runs, nothing sold out, always whole rows. If the shop can't
            be reached, the button below is all that shows. Nothing to update by
            hand here, ever. -->
-      <section class="secband shelfsec" id="shop" data-sec="shop" data-shelf aria-label="The shop">
-        <div class="tooth">
+      <section class="shelfsec" id="shop" data-shelf aria-label="The shop">
+        <div class="tooth tooth--h2">
           <div class="tooth__tab">THE <span class="accent">SHOP</span></div>
           <div class="tooth__bar"><span class="tooth__note">STRAIGHT FROM THE STORE · NEWEST FIRST · PICK A SHELF</span></div>
         </div>
@@ -244,7 +244,7 @@
            while the newest pack is this month's. The perks are the live Patreon
            tier's own words, read Nov 29 2026. Suggestive pack pictures hide when
            a visitor turns SUGGESTIVE off; a clean pack shows instead. -->
-      <section class="clubband" id="club" data-sec="club" aria-label="The Sticker Club">
+      <section class="clubband" id="club" aria-label="The Sticker Club">
         <div class="clubband__copy">
           <span class="clubband__flag">MONTHLY · MAILED TO YOU</span>
           <h2 class="clubband__title">THE STICKER<br />CLUB</h2>
@@ -273,8 +273,8 @@
            its Deadlock animations were the biggest thing he had going. The
            tiles are the newest regular videos from data/youtube.js
            (tools/update_youtube.py, refreshed with the x post). -->
-      <section class="secband" id="watch" data-sec="anim" aria-label="The animations">
-      <div class="tooth">
+      <section class="watchsec" id="watch" aria-label="The animations">
+      <div class="tooth tooth--h2">
         <div class="tooth__tab">THE <span class="accent">ANIMATIONS</span></div>
         <div class="tooth__bar"><span class="tooth__note">THE DEADLOCK HEROES, DRAWN AND TALKING · NEWEST FIRST</span></div>
       </div>
@@ -295,7 +295,7 @@
            when SUGGESTIVE is off; the Christmas pinup chip hides itself after
            its Dec 6 order cutoff, the sale chip after the sale. If the VGen
            roster changes, change this AND commissions.html. -->
-      <section class="commsad" data-sec="comms">
+      <section class="commsad">
         <span class="commsad__flag" data-slots-flag>COMMISSIONS OPEN ON VGEN</span><span class="commsad__deal" data-until="2026-12-01T04:59:00Z">15% OFF EVERY CARD THROUGH NOV 30</span>
         <h2 class="commsad__title">GET YOUR CHARACTER<br /><span>DRAWN</span></h2>
         <p class="commsad__blurb">You approve the sketch before I render. Files at print size.</p>
@@ -330,7 +330,7 @@
         </div>
       </section>
 
-      <div class="tooth">
+      <div class="tooth tooth--h2">
         <div class="tooth__tab">FANART <span class="accent">·</span> FROM THE COOL KIDS</div>
         <div class="tooth__bar"><span class="tooth__note">BY YOU · CLICK A FRAME</span></div>
       </div>

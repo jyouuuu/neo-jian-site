@@ -4144,52 +4144,38 @@ html:not(.dark) .tier--club .tier__kick, html:not(.dark) .tier--club .tier__name
 @media (max-width: 560px) { .price-grid--four { grid-template-columns: minmax(0, 1fr); } }
 
 /* ==========================================================================
-   SITE 4.1 "COLOR CODED"
-   (Nov 29 2026, Justin, on 4.0: "too much dead space in the sticker club
-   panel and slide shows i liked how everything had personality in the big
-   slide bring back the colorfulness" and "all the blue and white are reading
-   the same, color coordinate the different secrtions to break thigns up and
-   make it easer to read")
+   SITE 4.2 "ONE ACCENT"
+   (Nov 29 2026, Justin on 4.1's five section colors: "too many colors
+   establish a visual hierachy and look up how good sites are formated")
 
-   * THE DECK is full bleed art again, the way he liked it: his sticker
-     collage behind the club slide; the newest products, the newest animation
-     and his commission pieces behind the others. A .deck__mosaic lays whole
-     pictures edge to edge (never one picture stretched to 2,300px), and the
-     copy sits on the old scrim.
-   * EVERY SECTION HAS ITS OWN COLOR, the same in both themes, on its door,
-     its slide, its band, its buttons and its hover edges:
-         SHOP orange · STICKER CLUB pink · ANIMATIONS violet
-         COMMISSIONS VGen lime (his Sep 4 call: lime is VGen's) · FREE cyan
-     A section carries data-sec; inside it --hue is the fill, --hue-ink the
-     same color dark enough to read as words on a light page, --hue-tint the
-     band behind it. Yellow is still only for prices. The site accent (sky by
-     day, magenta at night) stays on the plain parts: the nav, ENTER THE WALL.
-   * THE CLUB BAND lost its empty space: tighter, with a 2 x 2 grid of the
-     newest packs instead of one big picture over a strip.
+   What the reading and the reference sites said:
+     * rank things by size, contrast and space: the most important thing is
+       the biggest and has the most room around it
+     * about 60% neutral, 30% a second neutral for blocks, 10% ONE accent,
+       and the accent goes on what you press; spending it everywhere is the
+       usual mistake (the 60 30 10 guides, Wix, Dribbble)
+     * sites with loud art keep everything else quiet: Devolver Digital is
+       black with one red and the color comes from the art tiles; Loish is
+       one full screen painting beside a neutral rail; Aggro Crab is grey and
+       black with one yellow button
+   So 4.2:
+     1. ONE ACCENT per theme (magenta at night, sky by day: his calls), only
+        on what you press: primary buttons, SHOP in the rail, the current
+        page, the active tab, hover edges. Yellow stays price only (SALE
+        flags too). No other hues anywhere.
+     2. HIERARCHY BY SIZE: deck title > band titles > section titles > cards
+        > body. Section titles (.tooth--h2) are one neutral color; a page's
+        own title (the first masthead on the inner pages) keeps its accent
+        word, the one brand moment per page.
+     3. RHYTHM BY SURFACE, not hue: neutral sections, ONE accent band (the
+        Sticker Club, the subscription) and ONE black band (commissions).
+     4. ONE OBVIOUS PRESS per view: secondary buttons on dark art are
+        outlines, not white blocks.
+   Kept from 4.1: the full bleed deck (his "personality in the big slide"),
+   the mosaics, the club band's pack grid.
    ========================================================================== */
-:root {
-  --c-shop: #ff8a1f;  --c-shop-ink: #b94a00;
-  --c-club: #ff2ea6;  --c-club-ink: #c4006f;
-  --c-anim: #9b6bff;  --c-anim-ink: #5b2fd6;
-  --c-comms: #c8f000; --c-comms-ink: #4f6600;
-  --c-free: #3fd8e8;  --c-free-ink: #00798a;
-}
-html.dark {
-  --c-shop-ink: #ff8a1f; --c-club-ink: #ff2ea6; --c-anim-ink: #b597ff;
-  --c-comms-ink: #c8f000; --c-free-ink: #3fd8e8;
-}
-[data-sec="shop"]  { --hue: var(--c-shop);  --hue-ink: var(--c-shop-ink);  --hue-tint: #fff0e1; }
-[data-sec="club"]  { --hue: var(--c-club);  --hue-ink: var(--c-club-ink);  --hue-tint: #ffe8f4; }
-[data-sec="anim"]  { --hue: var(--c-anim);  --hue-ink: var(--c-anim-ink);  --hue-tint: #efe9ff; }
-[data-sec="comms"] { --hue: var(--c-comms); --hue-ink: var(--c-comms-ink); --hue-tint: #f4fbd6; }
-[data-sec="free"]  { --hue: var(--c-free);  --hue-ink: var(--c-free-ink);  --hue-tint: #e2fafc; }
-html.dark [data-sec="shop"]  { --hue-tint: #170c02; }
-html.dark [data-sec="club"]  { --hue-tint: #1a0510; }
-html.dark [data-sec="anim"]  { --hue-tint: #100a21; }
-html.dark [data-sec="comms"] { --hue-tint: #0d1100; }
-html.dark [data-sec="free"]  { --hue-tint: #021316; }
 
-/* ---- THE DECK: full bleed again, a color per slide ------------------------- */
+/* ---- THE DECK: full bleed art, one accent ---------------------------------- */
 .deck__mosaic {
   position: absolute;
   inset: 0;
@@ -4214,8 +4200,6 @@ html.dark [data-sec="free"]  { --hue-tint: #021316; }
 .deck__slide .hero__title { text-transform: uppercase; }
 .deck__slide .hero__title.is-long { font-size: clamp(40px, 5vw, 92px); line-height: 0.92; }
 .deck__slide .hero__panel { max-width: min(760px, 64%); }
-html body .deck__slide[data-sec] .hero__title span { color: var(--hue); }
-html body .deck__slide[data-sec] .hero__flag::before { background: var(--hue); }
 .deck__slide .hero__flag em {
   font-style: normal;
   margin-left: 10px;
@@ -4234,71 +4218,43 @@ html body .deck__slide[data-sec] .hero__flag::before { background: var(--hue); }
   color: var(--tag);
 }
 .deck__slide .hero__note b { color: #fff; }
-html body .deck__tab[data-deck-to="0"] { --hue: var(--c-club); }
-html body .deck__tab[data-deck-to="1"] { --hue: var(--c-shop); }
-html body .deck__tab[data-deck-to="2"] { --hue: var(--c-anim); }
-html body .deck__tab[data-deck-to="3"] { --hue: var(--c-comms); }
-html body .deck__tab.is-on { box-shadow: inset 0 -5px 0 var(--hue); color: #fff; }
-html body .deck__tab.is-on b, html body .deck__tab:hover b { color: var(--hue); }
-.deck:has(.deck__slide.is-on[data-sec="club"]) .deck__bar { background: var(--c-club); }
-.deck:has(.deck__slide.is-on[data-sec="shop"]) .deck__bar { background: var(--c-shop); }
-.deck:has(.deck__slide.is-on[data-sec="anim"]) .deck__bar { background: var(--c-anim); }
-.deck:has(.deck__slide.is-on[data-sec="comms"]) .deck__bar { background: var(--c-comms); }
+/* the second button on a slide is an outline: one obvious press per slide */
+html body .deck__slide .hero__cta .btn--zzz:not(.btn--zzz--pink) { background: transparent; color: #fff; border: 2px solid #fff; box-shadow: none; }
+html body .deck__slide .hero__cta .btn--zzz:not(.btn--zzz--pink):hover { background: #fff; color: #000; }
 @media (max-width: 1000px) {
   .deck__slide .hero__panel { max-width: none; }
   .deck__slide .hero__title.is-long { font-size: clamp(34px, 8.8vw, 56px); }
 }
 
-/* ---- THE DOORS: each one wears its section's color ------------------------- */
-html body .door[data-sec] { background: var(--hue); color: #000; border-color: #000; }
-html body .door[data-sec]:hover { color: #000; }
-html body .door[data-sec] .door__title span, html body .door[data-sec] .door__go { color: #000; }
-html body .door[data-sec] .door__pic { border-color: #000; background: #fff; }
-html body .door[data-sec] .door__foot { color: #000; }
-@media (hover: hover) { html body .door[data-sec]:hover { box-shadow: 8px 9px 0 var(--shadow); } }
+/* ---- THE DOORS: quiet cards; the art and the price chips carry them -------- */
+html body .door .door__title span { color: inherit; }
+html body .door .door__go { color: var(--ink-dim); }
+.door { box-shadow: 4px 4px 0 var(--shadow); }
 
-/* ---- SECTION BANDS: a tint edge to edge, a rule in the section's color ----- */
-.secband {
-  position: relative;
-  margin: var(--sec) calc(-1 * var(--gut)) 0;
-  padding: 2px var(--gut) clamp(34px, 3.2vw, 54px);
-  background: var(--hue-tint);
-  border-top: 6px solid var(--hue);
-}
-.secband > .tooth:first-child { margin-top: 30px; }
-.secband + .secband, .secband + .clubband, .clubband + .secband, .secband + .commsad { margin-top: 0; }
+/* ---- SECTION TITLES (h2): one neutral color, one size, under the deck's ----- */
+.tooth--h2 { margin-top: var(--sec); }
+html body .tooth.tooth--h2 .tooth__tab { font-size: clamp(34px, 3.6vw, 60px); line-height: 0.95; }   /* .tooth.x outranks html.dark .tooth .tooth__tab */
+html body .tooth.tooth--h2 .tooth__tab .accent { color: inherit; }
 
-/* ---- inside a section: words, buttons, chips, flags and edges in its color - */
-html body [data-sec] .tooth .tooth__tab .accent { color: var(--hue-ink); }
-html body [data-sec] .tooth .tooth__bar { border-top-color: var(--hue); }
-html body [data-sec] .btn--zzz--pink { background: var(--hue); color: #000; }
-html body [data-sec] .btn--zzz--pink:hover { background: #fff; color: #000; }
-html body [data-sec] .btn.price-card__order { background: var(--hue); color: #000; }
-html body [data-sec] .btn.price-card__order:hover { background: var(--ink); color: var(--paper); }
-html body [data-sec] .price-card__tag { background: var(--hue); color: #000; }
-html body [data-sec] .chip-btn[aria-pressed="true"] { background: var(--hue); color: #000; box-shadow: 3px 3px 0 var(--shadow); }
-html body [data-sec] .vtile__media::after { background-color: var(--hue); }
-html body [data-sec] .vtile.is-new .vtile__kick::before { background: var(--hue); }
-html body [data-sec] .tier__perks li::before { background: var(--hue); }
-html body [data-sec] .tier__name span, html body [data-sec] .pack__month, html body [data-sec] .howto li::before { color: var(--hue-ink); }
-html body [data-sec] .tier--club { box-shadow: 8px 8px 0 var(--hue); }
-html body [data-sec] .tier--club .tier__kick, html body [data-sec] .tier--club .tier__name span { color: var(--hue); }
-html body [data-sec] .pack.is-latest::before { background: var(--hue); }
-html body [data-sec] .free-card .btn { background: var(--hue); color: #000; }
-@media (hover: hover) {
-  html body [data-sec] .drop-tile:hover, html body [data-sec] .vtile:hover, html body [data-sec] .pack:hover,
-  html body [data-sec] .tier:hover, html body [data-sec] .price-card:hover, html body [data-sec] .bundle:hover,
-  html body [data-sec] .comms-promo__item:hover { box-shadow: 8px 9px 0 var(--hue); }
-  html body [data-sec] .chip-btn:hover { box-shadow: 4px 5px 0 var(--hue); }
-}
-/* SALE is red, like a sale sticker */
-.drop-tile__flag { background: #e6402e; color: #fff; }
+/* ---- quiet parts that were wearing the accent ------------------------------ */
+html body .chip-btn[aria-pressed="true"] { box-shadow: 3px 3px 0 var(--ink-dim); }
+.drop-tile__flag { background: var(--tag); color: #111; }
+html body .vtile.is-new .vtile__kick::before { background: var(--ink); color: var(--paper); }
+html body .pack__month { color: var(--ink); }
+html body .pack.is-latest::before { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+html body .howto li::before { color: var(--ink); }
+html body .tier__name span { color: inherit; }
+html body .tier--club .tier__name span, html body .tier--club .tier__kick { color: var(--pink); }
+html body .rail .rail-club { background: var(--panel); color: var(--ink); }
+html body .rail .rail-club:hover, html body .rail .rail-club:focus { color: var(--ink); }
+.rail-club__pic { border-color: var(--ink); }
 
-/* ---- THE CLUB BAND: pink in both themes, tighter, packs in a grid ---------- */
-html body .clubband { background: var(--hue, var(--c-club)); padding-top: clamp(30px, 3vw, 54px); padding-bottom: clamp(30px, 3vw, 54px); gap: clamp(24px, 3.4vw, 64px); }
+/* ---- THE CLUB BAND: the one band in the accent ----------------------------- */
+html body .clubband { background: var(--pink); padding-top: clamp(30px, 3vw, 54px); padding-bottom: clamp(30px, 3vw, 54px); gap: clamp(24px, 3.4vw, 64px); }
 .clubband__title { font-size: clamp(50px, 5.6vw, 112px); margin: 12px 0 14px; }
 .clubband__perks { margin-bottom: 20px; }
 .packgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(100%, 470px); }
+.packgrid[hidden] { display: none !important; }
 .packgrid a {
   position: relative;
   display: block;
@@ -4317,29 +4273,11 @@ html body .clubband { background: var(--hue, var(--c-club)); padding-top: clamp(
 .packgrid img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .packgrid a.is-fit img { object-fit: contain; }
 @media (hover: hover) { .packgrid a:hover { transform: rotate(0deg) translateY(-5px); box-shadow: 9px 10px 0 #000; color: #fff; } }
+@media (hover: none) { .packgrid a:hover { transform: rotate(var(--r, -1.5deg)); } }
 .clubband--hero .clubpack { width: min(100%, 400px); }
 
-/* ---- THE COMMISSIONS BAND: the black slab, in VGen lime -------------------- */
-html body .commsad[data-sec] .commsad__title span { color: var(--hue); }
-html body .commsad[data-sec] .commsad__flag:not(.is-full) { background: var(--hue); color: #000; }
-html body .commsad[data-sec] .spicy-row__label { color: var(--hue); }
-html body .commsad[data-sec] { border-top: 6px solid var(--hue); }
-html.dark body .commsad[data-sec] { box-shadow: none; }   /* the old magenta offset under the band */
-
-/* ---- THE RAIL AND THE DOCK speak the same colors --------------------------- */
-html body .rail .nav-btn.nav-btn--shop { background: var(--c-shop); color: #000; }
-html body .rail .nav-btn.nav-btn--shop:hover { background: var(--ink); color: var(--paper); }
-html body .rail .nav-btn.nav-btn--comms:not(.is-full) { background: var(--c-comms); color: #000; border-color: var(--ink); }
-html body .rail .nav-btn.nav-btn--comms:not(.is-full):hover { background: var(--ink); color: var(--paper); }
-html body .rail .rail-club { background: var(--c-club); }
-html body .rail .nav-btn.nav-btn--club.is-here { color: var(--c-club-ink); border-left-color: var(--c-club); }
-html body .dock a.dock--shop { background: var(--c-shop); color: #000; }
-html body .dock a.dock--club { background: var(--c-club); color: #000; }
-html body .dock a:nth-child(2) { background: var(--c-comms); color: #000; }   /* classless link: outranks the site link colors */
-html body .dock a:active { background: #fff; color: #000; }
-@media (hover: none) { .packgrid a:hover { transform: rotate(var(--r, -1.5deg)); } }
-/* 4.1 leftovers in the plain accent: the club page's last line, the commissions badge, buttons that name a section */
-html body [data-sec] .club-cta__line span { color: var(--hue); }
-html body [data-sec] .burst { background: var(--hue); color: #000; }
-html body a.btn[data-sec] { background: var(--hue); color: #000; }
-html body a.btn[data-sec]:hover { background: var(--ink); color: var(--paper); }
+/* ---- THE COMMISSIONS BAND: the one black band; the accent only on its press - */
+html body .commsad .commsad__title span { color: inherit; }
+html.dark body .commsad { box-shadow: none; }        /* the old magenta offset under the band */
+html body .commsad .btn--zzz:not(.btn--zzz--pink) { background: transparent; color: #fff; border: 2px solid #fff; box-shadow: none; }
+html body .commsad .btn--zzz:not(.btn--zzz--pink):hover { background: #fff; color: #000; }

@@ -57,6 +57,12 @@ typed into the HTML had gone stale, so 4.0 reads them from where they live:
   sets `data-sec="shop|club|anim|comms|free"`; CSS gives it `--hue` (fill), `--hue-ink` (words on a light
   page) and `--hue-tint` (its band). Doors, slides, bands, buttons, the rail's SHOP / COMMS OPEN / club
   card and the phone dock all follow it. Yellow stays price only.
+- **4.2, the same evening** (his note on 4.1: "too many colors establish a visual hierachy and look up how
+  good sites are formated"): the five section colors are gone. ONE accent per theme (magenta at night, sky
+  by day) and only on what you press; yellow for prices; everything else neutral. Hierarchy by size: deck
+  title > band titles > section titles (`.tooth--h2`, one neutral color) > cards > body. Rhythm by surface:
+  neutral sections, one accent band (the Sticker Club) and one black band (commissions). Second buttons
+  on dark art are outlines. The full bleed deck, its mosaics and the club band's pack grid stay.
 - **Still typed by hand** (re-read the live source before changing): the commission cards on `home` and
   `commissions` (VGen roster), the club tiers and perks on `stickerclub` and the club band (Patreon tiers).
 
