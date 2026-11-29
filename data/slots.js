@@ -15,7 +15,14 @@
 //  is always the 1st of the coming month and the page works it out itself —
 //  it can't sit there advertising a date that's already gone by.
 // ===========================================================================
+//  (Nov 29 2026, site 4.0) count: false = the site just says COMMISSIONS OPEN,
+//  no "2 of 5 left". This file had said 3 taken since Aug 14, while VGen took
+//  the slot limits off most cards on Nov 24, so the count had stopped being
+//  true. Set count: true again if you go back to a fixed number of slots a
+//  month; taken = total still flips every COMMS button to FULL either way.
+// ===========================================================================
 window.JIAN_SLOTS = {
   taken: 3,
   total: 5,
+  count: false,
 };

@@ -16,10 +16,41 @@ Static site: plain HTML/CSS/JS, no build step, no dependencies. Fast everywhere.
 
 | file        | what it is                                                        |
 | ----------- | ----------------------------------------------------------------- |
-| `index.html`| landing — banner, mini teaser wall, big links                     |
+| `index.html`| the red 18+ gate (keep it as it is)                               |
+| `home` | the deck, five doors, the live shop, the club band, the animations, commissions, fanart |
+| `stickerclub` | **THE STICKER CLUB** — the newest pack, the three Patreon tiers, past packs (site 4.0) |
+| `commissions` | the VGen roster, card for card, plus extras and how it works |
 | `art`  | **THE WALL** — the whole archive as interactive musical tiles     |
 | `free` | free books / sketchbooks / icon packs                             |
 | `about`| bio, contact, socials, webring                                    |
+| `blog` | dated posts (linked from the footer since 4.0)                    |
+
+## Site 4.0: the site reads the real world (Nov 29 2026)
+
+Justin: "check jiansketch.com, what can be made better, overhaul the site to look better and have more
+usability and more advertisement for other things like the sticker club". Every list that used to be
+typed into the HTML had gone stale, so 4.0 reads them from where they live:
+
+- **The shop** (`home`, the deck's JUST IN slide, the SHOP door, the ticker): `assets/js/live.js` reads
+  `api.bigcartel.com/jiansketch/products.json` in the visitor's browser (Big Cartel allows any site to
+  read it). Newest first, a chip per shelf, SALE flags while a sale runs, nothing sold out, whole rows at
+  any width. If Big Cartel can't be reached, only the OPEN THE SHOP button shows. Never type products in.
+- **The Sticker Club packs**: `tools/update_club.py` writes `data/club.js` from his own Bluesky posts that
+  START with the month and STICKER CLUB ("NOVEMBER STICKER CLUB / 2 stickers ..."). Post the next reveal
+  that way and the site leads with it. Pictures stay on Bluesky's CDN (no art of his goes into the repo
+  without his word). Every pack picture counts as suggestive unless its post is in `CLEAN` there.
+- **The animations**: `tools/update_youtube.py` writes `data/youtube.js` from YouTube's public feeds
+  (regular videos and Shorts, channel `UCh4E7OHXh46ZfRDUKqqQewg`).
+- Both run in `.github/workflows/update-x.yml` with the X post, three times a day; the commits are
+  `feed refresh (date)` (they were `x post refresh` before Nov 29 2026). Fetch and rebase before a push.
+- **Lines that expire**: anything with `data-until="ISO date"` hides itself after that time (live.js).
+- **The shared chrome**: the rail, the footer's links and the phone dock are written into every page by
+  `python tools/stamp_chrome.py` (edit the blocks in that file, never one page by hand;
+  `--check` exits 1 if a page is out of date). It keeps each page's own line endings.
+- **Slots**: `data/slots.js` has `count: false`, so the site says COMMISSIONS OPEN without a number
+  (VGen took the slot limits off most cards on Nov 24 2026). `count: true` brings the number back.
+- **Still typed by hand** (re-read the live source before changing): the commission cards on `home` and
+  `commissions` (VGen roster), the club tiers and perks on `stickerclub` and the club band (Patreon tiers).
 
 ## How the wall works
 
@@ -57,7 +88,7 @@ adding. `tools/contact_sheets.py 2026` builds labeled review grids into
    `feed.xml` (the RSS feed). Commit and push — done.
 4. `posts/NOW.txt` is one line, shown in the NOW ★ box on home.
 
-The home UPDATES.EXE box shows your 3 newest posts automatically.
+The blog is linked from every footer (BLOG under MORE). Home has not shown posts since the Sep 24 2026 declutter.
 
 ## Counted short links (Nov 13 2026)
 

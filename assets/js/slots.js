@@ -22,6 +22,10 @@
   var TAKEN = Math.min(TOTAL, Math.max(0, parseInt(S.taken, 10) || 0));
   var LEFT = TOTAL - TAKEN;
   var FULL = LEFT <= 0;
+  /* (Nov 29 2026, site 4.0) count: false in data/slots.js = say OPEN, no number.
+     VGen took the slot limits off most cards on Nov 24, so "2 of 5 left" (unchanged
+     since Aug 14) had stopped being true. FULL still works the same either way. */
+  var COUNT = S.count !== false;
 
   /* Slots open the 1st, so the next batch is the 1st of the coming month.
      Always in the future by construction — it can never go stale. */
@@ -62,16 +66,18 @@
     if (track) {
       var line = FULL
         ? "COMMISSIONS <b>FULL</b> · NEXT BATCH " + NEXT_BATCH +
-          " · ORDER ON VGEN · YCH FROM $20 · "
-        : "COMMISSIONS <b>OPEN</b> · " + LEFT + " OF " + TOTAL + " SLOTS LEFT · NEXT BATCH " +
-          NEXT_BATCH + " · ORDER ON VGEN · YCH FROM $20 · ";
+          " · ORDER ON VGEN · FROM $30 · "
+        : COUNT
+          ? "COMMISSIONS <b>OPEN</b> · " + LEFT + " OF " + TOTAL + " SLOTS LEFT · NEXT BATCH " +
+            NEXT_BATCH + " · ORDER ON VGEN · FROM $30 · "
+          : "COMMISSIONS <b>OPEN</b> · ORDER ON VGEN · ICONS · FULL BODY · D.VA SELFIE YCH · FROM $30 · ";
       /* twice, so the loop meets itself with no seam */
       track.innerHTML = line + line.slice(0, -1) + "&nbsp;";
     }
 
     /* ---- the starburst badge (opt-in, same reason) ------------------------ */
     var burst = document.querySelector("[data-slots-burst]");
-    if (burst) burst.innerHTML = FULL ? "SLOTS<br>FULL" : LEFT + " / " + TOTAL + "<br>SLOTS";
+    if (burst) burst.innerHTML = FULL ? "SLOTS<br>FULL" : COUNT ? LEFT + " / " + TOTAL + "<br>SLOTS" : "OPEN<br>ON VGEN";
 
     /* ---- the front page's commissions block -------------------------------
        Same one number, so the home page can never promise something the
@@ -82,13 +88,14 @@
     document.querySelectorAll("[data-slots-flag]").forEach(function (f) {
       f.textContent = FULL
         ? "COMMISSIONS FULL · NEXT BATCH " + NEXT_BATCH
-        : "COMMISSIONS OPEN · " + LEFT + " OF " + TOTAL + " SLOTS LEFT";
+        : COUNT ? "COMMISSIONS OPEN · " + LEFT + " OF " + TOTAL + " SLOTS LEFT" : "COMMISSIONS OPEN ON VGEN";
       f.classList.toggle("is-full", FULL);
     });
     document.querySelectorAll("[data-slots-line]").forEach(function (n) {
       n.textContent = FULL
         ? "this month is taken. the next batch opens " + NEXT_BATCH + "."
-        : LEFT + " of " + TOTAL + " slots left this month. next batch " + NEXT_BATCH + ".";
+        : COUNT ? LEFT + " of " + TOTAL + " slots left this month. next batch " + NEXT_BATCH + "."
+                : "orders, payment and delivery all go through VGen.";
     });
     document.querySelectorAll("[data-slots-sheet]").forEach(function (a) {
       a.textContent = "SEE THE FULL SHEET →";

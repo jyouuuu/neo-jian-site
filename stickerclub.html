@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sticker Club — jiansketch.com</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <meta name="description" content="2 stickers + 1 postcard in your mailbox every month, plus every hi res piece and all of Sketchbox. The jiansketch Sticker Club, $15 a month." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta property="og:title" content="THE STICKER CLUB · jiansketch.com" />
+  <meta property="og:description" content="2 stickers + 1 postcard in your mailbox every month · $15 a month" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jiansketch.com/stickerclub" />
+  <meta property="og:image" content="https://jiansketch.com/assets/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>(function(){var t=localStorage.getItem("jian_dark");if(t==null)t="on";if(t==="on")document.documentElement.classList.add("dark");})();</script>
+  <!-- analytics (Oct 7 2026): counts visits and which links people click. Same Google Analytics
+       property as the shop, read by the Post Scheduler's Visitors page. Explained on /privacy. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRPNK1EVQ2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NRPNK1EVQ2");</script>
+  <script defer src="assets/js/clicks.js"></script>
+</head>
+<body>
+
+  <aside class="rail">
+    <div class="brand">
+      <a class="brand__logo" href="home"><img class="brand__logo-img" src="assets/img/logo.png" alt="JIAN" /></a>
+      <span class="brand__tag">fast food for your eyes</span>
+      <span class="brand__who">Justin You — <b>illustrator, NYC.</b></span>
+    </div>
+
+    <!-- (Nov 29 2026, site 4.0) stamped by tools/stamp_chrome.py: edit it there, not here.
+         STICKER CLUB and COMMISSIONS are pages in the list now; BLOG moved to the footer.
+         COMMS OPEN still goes straight to VGen (Sep 5 2026, Justin). -->
+    <nav class="navbar">
+      <button class="nav-btn nav-btn--menu" type="button">MENU ☰</button>
+      <a class="nav-btn" href="home">HOME</a>
+      <a class="nav-btn" href="art">ART</a>
+      <a class="nav-btn nav-btn--club is-here" href="stickerclub">STICKER CLUB</a>
+      <a class="nav-btn" href="commissions">COMMISSIONS</a>
+      <a class="nav-btn" href="free">FREE STUFF</a>
+      <a class="nav-btn" href="about">ABOUT</a>
+      <a class="nav-btn nav-btn--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
+      <a class="nav-btn nav-btn--comms" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS OPEN</a>
+      <a class="nav-btn nav-btn--img nav-btn--patreon" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener"><img src="assets/img/patreon02.png" alt="Patreon" /></a>
+      <a class="nav-btn nav-btn--kofi" href="https://ko-fi.com/N4N426AHW" target="_blank" rel="noopener"><span class="nav-btn__cup" aria-hidden="true">&#9749;</span>KO-FI</a>
+    </nav>
+
+    <!-- the club, on every page: the newest pack's picture from data/club.js (live.js) -->
+    <a class="rail-club" href="stickerclub" aria-label="The Sticker Club, 15 dollars a month">
+      <span class="rail-club__pic"><img data-club-img="0" alt="" /></span>
+      <span class="rail-club__txt"><b>STICKER CLUB</b><span>THE <span data-club-monthword>NOVEMBER</span> PACK</span><i class="tag">$15/MO</i></span>
+    </a>
+
+    <div class="util-bar">
+      <button class="nav-btn nav-btn--sug" type="button" aria-pressed="true">SUGGESTIVE: ON</button>
+      <button class="nav-btn nav-btn--sound" type="button" aria-pressed="true">SOUND: ON</button>
+      <button class="nav-btn nav-btn--dark theme-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+        <span class="theme-switch__track">
+          <span class="theme-switch__sun">☀</span>
+          <span class="theme-switch__moon">☾</span>
+          <span class="theme-switch__knob"></span>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="stage">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      THE STICKER CLUB · 2 STICKERS + 1 POSTCARD EVERY MONTH · <b>$15</b> A MONTH · A NEW THEME EACH TIME · CANCEL ANY TIME ·
+      THE STICKER CLUB · 2 STICKERS + 1 POSTCARD EVERY MONTH · <b>$15</b> A MONTH · A NEW THEME EACH TIME · CANCEL ANY TIME · &nbsp;
+    </div>
+  </div>
+
+    <div class="container">
+
+      <!-- ===================== THE STICKER CLUB =====================
+           (Nov 29 2026, site 4.0, Justin: "more advertisement for other things
+           like the sticker club".) Before this the club was one slide and one
+           card that both went straight to Patreon, where a logged out visitor
+           meets an age check over a blurred page. This page shows what a member
+           gets first, and the JOIN buttons open each tier's own checkout
+           (patreon.com/checkout/jiansketch?rid=...), which skips that wall.
+           The tiers and perks are the live Patreon tiers, read Nov 29 2026
+           (Banana $3, FREAKY $8, STICKER CLUB $15; 139 paid members that day).
+           The month, the pack line and every picture come from data/club.js,
+           which tools/update_club.py builds from his own Bluesky reveals. If a
+           tier's price or perks change on Patreon, change them here too.
+           =============================================================== -->
+      <section class="clubband clubband--hero" aria-label="The Sticker Club">
+        <div class="clubband__copy">
+          <span class="clubband__flag">MONTHLY · MAILED TO YOU</span>
+          <h1 class="clubband__title">THE STICKER<br />CLUB</h1>
+          <p class="clubband__pack"><b data-club-month>NOVEMBER 2026</b><span data-club-line>2 stickers (1 holo) + 1 Mina bride postcard</span></p>
+          <ul class="clubband__perks">
+            <li><span><b>2 stickers + 1 postcard</b> in your mailbox every month, a new theme each time</span></li>
+            <li><span><b>Every hi res piece</b>, sorted by month, plus the archive drive</span></li>
+            <li><span><b>The spicy alts</b> and one off pieces that never go on main (18+)</span></li>
+            <li><span><b>All of Sketchbox</b>, my Discord</span></li>
+          </ul>
+          <div class="clubband__cta">
+            <a class="btn btn--ink" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">JOIN THE CLUB →</a>
+            <span class="tag">$15/MO</span>
+            <a class="clubband__more" href="#packs">SEE PAST PACKS ↓</a>
+          </div>
+          <p class="clubband__deadline" data-club-deadline hidden></p>
+          <p class="clubband__fine">Billed monthly on Patreon. US shipping. Cancel any time. <a href="#tiers">Tiers start at $3.</a></p>
+        </div>
+        <div class="clubband__art">
+          <a class="clubpack" href="#packs" data-club-slot aria-label="See past packs"><img data-club-img="0" data-big alt="" /><span class="fan__cap" data-club-cap></span></a>
+          <div class="clubstrip" data-club-strip hidden></div>
+        </div>
+      </section>
+
+      <div class="tooth" id="tiers">
+        <div class="tooth__tab">PICK A <span class="accent">TIER</span></div>
+        <div class="tooth__bar"><span class="tooth__note">ALL THREE ARE ON PATREON · EACH ONE COMES WITH THE ONE BEFORE IT</span></div>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <span class="tier__kick">HI RES + DISCORD</span>
+          <h2 class="tier__name">BANANA</h2>
+          <div class="tier__price"><span class="tag">$3/MO</span></div>
+          <ul class="tier__perks">
+            <li><span><b>Hi res versions</b> of every post</span></li>
+            <li><span><b>Sketchbox:</b> every hi res piece sorted by month, plus the archive drive</span></li>
+            <li><span>The <b>Banana role</b> in my Discord</span></li>
+          </ul>
+          <a class="btn btn--zzz" href="https://www.patreon.com/checkout/jiansketch?rid=7530382" target="_blank" rel="noopener">JOIN BANANA →</a>
+        </article>
+        <article class="tier">
+          <span class="tier__age">18+</span>
+          <span class="tier__kick">THE SPICY ALTS</span>
+          <h2 class="tier__name">FREAKY</h2>
+          <div class="tier__price"><span class="tag">$8/MO</span></div>
+          <ul class="tier__perks">
+            <li><span><b>Everything in Banana</b></span></li>
+            <li><span><b>Spicy alts</b> and one off pieces that never go on main</span></li>
+            <li><span>The <b>FREAKY channels</b> in Sketchbox and the FREAKY archive drive</span></li>
+          </ul>
+          <a class="btn btn--zzz" href="https://www.patreon.com/checkout/jiansketch?rid=7530569" target="_blank" rel="noopener">JOIN FREAKY →</a>
+        </article>
+        <article class="tier tier--club">
+          <span class="tier__kick">STICKERS IN THE MAIL</span>
+          <h2 class="tier__name">STICKER <span>CLUB</span></h2>
+          <div class="tier__price"><span class="tag">$15/MO</span></div>
+          <ul class="tier__perks">
+            <li><span><b>2 stickers + 1 postcard</b> in your mailbox every month</span></li>
+            <li><span><b>Everything in Banana and FREAKY</b></span></li>
+            <li><span><b>All of Sketchbox</b>: every channel and both archive drives</span></li>
+          </ul>
+          <a class="btn btn--zzz btn--zzz--pink" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">JOIN THE CLUB →</a>
+        </article>
+      </div>
+
+      <div class="tooth" id="packs">
+        <div class="tooth__tab">PAST <span class="accent">PACKS</span></div>
+        <div class="tooth__bar"><span class="tooth__note">FROM THE REVEALS ON MY BLUESKY · NEWEST FIRST · TAP ONE FOR THE POST</span></div>
+      </div>
+      <div class="packs" data-club-packs></div>
+      <p class="shelf-note" data-club-hidden-note hidden></p>
+
+      <div class="tooth">
+        <div class="tooth__tab">HOW IT <span class="accent">WORKS</span></div>
+        <div class="tooth__bar"></div>
+      </div>
+      <ol class="howto">
+        <li><b>Join</b><p>Pick the Sticker Club tier on Patreon, $15 a month.</p></li>
+        <li><b>Get the pack</b><p>Join by the last day of the month and that month's pack is yours: the stickers and a postcard, mailed to your door.</p></li>
+        <li><b>Stay or go</b><p>A new theme and new characters every month. Cancel any time on Patreon.</p></li>
+      </ol>
+
+      <section class="club-cta">
+        <p class="club-cta__line">2 STICKERS + 1 POSTCARD.<br /><span>EVERY MONTH.</span></p>
+        <a class="btn btn--zzz btn--zzz--pink" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">JOIN THE CLUB · $15/MO →</a>
+      </section>
+
+    </div>
+
+  <footer class="footer">
+    <div class="footer__bar">
+      <span><img class="footer__sig" src="assets/img/signature.png" alt=""> jiansketch, 2026</span>
+      <span>character design &amp; illustration, New York City.</span>
+      <span class="footer__links">
+        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="stickerclub">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
+        <span><em>FOLLOW</em><a href="https://www.youtube.com/@jiansketch">youtube</a><a href="https://www.tiktok.com/@jiansketch">tiktok</a><a href="https://www.instagram.com/jiansketch/">ig</a><a href="https://x.com/jiansketch">x</a><a href="https://bsky.app/profile/jiansketch.com">bsky</a></span>
+        <span><em>MORE</em><a href="https://www.patreon.com/jiansketch">patreon</a><a href="https://ko-fi.com/N4N426AHW">ko-fi</a><a href="blog">blog</a><a href="feed.xml">rss</a><a href="privacy">privacy</a></span>
+      </span>
+    </div>
+    <div class="barcode-zone">
+      <div class="barcode"></div>
+      <span class="barcode-label">STICKER CLUB / MONTHLY</span>
+    </div>
+    <a class="footer__top" href="#">↑ top of page</a>
+  </footer>
+  </main>
+
+  <nav class="dock" aria-label="Quick links">
+    <a class="dock--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
+    <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS</a>
+    <a class="dock--club" href="stickerclub">♥ CLUB</a>
+  </nav>
+
+  <script src="assets/js/sfx.js"></script>
+  <script src="data/slots.js"></script>
+  <script src="assets/js/slots.js"></script>
+  <script src="data/club.js"></script>
+  <script src="assets/js/live.js"></script>
+  <script src="assets/js/hype.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -19,9 +19,16 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(socketserver.ThreadingTCPServer):
+    # (Nov 29 2026) one request at a time with a backlog of 5 refused most of a
+    # page's 60+ parallel requests (pictures went missing in previews); threaded now
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 128
+
+
 if __name__ == "__main__":
     os.chdir(SITE)
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", PORT), CleanURLHandler) as httpd:
+    with Server(("127.0.0.1", PORT), CleanURLHandler) as httpd:
         print("serving %s on http://localhost:%d" % (SITE, PORT))
         httpd.serve_forever()

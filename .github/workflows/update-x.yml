@@ -4,6 +4,9 @@ name: update-x-post
 # reads X's public syndication timeline AND the Bluesky public API; newest wins.
 # X's feed is months-stale and 429-blocks runner IPs, so Bluesky usually
 # carries it; if every source is down the script keeps the last post, exits green.
+# (Nov 29 2026, site 4.0) the same run also refreshes data/youtube.js (the
+# WATCH section, from YouTube's public feed) and data/club.js (the Sticker Club
+# packs, from his Bluesky reveals). Both keep their last data when a source is down.
 on:
   schedule:
     - cron: "37 1,13,19 * * *" # 01:37 / 13:37 / 19:37 UTC
@@ -25,10 +28,15 @@ jobs:
       - name: Update xpost data
         run: python tools/update_x.py
 
+      - name: Update the animations and the Sticker Club packs
+        run: |
+          python tools/update_youtube.py
+          python tools/update_club.py
+
       - name: Commit and push if changed
         run: |
           git config user.name "jian-site-bot"
           git config user.email "bot@jiansketch.com"
-          git add data/xpost.js assets/img/x_avatar.jpg
-          git diff --cached --quiet || git commit -m "x post refresh ($(date -u +%Y-%m-%d))"
+          git add data/xpost.js assets/img/x_avatar.jpg data/youtube.js data/club.js
+          git diff --cached --quiet || git commit -m "feed refresh ($(date -u +%Y-%m-%d))"
           git push

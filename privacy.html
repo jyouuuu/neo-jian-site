@@ -45,19 +45,28 @@
       <span class="brand__who">Justin You — <b>illustrator, NYC.</b></span>
     </div>
 
+    <!-- (Nov 29 2026, site 4.0) stamped by tools/stamp_chrome.py: edit it there, not here.
+         STICKER CLUB and COMMISSIONS are pages in the list now; BLOG moved to the footer.
+         COMMS OPEN still goes straight to VGen (Sep 5 2026, Justin). -->
     <nav class="navbar">
       <button class="nav-btn nav-btn--menu" type="button">MENU ☰</button>
       <a class="nav-btn" href="home">HOME</a>
       <a class="nav-btn" href="art">ART</a>
-      <a class="nav-btn" href="blog">BLOG</a>
+      <a class="nav-btn nav-btn--club" href="stickerclub">STICKER CLUB</a>
+      <a class="nav-btn" href="commissions">COMMISSIONS</a>
       <a class="nav-btn" href="free">FREE STUFF</a>
       <a class="nav-btn" href="about">ABOUT</a>
       <a class="nav-btn nav-btn--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
-      <!-- (Sep 5 2026, Justin: "For comms open have it link to vgen instead of our own comission form".) COMMS OPEN, the dock COMMS and LINKS.SYS go to VGen; the form on commissions.html stays reachable from the signpost, the ad tiles and the page itself. -->
       <a class="nav-btn nav-btn--comms" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS OPEN</a>
       <a class="nav-btn nav-btn--img nav-btn--patreon" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener"><img src="assets/img/patreon02.png" alt="Patreon" /></a>
       <a class="nav-btn nav-btn--kofi" href="https://ko-fi.com/N4N426AHW" target="_blank" rel="noopener"><span class="nav-btn__cup" aria-hidden="true">&#9749;</span>KO-FI</a>
     </nav>
+
+    <!-- the club, on every page: the newest pack's picture from data/club.js (live.js) -->
+    <a class="rail-club" href="stickerclub" aria-label="The Sticker Club, 15 dollars a month">
+      <span class="rail-club__pic"><img data-club-img="0" alt="" /></span>
+      <span class="rail-club__txt"><b>STICKER CLUB</b><span>THE <span data-club-monthword>NOVEMBER</span> PACK</span><i class="tag">$15/MO</i></span>
+    </a>
 
     <div class="util-bar">
       <button class="nav-btn nav-btn--sug" type="button" aria-pressed="true">SUGGESTIVE: ON</button>
@@ -99,8 +108,12 @@
         <h3>Short links</h3>
         <p>Links like jiansketch.com/shop and jiansketch.com/club are how I count which of my profiles send people to the shop, Patreon, VGen and YouTube. On the way through, the page counts one visit in Google Analytics (which link it was, the app or site it was tapped in, and the rough location and device Analytics works out by itself), then sends you on. It does not see what you do on the next site.</p>
 
-        <h3>Commission requests</h3>
-        <p>The commission form on this site sends what you type to my inbox through Web3Forms. I use it only to reply to you and to do the work.</p>
+        <!-- (Nov 29 2026, site 4.0) the order form left the site on Sep 24 2026: commissions are VGen only -->
+        <h3>Commissions</h3>
+        <p>Commissions are ordered on <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener"><b>vgen.co/jiansketch</b></a>, which has its own <a href="https://vgen.co/privacy-policy" target="_blank" rel="noopener"><b>privacy policy</b></a>. This site has no order form.</p>
+        <!-- (Nov 29 2026, site 4.0) the live shop shelf, the club packs and the animations load from their own sites -->
+        <h3>Pictures and lists from other sites</h3>
+        <p>Some of what you see here loads straight from where it lives: the shop shelf and its pictures from Big Cartel, the animation thumbnails from YouTube, and the Sticker Club pictures from my Bluesky. Your browser asks those sites for them the same way it would for any picture on the web, so they see that request. Nothing you type here is sent to them.</p>
 
         <h3>The shop</h3>
         <p>Orders happen on <a href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener"><b>jiansketch.bigcartel.com</b></a>, which has its own <a href="https://jiansketch.bigcartel.com/policies/privacy" target="_blank" rel="noopener"><b>privacy policy</b></a>.</p>
@@ -116,17 +129,10 @@
     <div class="footer__bar">
       <span><img class="footer__sig" src="assets/img/signature.png" alt=""> jiansketch, 2026</span>
       <span>character design &amp; illustration, New York City.</span>
-      <span>
-        <a href="feed.xml">rss</a>
-        <a href="https://jiansketch.bigcartel.com/">shop</a>
-        <a href="https://www.tiktok.com/@jiansketch">tiktok</a>
-        <a href="https://www.youtube.com/@jiansketch">youtube</a>
-        <a href="https://x.com/jiansketch">x</a>
-        <a href="https://www.instagram.com/jiansketch/">ig</a>
-        <a href="https://bsky.app/profile/jiansketch.bsky.social">bsky</a>
-        <a href="https://www.patreon.com/jiansketch">patreon</a>
-        <a href="https://ko-fi.com/N4N426AHW">ko-fi</a>
-        <a href="privacy">privacy</a>
+      <span class="footer__links">
+        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="stickerclub">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
+        <span><em>FOLLOW</em><a href="https://www.youtube.com/@jiansketch">youtube</a><a href="https://www.tiktok.com/@jiansketch">tiktok</a><a href="https://www.instagram.com/jiansketch/">ig</a><a href="https://x.com/jiansketch">x</a><a href="https://bsky.app/profile/jiansketch.com">bsky</a></span>
+        <span><em>MORE</em><a href="https://www.patreon.com/jiansketch">patreon</a><a href="https://ko-fi.com/N4N426AHW">ko-fi</a><a href="blog">blog</a><a href="feed.xml">rss</a><a href="privacy">privacy</a></span>
       </span>
     </div>
     <div class="barcode-zone">
@@ -141,13 +147,15 @@
   <nav class="dock" aria-label="Quick links">
     <a class="dock--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
     <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS</a>
-    <a class="dock--club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">♥ CLUB</a>
+    <a class="dock--club" href="stickerclub">♥ CLUB</a>
   </nav>
 
   <script src="assets/js/sfx.js"></script>
   <script src="data/slots.js"></script>
   <script src="assets/js/slots.js"></script>
   <script src="assets/js/hype.js"></script>
+  <script src="data/club.js"></script>
+  <script src="assets/js/live.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

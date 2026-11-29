@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>COMMISSIONS — jiansketch</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  <meta name="description" content="jiansketch commissions on VGen: chibis, icons, illustrations and two YCH scenes. Slots open the 1st of the month." />
+  <meta name="description" content="jiansketch commissions on VGen: icons, full body pieces, the D.Va selfie YCH and spicy requests." />
   <meta name="theme-color" content="#0a0a0c" />
   <link rel="alternate" type="application/rss+xml" title="jiansketch.com" href="feed.xml" />
   <meta property="og:title" content="COMMISSIONS · jiansketch.com" />
-  <meta property="og:description" content="chibi $55 · icon $65 · illustration from $145 · YCH scenes from $20, all on VGen" />
+  <meta property="og:description" content="icon $65 · full body $150 · D.Va selfie YCH $30, all on VGen" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jiansketch.com/commissions" />
   <meta property="og:image" content="https://jiansketch.com/assets/img/og.png" />
@@ -48,19 +48,28 @@
       <span class="brand__who">Justin You — <b>illustrator, NYC.</b></span>
     </div>
 
+    <!-- (Nov 29 2026, site 4.0) stamped by tools/stamp_chrome.py: edit it there, not here.
+         STICKER CLUB and COMMISSIONS are pages in the list now; BLOG moved to the footer.
+         COMMS OPEN still goes straight to VGen (Sep 5 2026, Justin). -->
     <nav class="navbar">
       <button class="nav-btn nav-btn--menu" type="button">MENU ☰</button>
       <a class="nav-btn" href="home">HOME</a>
       <a class="nav-btn" href="art">ART</a>
-      <a class="nav-btn" href="blog">BLOG</a>
+      <a class="nav-btn nav-btn--club" href="stickerclub">STICKER CLUB</a>
+      <a class="nav-btn is-here" href="commissions">COMMISSIONS</a>
       <a class="nav-btn" href="free">FREE STUFF</a>
       <a class="nav-btn" href="about">ABOUT</a>
       <a class="nav-btn nav-btn--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
-      <!-- (Sep 5 2026, Justin: "For comms open have it link to vgen instead of our own comission form".) COMMS OPEN, the dock COMMS and LINKS.SYS go to VGen; the form on commissions.html stays reachable from the signpost, the ad tiles and the page itself. -->
-      <a class="nav-btn nav-btn--comms is-here" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS OPEN</a>
+      <a class="nav-btn nav-btn--comms" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS OPEN</a>
       <a class="nav-btn nav-btn--img nav-btn--patreon" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener"><img src="assets/img/patreon02.png" alt="Patreon" /></a>
       <a class="nav-btn nav-btn--kofi" href="https://ko-fi.com/N4N426AHW" target="_blank" rel="noopener"><span class="nav-btn__cup" aria-hidden="true">&#9749;</span>KO-FI</a>
     </nav>
+
+    <!-- the club, on every page: the newest pack's picture from data/club.js (live.js) -->
+    <a class="rail-club" href="stickerclub" aria-label="The Sticker Club, 15 dollars a month">
+      <span class="rail-club__pic"><img data-club-img="0" alt="" /></span>
+      <span class="rail-club__txt"><b>STICKER CLUB</b><span>THE <span data-club-monthword>NOVEMBER</span> PACK</span><i class="tag">$15/MO</i></span>
+    </a>
 
     <div class="util-bar">
       <button class="nav-btn nav-btn--sug" type="button" aria-pressed="true">SUGGESTIVE: ON</button>
@@ -78,47 +87,36 @@
   <main class="stage">
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track" data-slots-track>
-      COMMISSIONS · SLOTS OPEN THE 1ST · ORDER ON VGEN · YCH FROM $20 ·
-      COMMISSIONS · SLOTS OPEN THE 1ST · ORDER ON VGEN · YCH FROM $20 ·&nbsp;
+      COMMISSIONS OPEN · ORDER ON VGEN · ICONS · FULL BODY · D.VA SELFIE YCH · FROM $30 ·
+      COMMISSIONS OPEN · ORDER ON VGEN · ICONS · FULL BODY · D.VA SELFIE YCH · FROM $30 ·&nbsp;
     </div>
   </div>
 
     <div class="container">
 
-      <div class="burst" style="top: 26px; right: 30px;" data-slots-burst>SLOTS<br>THE 1ST</div>
+      <div class="burst" style="top: 26px; right: 30px;" data-slots-burst>OPEN<br>ON VGEN</div>
 
       <div class="tooth">
         <div class="tooth__tab">JIAN <span class="accent">COMMISSIONS</span></div>
         <div class="tooth__bar"></div>
       </div>
-      <p class="sub">every commission is ordered on VGen. pick one, it opens that listing.</p>
+      <p class="sub">every commission is ordered on VGen. pick one, it opens that listing. <span class="commsad__deal" data-until="2026-12-01T04:59:00Z">15% OFF EVERY CARD THROUGH NOV 30</span></p>
 
       <!-- ===================== THE MENU =====================
            (Sep 24 2026, Justin: "scrap the START YOUR ORDER category all comms
-           now done through vgen, redirect comm link to vgen".) The order form,
-           the waitlist and the second door block are gone; every card opens
-           its own VGen listing (vgen.co/jiansketch/service/NAME/SERVICE_ID
-           opens that service directly). The cards MIRROR the live VGen roster,
-           read off vgen.co/jiansketch that day: Chibi $55, Icon / Profile
-           Picture $65, Illustration $145, In the Fortnite Lobby YCH $20, D.Va
-           selfie YCH $30. The old site tiers VGen doesn't sell (emote pack,
-           lineless, fullbody) came off so no button sends anyone to a listing
-           that isn't there. If the VGen roster changes, change this to match.
+           now done through vgen, redirect comm link to vgen".) Every card opens
+           its own VGen listing (vgen.co/jiansketch/service/NAME/SERVICE_ID opens
+           that service directly; the NAME part can be anything).
+           (Nov 29 2026, site 4.0.) The cards MIRROR the live VGen roster read
+           that day: Icon / Profile Picture $65, Full body commission $150, D.Va
+           Selfie YCH $30, and four [SPICY REQUEST] cards. Chibi was deleted on
+           VGen Nov 24 and the Fortnite lobby YCH was unlisted the same day, so
+           both came off; "Illustration from $145" is VGen's Full body $150 now.
+           The spicy cards are words only and hide when SUGGESTIVE is off; the
+           Christmas card hides itself after its Dec 6 order cutoff. If the
+           VGen roster changes, change this AND home.html to match.
            ==================================================== -->
       <div class="price-grid">
-
-        <div class="box price-card">
-          <a class="price-card__shot" href="https://vgen.co/jiansketch/service/chibi/c630a949-dd43-434f-adf6-f218d9ba5201" target="_blank" rel="noopener" aria-label="Order chibi on VGen">
-            <img src="assets/img/comms/sticker.webp" alt="Chibi commission example" loading="lazy" width="760" height="911" />
-            <span class="price-card__tag">ORDER ON VGEN →</span>
-          </a>
-          <div class="price-card__bar">
-            <h3>CHIBI</h3>
-            <span class="price">$55</span>
-          </div>
-          <p>Your character as a chibi, flat color and a bold outline. Transparent PNG plus a 300dpi print file.</p>
-          <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/chibi/c630a949-dd43-434f-adf6-f218d9ba5201" target="_blank" rel="noopener">ORDER ON VGEN →</a>
-        </div>
 
         <div class="box price-card">
           <a class="price-card__shot" href="https://vgen.co/jiansketch/service/icon-profile-picture/70acf6b0-7dac-4789-abd8-62891cdd7d60" target="_blank" rel="noopener" aria-label="Order icon / pfp on VGen">
@@ -134,52 +132,77 @@
         </div>
 
         <div class="box price-card">
-          <a class="price-card__shot" href="https://vgen.co/jiansketch/service/illustration/ff0c2a16-14a9-4794-bde6-f9379ea895b3" target="_blank" rel="noopener" aria-label="Order illustration on VGen">
-            <img src="assets/img/comms/halfbody.webp" alt="Illustration commission example" loading="lazy" width="760" height="911" />
+          <a class="price-card__shot" href="https://vgen.co/jiansketch/service/full-body-commission/ff0c2a16-14a9-4794-bde6-f9379ea895b3" target="_blank" rel="noopener" aria-label="Order a full body piece on VGen">
+            <img src="assets/img/comms/fullbody.webp" alt="Full body commission example" loading="lazy" width="760" height="911" />
             <span class="price-card__tag">ORDER ON VGEN →</span>
           </a>
           <div class="price-card__bar">
-            <h3>ILLUSTRATION</h3>
-            <span class="price">FROM $145</span>
+            <h3>FULL BODY</h3>
+            <span class="price">$150</span>
           </div>
-          <p>Waist up or full body, fully rendered, simple background included. Price goes with the size of the piece.</p>
-          <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/illustration/ff0c2a16-14a9-4794-bde6-f9379ea895b3" target="_blank" rel="noopener">ORDER ON VGEN →</a>
-        </div>
-
-      </div>
-
-      <div class="tooth tooth--sub">
-        <div class="tooth__tab">YCH SCENES</div>
-        <div class="tooth__bar"></div>
-      </div>
-      <div class="price-grid price-grid--two">
-
-        <div class="box price-card">
-          <a class="price-card__shot" href="https://vgen.co/jiansketch/service/in-the-fortnite-lobby-ych/07413f86-2b99-41d4-9a3f-8ba874cd8dad" target="_blank" rel="noopener" aria-label="Order ych · fortnite lobby on VGen">
-            <img src="assets/img/comms/ych-lobby-wide.webp" alt="In the Fortnite Lobby YCH example" loading="lazy" width="1200" height="675" />
-            <span class="price-card__tag">ORDER ON VGEN →</span>
-          </a>
-          <div class="price-card__bar">
-            <h3>YCH · FORTNITE LOBBY</h3>
-            <span class="price">$20</span>
-          </div>
-          <p>Your character standing in the Fortnite lobby, default pose. Too short for it? You get a Morty Mech.</p>
-          <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/in-the-fortnite-lobby-ych/07413f86-2b99-41d4-9a3f-8ba874cd8dad" target="_blank" rel="noopener">ORDER ON VGEN →</a>
+          <p>Full body, fully rendered: shading, highlights, effects. Simple background, one character.</p>
+          <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/full-body-commission/ff0c2a16-14a9-4794-bde6-f9379ea895b3" target="_blank" rel="noopener">ORDER ON VGEN →</a>
         </div>
 
         <div class="box price-card">
-          <a class="price-card__shot" href="https://vgen.co/jiansketch/service/dva-selfie-ych/8c15237a-7cc5-49d2-a43b-d10328a4a5bf" target="_blank" rel="noopener" aria-label="Order ych · d.va selfie on VGen">
-            <img src="assets/img/comms/ych-selfie-wide.webp" alt="D.Va selfie YCH example" loading="lazy" width="1200" height="675" />
+          <a class="price-card__shot" href="https://vgen.co/jiansketch/service/dva-selfie-ych/8c15237a-7cc5-49d2-a43b-d10328a4a5bf" target="_blank" rel="noopener" aria-label="Order the D.Va selfie YCH on VGen">
+            <img src="assets/img/comms/ych-selfie.webp" alt="D.Va selfie YCH example" loading="lazy" width="760" height="911" />
             <span class="price-card__tag">ORDER ON VGEN →</span>
           </a>
           <div class="price-card__bar">
-            <h3>YCH · D.VA SELFIE</h3>
+            <h3>D.VA SELFIE YCH</h3>
             <span class="price">$30</span>
           </div>
           <p>Your character doing the D.Va selfie. You pick the outfit, hair, expression and the explosion color.</p>
           <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/dva-selfie-ych/8c15237a-7cc5-49d2-a43b-d10328a4a5bf" target="_blank" rel="noopener">ORDER ON VGEN →</a>
         </div>
 
+      </div>
+
+      <div data-sug="1">
+        <div class="tooth tooth--sub" id="spicy">
+          <div class="tooth__tab">SPICY REQUESTS · 18+</div>
+          <div class="tooth__bar"></div>
+        </div>
+        <div class="price-grid price-grid--four">
+
+          <div class="box price-card">
+            <div class="price-card__bar">
+              <h3>SPICY FULL BODY</h3>
+              <span class="price">FROM $100</span>
+            </div>
+            <p>Full body, one character: clean line art, color and simple shading on a simple background. You send the pose and a reference.</p>
+            <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/spicy-full-body-commission/8870a72a-03b1-436b-90c4-7ee297953f96" target="_blank" rel="noopener">ORDER ON VGEN →</a>
+          </div>
+
+          <div class="box price-card">
+            <div class="price-card__bar">
+              <h3>SURPRISE ME</h3>
+              <span class="price">$80</span>
+            </div>
+            <p>You send the character, I choose the pose and surprise you. Full body, one character.</p>
+            <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/spicy-surprise-me/472fe4d5-1c19-4e3d-a875-0b23b20c99c7" target="_blank" rel="noopener">ORDER ON VGEN →</a>
+          </div>
+
+          <div class="box price-card" data-until="2026-12-07T05:00:00Z">
+            <div class="price-card__bar">
+              <h3>CHRISTMAS PINUP</h3>
+              <span class="price">$65</span>
+            </div>
+            <p>Your character in a Santa outfit, thigh up, drawn from scratch. Order by Dec 6 for Christmas.</p>
+            <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/christmas-pinup/e21e9d90-b8fa-46c7-b77b-8811497ab2ef" target="_blank" rel="noopener">ORDER ON VGEN →</a>
+          </div>
+
+          <div class="box price-card">
+            <div class="price-card__bar">
+              <h3>ANIMATED PINUP LOOP</h3>
+              <span class="price">FROM $115</span>
+            </div>
+            <p>Your character as a pinup that moves: hair in the wind and a soft idle bounce, on a loop. GIF and MP4, plus the still.</p>
+            <a class="btn price-card__order" href="https://vgen.co/jiansketch/service/animated-pinup-loop/da199fd5-4bc9-435c-999d-69a5964fe813" target="_blank" rel="noopener">ORDER ON VGEN →</a>
+          </div>
+
+        </div>
       </div>
 
       <!-- ===================== ADD-ONS ===================== -->
@@ -197,7 +220,7 @@
             <tr><td>Full painted scene</td><td class="addon-v">+$170</td></tr>
             <tr><td>Alt outfit or colorway</td><td class="addon-v">+$45</td></tr>
             <tr><td>Props, weapons, mech detail</td><td class="addon-v">+$30</td></tr>
-            <tr><td>NSFW</td><td class="addon-v addon-v--ask">DM to ask</td></tr>
+            <tr data-sug="1"><td>Spicy version</td><td class="addon-v addon-v--ask"><a href="#spicy">spicy cards</a></td></tr>
           </table>
         </div>
 
@@ -210,7 +233,7 @@
             <tr><td>Commercial use <span class="addon-note">used to sell or promote something</span></td><td class="addon-v">base × 2.5</td></tr>
           </table>
           <hr class="hr-dotted" />
-          <p class="sub" style="margin:0">Studio and brand work is quoted separately.</p>
+          <p class="sub" style="margin:0">Studio and brand work is quoted separately. <a href="https://vgen.co/jiansketch/service/custom-inquiry/48871d8c-54e2-4365-b158-36e871d87850" target="_blank" rel="noopener">Ask for a quote on VGen →</a></p>
         </div>
       </div>
 
@@ -228,7 +251,7 @@
             <li><b>I reply within 24 hours</b> with your spot in the queue.</li>
             <li><b>You pay through VGen</b>, with its buyer protection.</li>
             <li><b>You approve a sketch</b> before I render. Two rounds of changes at sketch, one at color.</li>
-            <li><b>You get the files</b> on VGen. 300dpi PNG and JPG at print size, usually 2 to 4 weeks.</li>
+            <li><b>You get the files</b> on VGen, 300dpi PNG and JPG at print size, by the date VGen guarantees: 14 days on most cards.</li>
           </ol>
           <hr class="hr-dotted" />
           <p class="sub" style="margin:0 0 6px">PAYMENT: through VGen.</p>
@@ -253,7 +276,7 @@
           <p>
             <a class="btn" href="free">FREE STUFF →</a>
             <a class="btn btn--cyan" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">THE SHOP →</a>
-            <a class="btn btn--ghost" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">PATREON →</a>
+            <a class="btn btn--ghost" href="stickerclub#tiers">FROM $3 A MONTH →</a>
           </p>
         </div>
       </div>
@@ -268,17 +291,10 @@
     <div class="footer__bar">
       <span><img class="footer__sig" src="assets/img/signature.png" alt=""> jiansketch, 2026</span>
       <span>character design &amp; illustration, New York City.</span>
-      <span>
-        <a href="feed.xml">rss</a>
-        <a href="https://jiansketch.bigcartel.com/">shop</a>
-        <a href="https://www.tiktok.com/@jiansketch">tiktok</a>
-        <a href="https://www.youtube.com/@jiansketch">youtube</a>
-        <a href="https://x.com/jiansketch">x</a>
-        <a href="https://www.instagram.com/jiansketch/">ig</a>
-        <a href="https://bsky.app/profile/jiansketch.bsky.social">bsky</a>
-        <a href="https://www.patreon.com/jiansketch">patreon</a>
-        <a href="https://ko-fi.com/N4N426AHW">ko-fi</a>
-        <a href="privacy">privacy</a>
+      <span class="footer__links">
+        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="stickerclub">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
+        <span><em>FOLLOW</em><a href="https://www.youtube.com/@jiansketch">youtube</a><a href="https://www.tiktok.com/@jiansketch">tiktok</a><a href="https://www.instagram.com/jiansketch/">ig</a><a href="https://x.com/jiansketch">x</a><a href="https://bsky.app/profile/jiansketch.com">bsky</a></span>
+        <span><em>MORE</em><a href="https://www.patreon.com/jiansketch">patreon</a><a href="https://ko-fi.com/N4N426AHW">ko-fi</a><a href="blog">blog</a><a href="feed.xml">rss</a><a href="privacy">privacy</a></span>
       </span>
     </div>
     <div class="barcode-zone">
@@ -293,13 +309,15 @@
   <nav class="dock" aria-label="Quick links">
     <a class="dock--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
     <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS</a>
-    <a class="dock--club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">♥ CLUB</a>
+    <a class="dock--club" href="stickerclub">♥ CLUB</a>
   </nav>
 
   <script src="assets/js/sfx.js"></script>
   <script src="data/slots.js"></script>
   <script src="assets/js/slots.js"></script>
   <script src="assets/js/hype.js"></script>
+  <script src="data/club.js"></script>
+  <script src="assets/js/live.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
