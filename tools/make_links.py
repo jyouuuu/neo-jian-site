@@ -25,11 +25,13 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 GA_ID = "G-NRPNK1EVQ2"
-UPDATED = "2026-11-13"
+UPDATED = "2026-11-29"
 
 # slug, where it goes, what the page says while it opens, short name of the destination (the Post Scheduler shows it)
+# (Nov 29 2026, Justin's "yes" to pointing /club at the new club page.) /club opens jiansketch.com/stickerclub, which
+# leads with the newest pack and joins through Patreon's tier checkout, so a tap no longer lands on Patreon's age wall.
 LINKS = [
-    ("club", "https://www.patreon.com/jiansketch", "the Sticker Club on Patreon", "Patreon"),
+    ("club", "https://jiansketch.com/stickerclub", "the Sticker Club", "Club page"),
     ("patreon", "https://www.patreon.com/jiansketch", "Patreon", "Patreon"),
     ("shop", "https://jiansketch.bigcartel.com/", "the shop", "Shop"),
     ("vgen", "https://vgen.co/jiansketch", "commissions on VGen", "VGen"),

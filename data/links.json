@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-13",
+ "updated": "2026-11-29",
  "ga": "G-NRPNK1EVQ2",
  "tags": {
   "bsky": "bluesky",
@@ -19,9 +19,9 @@
   {
    "slug": "club",
    "url": "https://jiansketch.com/club",
-   "dest": "https://www.patreon.com/jiansketch",
-   "name": "the Sticker Club on Patreon",
-   "goes": "Patreon"
+   "dest": "https://jiansketch.com/stickerclub",
+   "name": "the Sticker Club",
+   "goes": "Club page"
   },
   {
    "slug": "patreon",

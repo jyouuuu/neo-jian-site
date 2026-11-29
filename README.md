@@ -112,6 +112,9 @@ opens the real place in about a quarter of a second; the shop also gets the tags
 profile sent the visitor. The Post Scheduler's **Link clicks** page reads the counts back. `data/links.json` is the
 list it reads. To add or change one, edit `LINKS` in `tools/make_links.py` and run `python tools/make_links.py`.
 Bluesky's app hides where a tap came from, so its links carry a tag: `jiansketch.com/shop?bsky`.
+Since Nov 29 2026 `club` opens this site's own `/stickerclub` (the newest pack, then JOIN through Patreon's tier
+checkout) instead of patreon.com, so a tap from a bio no longer meets Patreon's blurred age check first. `patreon`
+still opens Patreon.
 
 ## Deploy (GitHub Pages)
 
