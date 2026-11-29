@@ -49,6 +49,14 @@ typed into the HTML had gone stale, so 4.0 reads them from where they live:
   `--check` exits 1 if a page is out of date). It keeps each page's own line endings.
 - **Slots**: `data/slots.js` has `count: false`, so the site says COMMISSIONS OPEN without a number
   (VGen took the slot limits off most cards on Nov 24 2026). `count: true` brings the number back.
+- **4.1, the same day** (his notes: "too much dead space in the sticker club panel and slide shows ...
+  bring back the colorfulness" and "all the blue and white are reading the same, color coordinate the
+  different sections"): the deck is full bleed art again (the sticker collage, then `.deck__mosaic` rows
+  of the newest products, videos and commission pieces), and every section has its own color in both
+  themes: SHOP orange, STICKER CLUB pink, ANIMATIONS violet, COMMISSIONS VGen lime, FREE cyan. A section
+  sets `data-sec="shop|club|anim|comms|free"`; CSS gives it `--hue` (fill), `--hue-ink` (words on a light
+  page) and `--hue-tint` (its band). Doors, slides, bands, buttons, the rail's SHOP / COMMS OPEN / club
+  card and the phone dock all follow it. Yellow stays price only.
 - **Still typed by hand** (re-read the live source before changing): the commission cards on `home` and
   `commissions` (VGen roster), the club tiers and perks on `stickerclub` and the club band (Patreon tiers).
 

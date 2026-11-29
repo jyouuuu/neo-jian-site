@@ -91,7 +91,7 @@
     if (!img || !p) return;
     setImg(img, big ? p.img : p.thumb, img.getAttribute("data-fallback") || "/assets/img/hero_stickers.webp");
     img.alt = "The " + (p.month || "").toLowerCase() + " Sticker Club pack";
-    var frame = img.closest(".fan__card, .clubpack, .pack");
+    var frame = img.closest(".clubpack, .pack");
     if (frame) frame.classList.toggle("is-fit", !!isFit(p));
   }
   function paintClub() {
@@ -113,28 +113,27 @@
       el.hidden = false;
     });
 
-    /* the lead picture (deck, band, rail card): the newest pack you may see */
+    /* single pack pictures (the SHOP door, the rail card, the club page's big one):
+       the newest pack you may see */
     $$("img[data-club-img]").forEach(function (img) {
       var which = parseInt(img.getAttribute("data-club-img"), 10) || 0;
       var p = shown[which];
+      if (!p) return;
       var holder = img.closest("[data-club-slot]") || img.parentNode;
-      if (!p) { if (holder && holder.classList.contains("fan__card")) holder.hidden = true; return; }
-      if (holder && holder.classList.contains("fan__card")) holder.hidden = false;
       packImg(img, p, img.hasAttribute("data-big"));
       var cap = holder && holder.querySelector("[data-club-cap]");
       if (cap) cap.textContent = p.month + " PACK";
-      var link = img.closest("a[data-club-post]");
-      if (link) link.href = p.post;
     });
 
-    /* the little strip of older packs under the band's big one */
-    $$("[data-club-strip]").forEach(function (strip) {
-      var rest = shown.slice(1, 5);
-      strip.innerHTML = rest.map(function (p) {
-        return '<a href="/stickerclub#packs" title="The ' + esc(p.month.toLowerCase()) + ' pack">' +
-          '<img src="' + esc(p.thumb) + '" alt="The ' + esc(p.month.toLowerCase()) + ' pack" loading="lazy" /></a>';
+    /* the club band's 2 x 2 grid (4.1): the four newest packs you may see */
+    $$("[data-club-grid]").forEach(function (grid) {
+      var four = shown.slice(0, 4);
+      grid.innerHTML = four.map(function (p) {
+        return '<a class="' + (isFit(p) ? "is-fit" : "") + '" href="/stickerclub#packs" title="The ' + esc(p.month.toLowerCase()) + ' pack">' +
+          '<img src="' + esc(p.thumb) + '" alt="The ' + esc(p.month.toLowerCase()) + ' Sticker Club pack" loading="lazy" />' +
+          '<span class="fan__cap">' + esc(p.month) + "</span></a>";
       }).join("");
-      strip.hidden = !rest.length;
+      grid.hidden = !four.length;
     });
 
     /* every pack (the club page) */
@@ -180,15 +179,23 @@
     });
     var v = vids[0], t = ytSplit(v.title);
     $$("[data-yt-title]").forEach(function (el) {
-      el.textContent = t.title;
-      el.classList.toggle("is-long", t.title.length > 26);
+      el.innerHTML = colorLast(t.title);
+      el.classList.toggle("is-long", t.title.length > 18);
     });
     $$("[data-yt-kick]").forEach(function (el) { el.textContent = t.kick; });
     $$("a[data-yt-link]").forEach(function (a) { a.href = ytUrl(v.id); });
+    /* data-yt-index picks which video (the deck shows the two newest on a wide screen) */
     $$("img[data-yt-img]").forEach(function (img) {
-      setImg(img, ytThumb(v.id, img.hasAttribute("data-big")), ytThumb(v.id, false));
-      img.alt = t.title;
+      var w = vids[parseInt(img.getAttribute("data-yt-index"), 10) || 0] || v;
+      setImg(img, ytThumb(w.id, img.hasAttribute("data-big")), ytThumb(w.id, false));
+      img.alt = ytSplit(w.title).title;
     });
+  }
+  /* a title with its last word in the slide's color, the way the typed titles are */
+  function colorLast(s) {
+    var words = String(s || "").trim().split(/\s+/);
+    var last = words.pop();
+    return (words.length ? esc(words.join(" ")) + " " : "") + "<span>" + esc(last) + "</span>";
   }
 
   /* ---- SHOP ------------------------------------------------------------------- */
@@ -332,7 +339,7 @@
     $$("[data-shop-slide]").forEach(function (s) {
       var top = fresh[0];
       var title = $("[data-shop-title]", s);
-      if (title) { title.textContent = top.name; title.classList.toggle("is-long", top.name.length > 18); }
+      if (title) { title.innerHTML = colorLast(top.name); title.classList.toggle("is-long", top.name.length > 18); }
       var line = $("[data-shop-line]", s);
       if (line) {
         line.innerHTML = "<b>" + esc(priceLabel(top)) + (kindSaid(top) ? "" : " " + esc(top.kind.toLowerCase())) + ".</b> " +
@@ -343,17 +350,13 @@
       if (go) go.href = top.url;
       var flag = $("[data-shop-flag]", s);
       if (flag) flag.innerHTML = "JUST IN" + (onSale ? " <em>" + onSale + " ON SALE</em>" : "");
-      $$(".fan__card", s).forEach(function (card, k) {
+      /* 4.1: the newest products, edge to edge behind the copy (the mosaic shows
+         4 of them, 6 on a wide screen, 2 on a phone) */
+      $$("[data-shop-mosaic] img", s).forEach(function (img, k) {
         var p = fresh[k];
-        if (!p) { card.hidden = true; return; }
-        var img = $("img", card);
-        setImg(img, pic(p.img, 640));
-        img.alt = p.name;
-        var cap = $("[data-cap]", card);
-        if (cap) cap.innerHTML = "<span>" + esc(p.kind || "NEW") + '</span><span class="tag">' + esc(priceLabel(p)) + "</span>";
+        if (!p || !p.img) return;
+        setImg(img, pic(p.img, 800));
       });
-      var art = $("a[data-shop-art]", s);
-      if (art) art.href = top.url;
     });
 
     /* the SHOP door */

@@ -3674,116 +3674,11 @@ html.dark .lb-btn--close { background: #000; color: #fff; border-color: #fff; }
 
 /* [hidden] must win on every 4.0 part (trap #1: a class display beats it) */
 .door[hidden], .drop-tile[hidden], .vtile[hidden], .pack[hidden], .rail-club[hidden], .chipbar[hidden],
-.shelf-more[hidden], .fan__card[hidden], .tier[hidden], [data-club-deadline][hidden], [data-until][hidden],
-.clubstrip[hidden], .shelf-note[hidden] { display: none !important; }
+.shelf-more[hidden], .tier[hidden], [data-club-deadline][hidden], [data-until][hidden],
+.shelf-note[hidden], .packgrid[hidden] { display: none !important; }
 img[data-club-img]:not([src]), img[data-yt-img]:not([src]) { visibility: hidden; }
 
-/* ---- THE DECK, SPLIT ------------------------------------------------------- */
-.deck--split .deck__slide { min-height: 0; max-height: none; display: block; background: var(--slab); }
-.deck--split .deck__slide::before { display: none; }
-.dslide {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  align-items: center;
-  gap: clamp(24px, 3.4vw, 72px);
-  min-height: clamp(470px, 66vh, 740px);
-  padding: clamp(30px, 3.6vw, 64px) var(--gut) calc(60px + clamp(26px, 3vw, 52px));
-  background:
-    radial-gradient(ellipse 55% 70% at 76% 46%, color-mix(in srgb, var(--pink) 20%, transparent), transparent 70%),
-    var(--slab);
-  color: #fff;
-  overflow: hidden;
-}
-.dslide__copy { position: relative; z-index: 2; min-width: 0; }
-.dslide__flag {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  font-family: var(--font-cond);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-  color: #fff;
-}
-.dslide__flag::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--pink); }
-.dslide__flag em { font-style: normal; letter-spacing: 1px; background: var(--tag); color: #111; padding: 2px 8px 1px; }
-.dslide__title {
-  margin: 14px 0 16px;
-  font-family: var(--font-shout);
-  font-weight: 400;
-  font-size: clamp(46px, 6vw, 118px);
-  line-height: 0.9;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-  color: #fff;
-  overflow-wrap: anywhere;
-}
-.dslide__title span { color: var(--pink); }
-.dslide__title.is-long { font-size: clamp(38px, 4.3vw, 84px); line-height: 0.94; }
-.dslide__line {
-  margin: 0 0 22px;
-  max-width: 34em;
-  font-family: var(--font-ui);
-  font-weight: 500;
-  font-size: clamp(17px, 1.2vw, 22px);
-  line-height: 1.38;
-  color: #dcdce2;
-}
-.dslide__line b { color: #fff; font-weight: 700; }
-.dslide__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
-.dslide__cta .hero__price { box-shadow: none; }
-.dslide__note {
-  margin: 18px 0 0;
-  font-family: var(--font-cond);
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--tag);
-}
-.dslide__art { position: relative; z-index: 1; min-width: 0; display: flex; align-items: center; justify-content: center; container-type: inline-size; }
-.fan.fan--sq { --fan-max: 54cqw; }        /* .fan.x outranks the .fan rule below */
-.fan.fan--three { --fan-max: 48cqw; }
-
-/* the fan: his art at its own shape, cut like stickers, never stretched */
-.fan {
-  /* the cards' height comes from the screen height AND the column's width (cqw),
-     so three cards side by side never run past the slide or over the copy */
-  --fan-base: clamp(280px, 46vh, 560px);
-  --fan-max: 74cqw;
-  --fan-h: min(var(--fan-base), var(--fan-max));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: var(--fan-h);
-}
-.fan__card {
-  position: relative;
-  flex: none;
-  display: block;
-  margin: 0 0 0 calc(var(--fan-h) * -0.16);
-  height: calc(var(--fan-h) * 0.9);
-  aspect-ratio: 4 / 5;
-  background: #111;
-  border: 4px solid #fff;
-  box-shadow: 8px 8px 0 var(--pink);
-  overflow: hidden;
-  transform: rotate(var(--r, 0deg));
-  transition: transform 0.35s var(--spring-soft), box-shadow 0.35s var(--spring-soft);
-}
-.fan__card:first-child { margin-left: 0; }
-.fan__card:nth-child(1) { --r: -4deg; z-index: 3; }
-.fan__card:nth-child(2) { --r: 3deg; z-index: 2; }
-.fan__card:nth-child(3) { --r: 7deg; z-index: 1; }
-.fan__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.fan__card.is-fit img { object-fit: contain; }
-.fan--sq .fan__card { aspect-ratio: 1; height: calc(var(--fan-h) * 0.62); margin-left: calc(var(--fan-h) * -0.1); background: #f2f2f2; }
-.fan--sq .fan__card:first-child { margin-left: 0; }
-.fan--wide .fan__card { --r: -1.5deg; aspect-ratio: 16 / 9; height: auto; width: min(100%, calc(var(--fan-h) * 1.62)); }
+/* ---- CAPTION: a black label along the bottom of a framed picture ---------- */
 .fan__cap {
   position: absolute;
   left: 0;
@@ -3804,26 +3699,6 @@ img[data-club-img]:not([src]), img[data-yt-img]:not([src]) { visibility: hidden;
   line-height: 1.1;
 }
 .fan__cap .tag { font-size: 14px; }
-.fan__play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(64px, 6vw, 104px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 4px solid #fff;
-  background: var(--pink) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'><path d='M2 0 L12 7 L2 14 Z' fill='black'/></svg>") 56% 50% / 34% no-repeat;
-  transition: transform 0.25s var(--spring);
-}
-@media (hover: hover) {
-  .dslide__art a:hover .fan__card:nth-child(1) { transform: rotate(-6deg) translate(-6px, -8px); box-shadow: 12px 12px 0 var(--pink); }
-  .dslide__art a:hover .fan__card:nth-child(2) { transform: rotate(5deg) translate(4px, -4px); }
-  .dslide__art a:hover .fan__card:nth-child(3) { transform: rotate(9deg) translate(8px, 2px); }
-  .dslide__art a:hover .fan--wide .fan__card { transform: rotate(-2.5deg) translate(-4px, -6px); box-shadow: 12px 12px 0 var(--pink); }
-  .dslide__art a:hover .fan__play { transform: translate(-50%, -50%) scale(1.1); }
-}
-.dslide__art > a { display: block; width: 100%; color: inherit; }
 
 /* ---- THE DOORS: five ways in, one row ------------------------------------- */
 .doors {
@@ -4025,23 +3900,8 @@ img[data-club-img]:not([src]), img[data-yt-img]:not([src]) { visibility: hidden;
 .clubpack img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .clubpack.is-fit img { object-fit: contain; }
 .clubpack figcaption, .clubpack .fan__cap { position: absolute; left: 0; right: 0; bottom: 0; }
-.clubstrip { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.clubstrip a {
-  display: block;
-  width: clamp(70px, 6vw, 104px);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #000;
-  border: 3px solid #000;
-  box-shadow: 4px 4px 0 #000;
-  transform: rotate(var(--r, -2deg));
-  transition: transform 0.2s var(--spring);
-}
-.clubstrip a:nth-child(2n) { --r: 2deg; }
-.clubstrip a img { width: 100%; height: 100%; object-fit: cover; }
 @media (hover: hover) {
   a.clubpack:hover { transform: rotate(0.5deg) translate(-3px, -5px); box-shadow: 14px 14px 0 #000; }
-  .clubstrip a:hover { transform: rotate(0deg) translateY(-5px) scale(1.06); }
 }
 
 /* ---- THE ANIMATIONS --------------------------------------------------------- */
@@ -4152,7 +4012,7 @@ html:not(.dark) .pack__month { color: var(--sky-ink); }
   .vtile__kick { font-size: 14.5px; }
 }
 
-/* ---- under 1000px: the deck stacks (art on top), the doors scroll --------- */
+/* ---- narrower screens: the doors scroll sideways, the band stacks -------- */
 @media (max-width: 1400px) {
   .watch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doors { grid-template-columns: repeat(5, minmax(150px, 1fr)); overflow-x: auto; padding: 0 0 10px; scroll-snap-type: x mandatory; }
@@ -4160,12 +4020,6 @@ html:not(.dark) .pack__month { color: var(--sky-ink); }
   .door__pic { width: 100%; aspect-ratio: 16 / 10; }
 }
 @media (max-width: 1000px) {
-  .deck--split .deck__slide { display: block; min-height: 0; }
-  .dslide { grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; padding: 26px var(--gut) calc(50px + 28px); }
-  .dslide__art { order: -1; }
-  .fan { --fan-base: clamp(210px, 54vw, 360px); }
-  .dslide__title { font-size: clamp(40px, 11vw, 72px); }
-  .dslide__title.is-long { font-size: clamp(34px, 8.6vw, 58px); }
   .clubband { grid-template-columns: minmax(0, 1fr); }
   .clubband__art { order: -1; }
   .clubpack { width: min(78%, 400px); }
@@ -4181,7 +4035,7 @@ html:not(.dark) .pack__month { color: var(--sky-ink); }
   .fan__cap { font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fan__card, .door, .vtile, .clubpack, .clubstrip a, .chip-btn, .rail-club { transition: none; }
+  .door, .vtile, .clubpack, .chip-btn, .rail-club { transition: none; }
 }
 
 /* ---- THE CLUB PAGE (/stickerclub) ------------------------------------------ */
@@ -4282,11 +4136,210 @@ html:not(.dark) .tier--club .tier__kick, html:not(.dark) .tier--club .tier__name
 
 /* an empty caption (no live data yet) is not a black bar */
 .fan__cap:empty { display: none; }
-/* a card behind another shows its label on its visible (right) side */
-.fan__card:not(:first-child) .fan__cap { justify-content: flex-end; }
 /* phones and narrow windows: the rail is a top bar there and the dock already has CLUB */
 @media (max-width: 1000px) { .rail .rail-club { display: none; } }
 /* the four spicy cards on the commissions page: one row on a desktop, capped like the rest */
 .price-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 1101px) { .price-grid--four { grid-template-columns: repeat(4, minmax(0, 262px)); } }
 @media (max-width: 560px) { .price-grid--four { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   SITE 4.1 "COLOR CODED"
+   (Nov 29 2026, Justin, on 4.0: "too much dead space in the sticker club
+   panel and slide shows i liked how everything had personality in the big
+   slide bring back the colorfulness" and "all the blue and white are reading
+   the same, color coordinate the different secrtions to break thigns up and
+   make it easer to read")
+
+   * THE DECK is full bleed art again, the way he liked it: his sticker
+     collage behind the club slide; the newest products, the newest animation
+     and his commission pieces behind the others. A .deck__mosaic lays whole
+     pictures edge to edge (never one picture stretched to 2,300px), and the
+     copy sits on the old scrim.
+   * EVERY SECTION HAS ITS OWN COLOR, the same in both themes, on its door,
+     its slide, its band, its buttons and its hover edges:
+         SHOP orange · STICKER CLUB pink · ANIMATIONS violet
+         COMMISSIONS VGen lime (his Sep 4 call: lime is VGen's) · FREE cyan
+     A section carries data-sec; inside it --hue is the fill, --hue-ink the
+     same color dark enough to read as words on a light page, --hue-tint the
+     band behind it. Yellow is still only for prices. The site accent (sky by
+     day, magenta at night) stays on the plain parts: the nav, ENTER THE WALL.
+   * THE CLUB BAND lost its empty space: tighter, with a 2 x 2 grid of the
+     newest packs instead of one big picture over a strip.
+   ========================================================================== */
+:root {
+  --c-shop: #ff8a1f;  --c-shop-ink: #b94a00;
+  --c-club: #ff2ea6;  --c-club-ink: #c4006f;
+  --c-anim: #9b6bff;  --c-anim-ink: #5b2fd6;
+  --c-comms: #c8f000; --c-comms-ink: #4f6600;
+  --c-free: #3fd8e8;  --c-free-ink: #00798a;
+}
+html.dark {
+  --c-shop-ink: #ff8a1f; --c-club-ink: #ff2ea6; --c-anim-ink: #b597ff;
+  --c-comms-ink: #c8f000; --c-free-ink: #3fd8e8;
+}
+[data-sec="shop"]  { --hue: var(--c-shop);  --hue-ink: var(--c-shop-ink);  --hue-tint: #fff0e1; }
+[data-sec="club"]  { --hue: var(--c-club);  --hue-ink: var(--c-club-ink);  --hue-tint: #ffe8f4; }
+[data-sec="anim"]  { --hue: var(--c-anim);  --hue-ink: var(--c-anim-ink);  --hue-tint: #efe9ff; }
+[data-sec="comms"] { --hue: var(--c-comms); --hue-ink: var(--c-comms-ink); --hue-tint: #f4fbd6; }
+[data-sec="free"]  { --hue: var(--c-free);  --hue-ink: var(--c-free-ink);  --hue-tint: #e2fafc; }
+html.dark [data-sec="shop"]  { --hue-tint: #170c02; }
+html.dark [data-sec="club"]  { --hue-tint: #1a0510; }
+html.dark [data-sec="anim"]  { --hue-tint: #100a21; }
+html.dark [data-sec="comms"] { --hue-tint: #0d1100; }
+html.dark [data-sec="free"]  { --hue-tint: #021316; }
+
+/* ---- THE DECK: full bleed again, a color per slide ------------------------- */
+.deck__mosaic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  background: #000;
+}
+.deck__mosaic img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; }
+.deck__mosaic--shop img { background: #e9e9e9; }
+.deck__mosaic--shop > :nth-child(n+5) { display: none; }
+.deck__mosaic--yt > :nth-child(n+2) { display: none; }
+@media (min-width: 1800px) {
+  .deck__mosaic--shop > :nth-child(-n+6) { display: block; }
+  .deck__mosaic--yt > :nth-child(2) { display: block; }
+}
+@media (max-width: 1000px) {
+  .deck__mosaic--shop > :nth-child(n+3), .deck__mosaic--comms > :nth-child(n+3) { display: none; }
+}
+.deck__slide .hero__title { text-transform: uppercase; }
+.deck__slide .hero__title.is-long { font-size: clamp(40px, 5vw, 92px); line-height: 0.92; }
+.deck__slide .hero__panel { max-width: min(760px, 64%); }
+html body .deck__slide[data-sec] .hero__title span { color: var(--hue); }
+html body .deck__slide[data-sec] .hero__flag::before { background: var(--hue); }
+.deck__slide .hero__flag em {
+  font-style: normal;
+  margin-left: 10px;
+  padding: 2px 8px 1px;
+  background: var(--tag);
+  color: #111;
+  letter-spacing: 1px;
+}
+.deck__slide .hero__note {
+  margin: 16px 0 0;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--tag);
+}
+.deck__slide .hero__note b { color: #fff; }
+html body .deck__tab[data-deck-to="0"] { --hue: var(--c-club); }
+html body .deck__tab[data-deck-to="1"] { --hue: var(--c-shop); }
+html body .deck__tab[data-deck-to="2"] { --hue: var(--c-anim); }
+html body .deck__tab[data-deck-to="3"] { --hue: var(--c-comms); }
+html body .deck__tab.is-on { box-shadow: inset 0 -5px 0 var(--hue); color: #fff; }
+html body .deck__tab.is-on b, html body .deck__tab:hover b { color: var(--hue); }
+.deck:has(.deck__slide.is-on[data-sec="club"]) .deck__bar { background: var(--c-club); }
+.deck:has(.deck__slide.is-on[data-sec="shop"]) .deck__bar { background: var(--c-shop); }
+.deck:has(.deck__slide.is-on[data-sec="anim"]) .deck__bar { background: var(--c-anim); }
+.deck:has(.deck__slide.is-on[data-sec="comms"]) .deck__bar { background: var(--c-comms); }
+@media (max-width: 1000px) {
+  .deck__slide .hero__panel { max-width: none; }
+  .deck__slide .hero__title.is-long { font-size: clamp(34px, 8.8vw, 56px); }
+}
+
+/* ---- THE DOORS: each one wears its section's color ------------------------- */
+html body .door[data-sec] { background: var(--hue); color: #000; border-color: #000; }
+html body .door[data-sec]:hover { color: #000; }
+html body .door[data-sec] .door__title span, html body .door[data-sec] .door__go { color: #000; }
+html body .door[data-sec] .door__pic { border-color: #000; background: #fff; }
+html body .door[data-sec] .door__foot { color: #000; }
+@media (hover: hover) { html body .door[data-sec]:hover { box-shadow: 8px 9px 0 var(--shadow); } }
+
+/* ---- SECTION BANDS: a tint edge to edge, a rule in the section's color ----- */
+.secband {
+  position: relative;
+  margin: var(--sec) calc(-1 * var(--gut)) 0;
+  padding: 2px var(--gut) clamp(34px, 3.2vw, 54px);
+  background: var(--hue-tint);
+  border-top: 6px solid var(--hue);
+}
+.secband > .tooth:first-child { margin-top: 30px; }
+.secband + .secband, .secband + .clubband, .clubband + .secband, .secband + .commsad { margin-top: 0; }
+
+/* ---- inside a section: words, buttons, chips, flags and edges in its color - */
+html body [data-sec] .tooth .tooth__tab .accent { color: var(--hue-ink); }
+html body [data-sec] .tooth .tooth__bar { border-top-color: var(--hue); }
+html body [data-sec] .btn--zzz--pink { background: var(--hue); color: #000; }
+html body [data-sec] .btn--zzz--pink:hover { background: #fff; color: #000; }
+html body [data-sec] .btn.price-card__order { background: var(--hue); color: #000; }
+html body [data-sec] .btn.price-card__order:hover { background: var(--ink); color: var(--paper); }
+html body [data-sec] .price-card__tag { background: var(--hue); color: #000; }
+html body [data-sec] .chip-btn[aria-pressed="true"] { background: var(--hue); color: #000; box-shadow: 3px 3px 0 var(--shadow); }
+html body [data-sec] .vtile__media::after { background-color: var(--hue); }
+html body [data-sec] .vtile.is-new .vtile__kick::before { background: var(--hue); }
+html body [data-sec] .tier__perks li::before { background: var(--hue); }
+html body [data-sec] .tier__name span, html body [data-sec] .pack__month, html body [data-sec] .howto li::before { color: var(--hue-ink); }
+html body [data-sec] .tier--club { box-shadow: 8px 8px 0 var(--hue); }
+html body [data-sec] .tier--club .tier__kick, html body [data-sec] .tier--club .tier__name span { color: var(--hue); }
+html body [data-sec] .pack.is-latest::before { background: var(--hue); }
+html body [data-sec] .free-card .btn { background: var(--hue); color: #000; }
+@media (hover: hover) {
+  html body [data-sec] .drop-tile:hover, html body [data-sec] .vtile:hover, html body [data-sec] .pack:hover,
+  html body [data-sec] .tier:hover, html body [data-sec] .price-card:hover, html body [data-sec] .bundle:hover,
+  html body [data-sec] .comms-promo__item:hover { box-shadow: 8px 9px 0 var(--hue); }
+  html body [data-sec] .chip-btn:hover { box-shadow: 4px 5px 0 var(--hue); }
+}
+/* SALE is red, like a sale sticker */
+.drop-tile__flag { background: #e6402e; color: #fff; }
+
+/* ---- THE CLUB BAND: pink in both themes, tighter, packs in a grid ---------- */
+html body .clubband { background: var(--hue, var(--c-club)); padding-top: clamp(30px, 3vw, 54px); padding-bottom: clamp(30px, 3vw, 54px); gap: clamp(24px, 3.4vw, 64px); }
+.clubband__title { font-size: clamp(50px, 5.6vw, 112px); margin: 12px 0 14px; }
+.clubband__perks { margin-bottom: 20px; }
+.packgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(100%, 470px); }
+.packgrid a {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #000;
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  color: #fff;
+  transform: rotate(var(--r, -1.5deg));
+  transition: transform 0.2s var(--spring), box-shadow 0.2s var(--spring);
+}
+.packgrid a:nth-child(2) { --r: 1.5deg; }
+.packgrid a:nth-child(3) { --r: 1deg; }
+.packgrid a:nth-child(4) { --r: -1deg; }
+.packgrid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.packgrid a.is-fit img { object-fit: contain; }
+@media (hover: hover) { .packgrid a:hover { transform: rotate(0deg) translateY(-5px); box-shadow: 9px 10px 0 #000; color: #fff; } }
+.clubband--hero .clubpack { width: min(100%, 400px); }
+
+/* ---- THE COMMISSIONS BAND: the black slab, in VGen lime -------------------- */
+html body .commsad[data-sec] .commsad__title span { color: var(--hue); }
+html body .commsad[data-sec] .commsad__flag:not(.is-full) { background: var(--hue); color: #000; }
+html body .commsad[data-sec] .spicy-row__label { color: var(--hue); }
+html body .commsad[data-sec] { border-top: 6px solid var(--hue); }
+html.dark body .commsad[data-sec] { box-shadow: none; }   /* the old magenta offset under the band */
+
+/* ---- THE RAIL AND THE DOCK speak the same colors --------------------------- */
+html body .rail .nav-btn.nav-btn--shop { background: var(--c-shop); color: #000; }
+html body .rail .nav-btn.nav-btn--shop:hover { background: var(--ink); color: var(--paper); }
+html body .rail .nav-btn.nav-btn--comms:not(.is-full) { background: var(--c-comms); color: #000; border-color: var(--ink); }
+html body .rail .nav-btn.nav-btn--comms:not(.is-full):hover { background: var(--ink); color: var(--paper); }
+html body .rail .rail-club { background: var(--c-club); }
+html body .rail .nav-btn.nav-btn--club.is-here { color: var(--c-club-ink); border-left-color: var(--c-club); }
+html body .dock a.dock--shop { background: var(--c-shop); color: #000; }
+html body .dock a.dock--club { background: var(--c-club); color: #000; }
+html body .dock a:nth-child(2) { background: var(--c-comms); color: #000; }   /* classless link: outranks the site link colors */
+html body .dock a:active { background: #fff; color: #000; }
+@media (hover: none) { .packgrid a:hover { transform: rotate(var(--r, -1.5deg)); } }
+/* 4.1 leftovers in the plain accent: the club page's last line, the commissions badge, buttons that name a section */
+html body [data-sec] .club-cta__line span { color: var(--hue); }
+html body [data-sec] .burst { background: var(--hue); color: #000; }
+html body a.btn[data-sec] { background: var(--hue); color: #000; }
+html body a.btn[data-sec]:hover { background: var(--ink); color: var(--paper); }

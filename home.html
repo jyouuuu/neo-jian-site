@@ -84,112 +84,90 @@
 
     <div class="container">
 
-      <!-- ===================== THE DECK, SPLIT =====================
+      <!-- ===================== THE DECK =====================
            (Sep 4 2026, Justin: "make it a slide show of all the latest news".)
-           (Nov 29 2026, site 4.0, Justin: "overhaul the site to look better and
-           have more usability and more advertisement for other things like the
-           sticker club".) Still the slideshow he asked for, still deck.js, but
-           every slide is SPLIT now: the copy on a black slab, his art framed at
-           its own shape on the right. The old slides stretched one picture
-           across the whole stage, which went soft on his wide monitor.
-           The slides fill themselves (assets/js/live.js):
-             1 THE STICKER CLUB  the newest pack, from his Bluesky reveal
-             2 JUST IN           the newest products, from the live shop
-             3 THE ANIMATION     the newest video, from the YouTube feed
-             4 GET DRAWN         the VGen roster (read live Nov 29 2026)
-           What is typed below is the no script fallback, true as written.
-           ============================================================= -->
-      <section class="deck deck--split" id="deck" aria-roledescription="carousel" aria-label="What's new">
+           (Nov 29 2026, site 4.1, Justin on the 4.0 split slides: "too much dead
+           space in the sticker club panel and slide shows i liked how
+           everything had personality in the big slide bring back the
+           colorfulness".) Full bleed art again behind every slide, the copy on
+           the old scrim, and each slide in its section's color (club pink,
+           shop orange, animation violet, commissions lime):
+             1 THE STICKER CLUB  his sticker collage; the pack line from data/club.js
+             2 JUST IN           the newest products from the live shop (live.js)
+             3 THE ANIMATION     the newest videos from data/youtube.js
+             4 GET DRAWN         his commission pieces; the VGen roster read Nov 29
+           .deck__mosaic lays whole pictures edge to edge (more of them on a
+           wide screen) instead of stretching one. What is typed below is the
+           no script fallback, true as written.
+           ===================================================== -->
+      <section class="deck" id="deck" aria-roledescription="carousel" aria-label="What's new">
         <div class="deck__track">
 
-          <article class="deck__slide is-on" data-deck="club">
-            <div class="dslide">
-              <div class="dslide__copy">
-                <span class="dslide__flag">MONTHLY · MAILED TO YOU</span>
-                <h2 class="dslide__title">THE STICKER <span>CLUB</span></h2>
-                <p class="dslide__line"><b><span data-club-monthword>NOVEMBER</span> PACK:</b> <span data-club-line>2 stickers (1 holo) + 1 Mina bride postcard</span>. A new pack every month.</p>
-                <div class="dslide__cta">
-                  <a class="btn btn--zzz btn--zzz--pink" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">JOIN THE CLUB →</a>
-                  <span class="hero__price">$15/MO</span>
-                  <a class="btn btn--zzz" href="stickerclub">SEE PAST PACKS →</a>
-                </div>
-                <p class="dslide__note" data-club-deadline hidden></p>
+          <article class="deck__slide is-on" data-deck="club" data-sec="club">
+            <img class="deck__art" src="assets/img/hero_stickers.webp" alt="Sticker Club stickers, fanned out" style="object-position: center 20%;" fetchpriority="high" />
+            <div class="hero__panel">
+              <span class="hero__flag">MONTHLY · MAILED TO YOU</span>
+              <div class="hero__title">THE STICKER<br /><span>CLUB</span></div>
+              <p class="hero__offer"><b>2 STICKERS + 1 POSTCARD</b> in your mailbox, every month.<br /><b><span data-club-monthword>NOVEMBER</span>:</b> <span data-club-line>2 stickers (1 holo) + 1 Mina bride postcard</span>.</p>
+              <div class="hero__cta">
+                <a class="btn btn--zzz btn--zzz--pink" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">JOIN THE CLUB →</a>
+                <span class="hero__price">$15/MO</span>
+                <a class="btn btn--zzz" href="stickerclub">SEE THE PACKS →</a>
               </div>
-              <div class="dslide__art">
-                <a href="stickerclub" aria-label="See past Sticker Club packs">
-                  <span class="fan">
-                    <span class="fan__card" data-club-slot><img data-club-img="0" data-big alt="" /><span class="fan__cap" data-club-cap></span></span>
-                    <span class="fan__card" data-club-slot><img data-club-img="1" alt="" /><span class="fan__cap" data-club-cap></span></span>
-                  </span>
-                </a>
+              <p class="hero__note" data-club-deadline hidden></p>
+            </div>
+          </article>
+
+          <article class="deck__slide" data-deck="shop" data-sec="shop" data-shop-slide>
+            <div class="deck__mosaic deck__mosaic--shop" data-shop-mosaic aria-hidden="true">
+              <img src="assets/img/drop/sticker-cate.webp" alt="" loading="lazy" />
+              <img src="assets/img/drop/card-lace.webp" alt="" loading="lazy" />
+              <img src="assets/img/drop/charm-maid.webp" alt="" loading="lazy" />
+              <img src="assets/img/drop/card-mina.webp" alt="" loading="lazy" />
+              <img src="assets/img/drop/sticker-heart.webp" alt="" loading="lazy" />
+              <img src="assets/img/drop/charm-mina.webp" alt="" loading="lazy" />
+            </div>
+            <div class="hero__panel">
+              <span class="hero__flag" data-shop-flag>THE SHOP</span>
+              <div class="hero__title" data-shop-title>STICKERS, CHARMS + <span>PRINTS</span></div>
+              <p class="hero__offer" data-shop-line>Holo stickers, photo cards, acrylic charms and art prints.</p>
+              <div class="hero__cta">
+                <a class="btn btn--zzz btn--zzz--pink" data-shop-top href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP IT →</a>
+                <a class="btn btn--zzz" href="#shop">SEE THE SHELF ↓</a>
               </div>
             </div>
           </article>
 
-          <article class="deck__slide" data-deck="shop" data-shop-slide>
-            <div class="dslide">
-              <div class="dslide__copy">
-                <span class="dslide__flag" data-shop-flag>THE SHOP</span>
-                <h2 class="dslide__title" data-shop-title>STICKERS, CHARMS + <span>PRINTS</span></h2>
-                <p class="dslide__line" data-shop-line>Holo stickers, photo cards, acrylic charms and art prints.</p>
-                <div class="dslide__cta">
-                  <a class="btn btn--zzz btn--zzz--pink" data-shop-top href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP IT →</a>
-                  <a class="btn btn--zzz" href="#shop">SEE THE SHELF ↓</a>
-                </div>
-              </div>
-              <div class="dslide__art">
-                <a data-shop-art href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener" aria-label="Open the shop">
-                  <span class="fan fan--sq">
-                    <span class="fan__card"><img src="assets/img/drop/sticker-cate.webp" alt="CATE holo sticker" loading="lazy" /><span class="fan__cap" data-cap></span></span>
-                    <span class="fan__card"><img src="assets/img/drop/charm-maid.webp" alt="Maid Skull acrylic charm" loading="lazy" /><span class="fan__cap" data-cap></span></span>
-                    <span class="fan__card"><img src="assets/img/drop/card-lace.webp" alt="Maid Mina lace photocard" loading="lazy" /><span class="fan__cap" data-cap></span></span>
-                  </span>
-                </a>
+          <article class="deck__slide" data-deck="watch" data-sec="anim">
+            <div class="deck__mosaic deck__mosaic--yt" aria-hidden="true">
+              <img data-yt-img data-yt-index="0" data-big alt="" loading="lazy" />
+              <img data-yt-img data-yt-index="1" data-big alt="" loading="lazy" />
+            </div>
+            <div class="hero__panel">
+              <span class="hero__flag">NEW ON YOUTUBE · <span data-yt-kick>DEADLOCK ANIMATION</span></span>
+              <div class="hero__title is-long" data-yt-title>VENATOR PUTS MINA IN HER <span>PLACE</span></div>
+              <p class="hero__offer">The Deadlock heroes, <b>drawn and talking</b>.</p>
+              <div class="hero__cta">
+                <a class="btn btn--zzz btn--zzz--pink" data-yt-link href="https://www.youtube.com/@jiansketch" target="_blank" rel="noopener">WATCH IT →</a>
+                <a class="btn btn--zzz" href="https://www.youtube.com/@jiansketch?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE →</a>
               </div>
             </div>
           </article>
 
-          <article class="deck__slide" data-deck="watch">
-            <div class="dslide">
-              <div class="dslide__copy">
-                <span class="dslide__flag">NEW ON YOUTUBE · <span data-yt-kick>DEADLOCK ANIMATION</span></span>
-                <h2 class="dslide__title is-long" data-yt-title>Venator Puts Mina in Her Place</h2>
-                <p class="dslide__line">The Deadlock heroes, <b>drawn and talking</b>.</p>
-                <div class="dslide__cta">
-                  <a class="btn btn--zzz btn--zzz--pink" data-yt-link href="https://www.youtube.com/@jiansketch" target="_blank" rel="noopener">WATCH IT →</a>
-                  <a class="btn btn--zzz" href="https://www.youtube.com/@jiansketch?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE →</a>
-                </div>
-              </div>
-              <div class="dslide__art">
-                <a data-yt-link href="https://www.youtube.com/@jiansketch" target="_blank" rel="noopener" aria-label="Watch the newest animation">
-                  <span class="fan fan--wide">
-                    <span class="fan__card"><img data-yt-img data-big alt="" loading="lazy" /><span class="fan__play" aria-hidden="true"></span></span>
-                  </span>
-                </a>
-              </div>
+          <article class="deck__slide" data-deck="comms" data-sec="comms">
+            <div class="deck__mosaic deck__mosaic--comms" aria-hidden="true">
+              <img src="assets/img/comms/fullbody.webp" alt="" loading="lazy" />
+              <img src="assets/img/comms/icon.webp" alt="" loading="lazy" />
+              <img src="assets/img/comms/ych-selfie.webp" alt="" loading="lazy" />
             </div>
-          </article>
-
-          <article class="deck__slide" data-deck="comms">
-            <div class="dslide">
-              <div class="dslide__copy">
-                <span class="dslide__flag">COMMISSIONS · OPEN ON VGEN <em data-until="2026-12-01T04:59:00Z">15% OFF THROUGH NOV 30</em></span>
-                <h2 class="dslide__title">GET YOUR CHARACTER <span>DRAWN</span></h2>
-                <p class="dslide__line"><b>Icons, full body pieces and the D.Va selfie YCH.</b> You approve the sketch before I render.</p>
-                <div class="dslide__cta">
-                  <a class="btn btn--zzz btn--zzz--pink" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">ORDER ON VGEN →</a>
-                  <span class="hero__price">FROM $30</span>
-                  <a class="btn btn--zzz" href="commissions">SEE PRICES →</a>
-                </div>
-              </div>
-              <div class="dslide__art">
-                <a href="commissions" aria-label="See the commission prices">
-                  <span class="fan fan--three">
-                    <span class="fan__card"><img src="assets/img/comms/fullbody.webp" alt="Full body commission example" loading="lazy" /><span class="fan__cap"><span>FULL BODY</span><span class="tag">$150</span></span></span>
-                    <span class="fan__card"><img src="assets/img/comms/icon.webp" alt="Icon commission example" loading="lazy" /><span class="fan__cap"><span>ICON</span><span class="tag">$65</span></span></span>
-                    <span class="fan__card"><img src="assets/img/comms/ych-selfie.webp" alt="D.Va selfie YCH example" loading="lazy" /><span class="fan__cap"><span>D.VA YCH</span><span class="tag">$30</span></span></span>
-                  </span>
-                </a>
+            <div class="hero__panel">
+              <span class="hero__flag">COMMISSIONS · OPEN ON VGEN <em data-until="2026-12-01T04:59:00Z">15% OFF THROUGH NOV 30</em></span>
+              <div class="hero__title">GET YOUR CHARACTER<br /><span>DRAWN</span></div>
+              <p class="hero__offer"><b>Icons, full body pieces and the D.Va selfie YCH.</b> You approve the sketch before I render.</p>
+              <div class="hero__cta">
+                <a class="btn btn--zzz btn--zzz--pink" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">ORDER ON VGEN →</a>
+                <span class="hero__price">FROM $30</span>
+                <a class="btn btn--zzz" href="commissions">SEE PRICES →</a>
               </div>
             </div>
           </article>
@@ -216,23 +194,23 @@
            the live shop, the club's from the newest pack, the animations' from
            the newest video. -->
       <nav class="doors" aria-label="Start here">
-        <a class="door" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener" data-shop-door>
+        <a class="door" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener" data-shop-door data-sec="shop">
           <span class="door__pic"><img src="assets/img/drop/sticker-cate.webp" alt="" loading="lazy" width="240" height="240" /></span>
           <span class="door__txt"><b class="door__title">THE <span>SHOP</span></b><span class="door__foot"><span data-shop-from></span><span class="door__go">GO →</span></span></span>
         </a>
-        <a class="door" href="stickerclub">
+        <a class="door" href="stickerclub" data-sec="club">
           <span class="door__pic"><img data-club-img="0" alt="" /></span>
           <span class="door__txt"><b class="door__title">STICKER <span>CLUB</span></b><span class="door__foot"><span class="tag">$15/MO</span><span class="door__go">GO →</span></span></span>
         </a>
-        <a class="door" href="#watch">
+        <a class="door" href="#watch" data-sec="anim">
           <span class="door__pic"><img data-yt-img alt="" /></span>
           <span class="door__txt"><b class="door__title">THE <span>ANIMATIONS</span></b><span class="door__foot"><span>FREE</span><span class="door__go">WATCH →</span></span></span>
         </a>
-        <a class="door" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">
+        <a class="door" href="https://vgen.co/jiansketch" target="_blank" rel="noopener" data-sec="comms">
           <span class="door__pic"><img src="assets/img/comms/icon.webp" alt="" loading="lazy" width="240" height="288" /></span>
           <span class="door__txt"><b class="door__title">GET <span>DRAWN</span></b><span class="door__foot"><span class="tag">FROM $30</span><span class="door__go">GO →</span></span></span>
         </a>
-        <a class="door" href="free">
+        <a class="door" href="free" data-sec="free">
           <span class="door__pic"><img src="assets/img/thumbs/sketch.webp" alt="" loading="lazy" width="240" height="240" /></span>
           <span class="door__txt"><b class="door__title">FREE <span>STUFF</span></b><span class="door__foot"><span class="tag">$0</span><span class="door__go">GO →</span></span></span>
         </a>
@@ -246,7 +224,7 @@
            a sale runs, nothing sold out, always whole rows. If the shop can't
            be reached, the button below is all that shows. Nothing to update by
            hand here, ever. -->
-      <section class="shelfsec" id="shop" data-shelf aria-label="The shop">
+      <section class="secband shelfsec" id="shop" data-sec="shop" data-shelf aria-label="The shop">
         <div class="tooth">
           <div class="tooth__tab">THE <span class="accent">SHOP</span></div>
           <div class="tooth__bar"><span class="tooth__note">STRAIGHT FROM THE STORE · NEWEST FIRST · PICK A SHELF</span></div>
@@ -266,7 +244,7 @@
            while the newest pack is this month's. The perks are the live Patreon
            tier's own words, read Nov 29 2026. Suggestive pack pictures hide when
            a visitor turns SUGGESTIVE off; a clean pack shows instead. -->
-      <section class="clubband" id="club" aria-label="The Sticker Club">
+      <section class="clubband" id="club" data-sec="club" aria-label="The Sticker Club">
         <div class="clubband__copy">
           <span class="clubband__flag">MONTHLY · MAILED TO YOU</span>
           <h2 class="clubband__title">THE STICKER<br />CLUB</h2>
@@ -286,8 +264,7 @@
           <p class="clubband__fine">Billed monthly on Patreon. US shipping. Cancel any time. <a href="stickerclub#tiers">Tiers start at $3.</a></p>
         </div>
         <div class="clubband__art">
-          <a class="clubpack" href="stickerclub" data-club-slot aria-label="See past Sticker Club packs"><img data-club-img="0" data-big alt="" /><span class="fan__cap" data-club-cap></span></a>
-          <div class="clubstrip" data-club-strip hidden></div>
+          <div class="packgrid" data-club-grid></div>
         </div>
       </section>
 
@@ -296,7 +273,8 @@
            its Deadlock animations were the biggest thing he had going. The
            tiles are the newest regular videos from data/youtube.js
            (tools/update_youtube.py, refreshed with the x post). -->
-      <div class="tooth" id="watch">
+      <section class="secband" id="watch" data-sec="anim" aria-label="The animations">
+      <div class="tooth">
         <div class="tooth__tab">THE <span class="accent">ANIMATIONS</span></div>
         <div class="tooth__bar"><span class="tooth__note">THE DEADLOCK HEROES, DRAWN AND TALKING · NEWEST FIRST</span></div>
       </div>
@@ -305,6 +283,7 @@
         <a class="btn btn--zzz btn--zzz--pink" href="https://www.youtube.com/@jiansketch?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE ON YOUTUBE →</a>
         <a class="btn btn--zzz" href="https://www.youtube.com/@jiansketch/videos" target="_blank" rel="noopener">EVERY VIDEO →</a>
       </div>
+      </section>
 
       <!-- ===================== THE COMMISSION SHEET =====================
            (Aug 14 2026, Justin: "advertise the commission sheet on the front
@@ -316,7 +295,7 @@
            when SUGGESTIVE is off; the Christmas pinup chip hides itself after
            its Dec 6 order cutoff, the sale chip after the sale. If the VGen
            roster changes, change this AND commissions.html. -->
-      <section class="commsad">
+      <section class="commsad" data-sec="comms">
         <span class="commsad__flag" data-slots-flag>COMMISSIONS OPEN ON VGEN</span><span class="commsad__deal" data-until="2026-12-01T04:59:00Z">15% OFF EVERY CARD THROUGH NOV 30</span>
         <h2 class="commsad__title">GET YOUR CHARACTER<br /><span>DRAWN</span></h2>
         <p class="commsad__blurb">You approve the sketch before I render. Files at print size.</p>
