@@ -46,7 +46,25 @@ SUGGESTIVE = {
     "2024/128", "2024/17", "2024/63", "2024/9", "2024/91",
     "2025/gift", "2025/grill", "2025/meiow", "2025/skully_ly_001",
     "2025/sqauirbvc", "2025/vale", "2025/witches_final", "2025/ws_sketch",
+    # 2026 set (Nov 29 2026, Justin's "go" on the 163 picks): bikini, lingerie, bunny suits, heavy cleavage
+    "2026/10", "2026/17", "2026/20", "2026/24", "2026/34", "2026/53", "2026/62", "2026/63", "2026/65",
+    "2026/70", "2026/93", "2026/95", "2026/97", "2026/99", "2026/107", "2026/113", "2026/115", "2026/119",
+    "2026/125", "2026/126", "2026/129", "2026/130", "2026/131", "2026/136", "2026/140", "2026/143",
+    "2026/145", "2026/147", "2026/148", "2026/149", "2026/150", "2026/151", "2026/152", "2026/153",
+    "2026/157", "2026/159", "2026/161", "2026/162", "2026/163",
 }
+
+
+def flat(im):
+    """RGB on white. (Nov 29 2026) A see-through sticker or charm export used to go through convert("RGB"),
+    which keeps whatever color sits under the clear pixels (white in the neocities files, often black in
+    Clip Studio exports); white is how every older see-through piece reads on the wall."""
+    if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+        im = im.convert("RGBA")
+        bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+        bg.alpha_composite(im)
+        return bg.convert("RGB")
+    return im.convert("RGB")
 
 
 def out_year(y):
@@ -97,12 +115,12 @@ def process(year, fname):
         with Image.open(src) as im:
             w, h = im.size
             if not os.path.exists(full_abs) and not animated:
-                im2 = im.convert("RGB")
+                im2 = flat(im)
                 if max(im2.size) > FULL_EDGE:
                     im2.thumbnail((FULL_EDGE, FULL_EDGE), Image.LANCZOS)
                 im2.save(full_abs, "WEBP", quality=82, method=6)
             if not os.path.exists(thumb_abs):
-                im3 = im.convert("RGB")
+                im3 = flat(im)
                 # center-crop square
                 side = min(im3.size)
                 left = (im3.width - side) // 2

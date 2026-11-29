@@ -91,6 +91,11 @@ variants, promos and anything NSFW out of the wall set. Keep that rule when
 adding. `tools/contact_sheets.py 2026` builds labeled review grids into
 %TEMP%\jian_review if you want to eyeball a batch before publishing.
 
+**The 2026 set (Nov 29 2026, 163 pieces)** is numbered 1 to 163 in date order, so the newest shows first
+and the lightbox says "piece #163". Suggestive pieces are listed under SUGGESTIVE in `optimize_art.py` as
+`2026/<number>`; see-through stickers and charms are put on white (`flat()`), the way every older
+see-through piece reads. Every piece was cleared by him before it went up.
+
 ## Writing a blog post
 
 1. Make a folder `posts/YYYY-MM-DD-my-title/`.
