@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "zOlaRO-992U",
+      "title": "Pocket Calls Mina Out | Deadlock Animation",
+      "date": "2026-11-30"
+    },
+    {
       "id": "OTqXzOtgbO4",
       "title": "Venator Puts Mina in Her Place | Deadlock Animation",
       "date": "2026-11-27"
@@ -36,14 +41,14 @@ window.JIAN_YT = {
       "id": "gMGw_GbkwC0",
       "title": "My Neighbor Skully",
       "date": "2025-06-07"
-    },
-    {
-      "id": "EUiCmJnMgrs",
-      "title": "How Did I Make Pikmin RAP",
-      "date": "2025-03-05"
     }
   ],
   "shorts": [
+    {
+      "id": "4LcCYW8SvSg",
+      "title": "Pocket Calls Mina Out | Deadlock Animation",
+      "date": "2026-11-29"
+    },
     {
       "id": "M_rtYtojv6c",
       "title": "Infernus Roasts Mina's Fake ID",
@@ -78,11 +83,6 @@ window.JIAN_YT = {
       "id": "wYxox_cddzg",
       "title": "Mina",
       "date": "2026-11-20"
-    },
-    {
-      "id": "ddPt4USsoPM",
-      "title": "Can you spot the 5 differences on Seven? 👀",
-      "date": "2026-11-19"
     }
   ]
 };
