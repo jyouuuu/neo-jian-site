@@ -209,6 +209,9 @@
     for (var i = 0; i < cats.length; i++) if (KIND[cats[i]]) return KIND[cats[i]];
     return "";
   }
+  function shopPath(u) {
+    try { return encodeURI(decodeURI(u)); } catch (e) { return u; }
+  }
   function norm(p) {
     var opts = p.options || [];
     var live = opts.filter(function (o) { return !o.sold_out; });
@@ -220,7 +223,9 @@
     var img = p.images && p.images[0] ? p.images[0].secure_url || p.images[0].url : "";
     return {
       name: cleanName(p.name),
-      url: SHOP + encodeURI(p.url || ("/product/" + p.permalink)),
+      // Nov 30 2026: the shop API already percent encodes p.url (the Fridge Peekers address starts with an emoji),
+      // so encodeURI alone encoded it twice and the tile opened the shop home. Decode first, then encode once.
+      url: SHOP + shopPath(p.url || ("/product/" + p.permalink)),
       img: img,
       price: lo,
       from: hi > lo,
