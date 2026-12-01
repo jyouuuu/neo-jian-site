@@ -4281,3 +4281,69 @@ html body .commsad .commsad__title span { color: inherit; }
 html.dark body .commsad { box-shadow: none; }        /* the old magenta offset under the band */
 html body .commsad .btn--zzz:not(.btn--zzz--pink) { background: transparent; color: #fff; border: 2px solid #fff; box-shadow: none; }
 html body .commsad .btn--zzz:not(.btn--zzz--pink):hover { background: #fff; color: #000; }
+
+/* ==========================================================================
+   THE CLUB PAGE ON A PHONE
+   (Drafted Nov 30 2026 from that day's phone walk through.) On a 393 px
+   wide phone the first screen of /stickerclub was the pack photo and nothing
+   else: the $15 price and JOIN THE CLUB sat 1,041 px down, and Safari shows
+   about 660 px. Under 640 px the hero now reads: the title on one line, this
+   month's pack line (and the "join by" line while it shows) beside the
+   photo, then JOIN and the price, all above the dock. Wider screens keep
+   the two columns they had.
+   .clubband__next is the one line under the button (every width): it says
+   what Patreon asks for next, because the JOIN link lands on Patreon's bare
+   "Log in or sign up" screen with no name, tier or price on it.
+   ========================================================================== */
+.clubband__next {
+  flex: 0 0 100%;                         /* its own row under the button, at every width */
+  margin: 0;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+  color: rgba(0, 0, 0, 0.8);
+  text-wrap: balance;
+}
+@media (max-width: 640px) {
+  html body .clubband--hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto 1fr;      /* the pack line's row takes what the photo leaves */
+    grid-template-areas:
+      "flag  flag"
+      "title title"
+      "pack  art"
+      "dead  art"
+      "cta   cta"
+      "perks perks"
+      "fine  fine";
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: start;
+    padding-top: 14px;
+    padding-bottom: 28px;
+  }
+  /* the copy's parts become the band's own grid cells, so the photo can sit between them */
+  .clubband--hero .clubband__copy { display: contents; }
+  .clubband--hero .clubband__flag { grid-area: flag; justify-self: start; line-height: 1.3; }
+  /* one line: the size follows the screen, so THE STICKER CLUB fills the row (it wraps if it ever cannot) */
+  .clubband--hero .clubband__title { grid-area: title; margin: 6px 0 10px; font-size: calc((100vw - 34px) / 6.6); }
+  .clubband--hero .clubband__title br { display: none; }
+  .clubband--hero .clubband__art { grid-area: art; order: 0; justify-items: end; }
+  .clubband--hero .clubpack { width: 100%; }
+  /* a short screen (an iPhone SE shows about 550 px): the photo gives way so JOIN still clears the dock */
+  @supports (height: 100svh) {
+    .clubband--hero .clubpack { width: min(100%, max(118px, calc((100svh - 372px) * 0.8))); }
+  }
+  /* the photo is half as wide here, so its label is slimmer: it covers the same share as before */
+  .clubband--hero .clubpack .fan__cap { padding: 4px 8px 3px; font-size: 11.5px; letter-spacing: 1px; }
+  .clubband--hero .clubband__pack { grid-area: pack; align-self: center; margin: 0; }
+  .clubband--hero .clubband__pack b { display: table; margin: 0 0 8px; }
+  .clubband--hero .clubband__deadline { grid-area: dead; align-self: end; margin: 8px 0 0; line-height: 1.5; }
+  .clubband--hero .clubband__cta { grid-area: cta; margin-top: 12px; gap: 10px 16px; }
+  .clubband--hero .clubband__next { order: 1; }
+  .clubband--hero .clubband__more { order: 2; }
+  .clubband--hero .clubband__perks { grid-area: perks; margin: 22px 0 0; }
+  .clubband--hero .clubband__fine { grid-area: fine; }
+}
