@@ -375,7 +375,7 @@
     /* the ticker learns what is new */
     $$("[data-live-ticker]").forEach(function (tr) {
       var bits = ["NEW IN THE SHOP: <b>" + esc(fresh[0].name) + "</b>"];
-      if (onSale) bits.push("<b>" + onSale + " ITEMS ON SALE</b>");
+      if (onSale) bits.push("<b>" + onSale + (onSale === 1 ? " ITEM" : " ITEMS") + " ON SALE</b>");
       tickerAdd(tr, bits);
     });
   }
