@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "fAwz2x6llmI",
+      "title": "Mina Hates Drifter's Coat | Deadlock Animation",
+      "date": "2026-12-02"
+    },
+    {
       "id": "zOlaRO-992U",
       "title": "Pocket Calls Mina Out | Deadlock Animation",
       "date": "2026-11-30"
@@ -36,14 +41,19 @@ window.JIAN_YT = {
       "id": "ssh5HF2jYJ8",
       "title": "Average Doorman Interaction",
       "date": "2026-05-13"
-    },
-    {
-      "id": "gMGw_GbkwC0",
-      "title": "My Neighbor Skully",
-      "date": "2025-06-07"
     }
   ],
   "shorts": [
+    {
+      "id": "iRt7bcGoo9Y",
+      "title": "Mina Hates Drifter's Coat | Deadlock Animation",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "b-EomENY-Ik",
+      "title": "Mina Roasts Dynamo's Teacher Pay",
+      "date": "2026-12-02"
+    },
     {
       "id": "4LcCYW8SvSg",
       "title": "Pocket Calls Mina Out | Deadlock Animation",
@@ -73,16 +83,6 @@ window.JIAN_YT = {
       "id": "i238qMx0xw0",
       "title": "Pocket x Mina",
       "date": "2026-11-24"
-    },
-    {
-      "id": "QJkR9zbL4cA",
-      "title": "Seven Roasts Mina's Fashion Week Look | Deadlock Animation",
-      "date": "2026-11-22"
-    },
-    {
-      "id": "wYxox_cddzg",
-      "title": "Mina",
-      "date": "2026-11-20"
     }
   ]
 };
