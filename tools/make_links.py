@@ -1,4 +1,7 @@
-"""Counted short links for the bios: jiansketch.com/club, /shop, /vgen ... (Nov 13 2026).
+"""Counted short links: jiansketch.com/club, /shop, /vgen ... (Nov 13 2026, made for the bios).
+
+Since Dec 3 2026 no profile uses them (README, "Counted short links"): they stay up for old posts, and none goes back into
+a bio without Justin's word.
 
 (Justin: "help me build click through rate for all my links and who is actually clicking on sites, why they are
 clicking, what posts are getting them to click and most importantly what they are clicking".)

@@ -111,7 +111,10 @@ The blog is linked from every footer (BLOG under MORE). Home has not shown posts
 
 ## Counted short links (Nov 13 2026)
 
-`club`, `patreon`, `shop`, `vgen`, `youtube` and `x` (`jiansketch.com/club` ...) are the links for the bios. Each
+`club`, `patreon`, `shop`, `vgen`, `youtube` and `x` (`jiansketch.com/club` ...) were made for the bios. **Since Dec 3
+2026 no profile uses them** (the last were YouTube's channel links, Justin: "swap the channel links too"): every bio,
+video and button opens the place itself, and none of these goes back into one without his word. They keep working
+where an old post still has one. Each
 page counts one visit in Google Analytics (same property as the shop), tagged with the app it was tapped in, and
 opens the real place in the same instant (since Dec 2 2026 the count is sent in the background and nothing is
 downloaded on the way; before that the page waited for Google's script first). The shop also gets the tags, so its
