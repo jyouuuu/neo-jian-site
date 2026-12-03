@@ -121,7 +121,9 @@ Analytics knows which profile sent the visitor. The Post Scheduler's **Link clic
 `jiansketch.com/shop?bsky`.
 Since Dec 2 2026 `club` goes straight to Patreon ("have the link hyper link to the patreon and make it quicker"), at
 the address Patreon itself forwards to (`/cw/jiansketch`), which saves that forward. From Nov 29 to Dec 2 it opened
-this site's own `/stickerclub` first; that page is still in the rail and the dock.
+this site's own `/stickerclub` first. Since Dec 3 2026 the rail row, the rail card, the footer word, the dock, the home
+door and the JOIN buttons outside `/stickerclub` open Patreon directly again too; `/stickerclub` is linked from SEE THE
+PACKS, SEE PAST PACKS and the pack pictures.
 
 ## Deploy (GitHub Pages)
 

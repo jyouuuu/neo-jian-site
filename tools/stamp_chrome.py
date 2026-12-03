@@ -42,6 +42,12 @@ PAGES = {
     "404.html": None,
 }
 
+# Dec 3 2026: everything that says CLUB opens Patreon directly again, as before site 4.0 (the rail row, the rail card, the
+# footer word, the phone dock; home.html's JOIN buttons and door and commissions.html's tier button by hand). /stickerclub
+# stays, linked from SEE THE PACKS, SEE PAST PACKS and the pack pictures.
+PATREON = "https://www.patreon.com/jiansketch"
+OUTSIDE = {"stickerclub": PATREON}  # a rail row that opens another site instead of its page
+
 NAV = [  # (key, label, extra class)
     ("home", "HOME", ""),
     ("art", "ART", ""),
@@ -54,7 +60,9 @@ NAV = [  # (key, label, extra class)
 
 def rail(here, p):
     rows = "\n".join(
-        '      <a class="nav-btn%s%s" href="%s%s">%s</a>' % (extra, " is-here" if key == here else "", p, key, label)
+        ('      <a class="nav-btn%s%s" href="%s" target="_blank" rel="noopener">%s</a>' % (extra, " is-here" if key == here else "", OUTSIDE[key], label)
+         if key in OUTSIDE else
+         '      <a class="nav-btn%s%s" href="%s%s">%s</a>' % (extra, " is-here" if key == here else "", p, key, label))
         for key, label, extra in NAV
     )
     return """<aside class="rail">
@@ -77,7 +85,7 @@ def rail(here, p):
     </nav>
 
     <!-- the club, on every page: the newest pack's picture from data/club.js (live.js) -->
-    <a class="rail-club" href="{p}stickerclub" aria-label="The Sticker Club, 15 dollars a month">
+    <a class="rail-club" href="{club}" target="_blank" rel="noopener" aria-label="The Sticker Club, 15 dollars a month">
       <span class="rail-club__pic"><img data-club-img="0" alt="" /></span>
       <span class="rail-club__txt"><b>STICKER CLUB</b><span>THE <span data-club-monthword>NOVEMBER</span> PACK</span><i class="tag">$15/MO</i></span>
     </a>
@@ -93,23 +101,23 @@ def rail(here, p):
         </span>
       </button>
     </div>
-  </aside>""".format(p=p, rows=rows)
+  </aside>""".format(p=p, rows=rows, club=PATREON)
 
 
 def links(p):
     return """<span class="footer__links">
-        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="{p}stickerclub">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
+        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="{club}">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
         <span><em>FOLLOW</em><a href="https://www.youtube.com/@jiansketch">youtube</a><a href="https://www.tiktok.com/@jiansketch">tiktok</a><a href="https://www.instagram.com/jiansketch/">ig</a><a href="https://x.com/jiansketch">x</a><a href="https://bsky.app/profile/jiansketch.com">bsky</a></span>
         <span><em>MORE</em><a href="https://www.patreon.com/jiansketch">patreon</a><a href="https://ko-fi.com/N4N426AHW">ko-fi</a><a href="{p}blog">blog</a><a href="{p}feed.xml">rss</a><a href="{p}privacy">privacy</a></span>
-      </span>""".format(p=p)
+      </span>""".format(p=p, club=PATREON)
 
 
 def dock(p):
     return """<nav class="dock" aria-label="Quick links">
     <a class="dock--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
     <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS</a>
-    <a class="dock--club" href="{p}stickerclub">♥ CLUB</a>
-  </nav>""".format(p=p)
+    <a class="dock--club" href="{club}" target="_blank" rel="noopener">♥ CLUB</a>
+  </nav>""".format(p=p, club=PATREON)
 
 
 RAIL_RX = re.compile(r'<aside class="rail">.*?</aside>', re.S)
