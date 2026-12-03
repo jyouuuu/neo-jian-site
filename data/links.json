@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-03",
  "ga": "G-NRPNK1EVQ2",
  "tags": {
   "bsky": "bluesky",
@@ -19,14 +19,14 @@
   {
    "slug": "club",
    "url": "https://jiansketch.com/club",
-   "dest": "https://jiansketch.com/stickerclub",
-   "name": "the Sticker Club",
-   "goes": "Club page"
+   "dest": "https://www.patreon.com/cw/jiansketch",
+   "name": "the Sticker Club on Patreon",
+   "goes": "Patreon"
   },
   {
    "slug": "patreon",
    "url": "https://jiansketch.com/patreon",
-   "dest": "https://www.patreon.com/jiansketch",
+   "dest": "https://www.patreon.com/cw/jiansketch",
    "name": "Patreon",
    "goes": "Patreon"
   },

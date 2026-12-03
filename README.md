@@ -112,14 +112,16 @@ The blog is linked from every footer (BLOG under MORE). Home has not shown posts
 ## Counted short links (Nov 13 2026)
 
 `club`, `patreon`, `shop`, `vgen`, `youtube` and `x` (`jiansketch.com/club` ...) are the links for the bios. Each
-page counts one visit in Google Analytics (same property as the shop), tagged with the app it was tapped in, then
-opens the real place in about a quarter of a second; the shop also gets the tags, so its Analytics knows which
-profile sent the visitor. The Post Scheduler's **Link clicks** page reads the counts back. `data/links.json` is the
-list it reads. To add or change one, edit `LINKS` in `tools/make_links.py` and run `python tools/make_links.py`.
-Bluesky's app hides where a tap came from, so its links carry a tag: `jiansketch.com/shop?bsky`.
-Since Nov 29 2026 `club` opens this site's own `/stickerclub` (the newest pack, then JOIN through Patreon's tier
-checkout) instead of patreon.com, so a tap from a bio no longer meets Patreon's blurred age check first. `patreon`
-still opens Patreon.
+page counts one visit in Google Analytics (same property as the shop), tagged with the app it was tapped in, and
+opens the real place in the same instant (since Dec 2 2026 the count is sent in the background and nothing is
+downloaded on the way; before that the page waited for Google's script first). The shop also gets the tags, so its
+Analytics knows which profile sent the visitor. The Post Scheduler's **Link clicks** page reads the counts back.
+`data/links.json` is the list it reads. To add or change one, edit `LINKS` in `tools/make_links.py` and run
+`python tools/make_links.py`. Bluesky's app hides where a tap came from, so its links carry a tag:
+`jiansketch.com/shop?bsky`.
+Since Dec 2 2026 `club` goes straight to Patreon ("have the link hyper link to the patreon and make it quicker"), at
+the address Patreon itself forwards to (`/cw/jiansketch`), which saves that forward. From Nov 29 to Dec 2 it opened
+this site's own `/stickerclub` first; that page is still in the rail and the dock.
 
 ## Deploy (GitHub Pages)
 
