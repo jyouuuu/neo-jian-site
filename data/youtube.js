@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "XXMw1St50kw",
+      "title": "Infernus Busts Mina's Fake ID | Deadlock Animation",
+      "date": "2026-12-03"
+    },
+    {
       "id": "fAwz2x6llmI",
       "title": "Mina Hates Drifter's Coat | Deadlock Animation",
       "date": "2026-12-02"
@@ -36,14 +41,14 @@ window.JIAN_YT = {
       "id": "bb67_6vkgMg",
       "title": "Pocket x Mina | Deadlock Animation",
       "date": "2026-11-19"
-    },
-    {
-      "id": "ssh5HF2jYJ8",
-      "title": "Average Doorman Interaction",
-      "date": "2026-05-13"
     }
   ],
   "shorts": [
+    {
+      "id": "0GhODzF0FSI",
+      "title": "Infernus Busts Mina's Fake ID | Deadlock Animation",
+      "date": "2026-12-03"
+    },
     {
       "id": "iRt7bcGoo9Y",
       "title": "Mina Hates Drifter's Coat | Deadlock Animation",
@@ -78,11 +83,6 @@ window.JIAN_YT = {
       "id": "Ew8CK9-6rMc",
       "title": "Pause to see your Deadlock wife. Who did you get? 👀",
       "date": "2026-11-25"
-    },
-    {
-      "id": "i238qMx0xw0",
-      "title": "Pocket x Mina",
-      "date": "2026-11-24"
     }
   ]
 };
