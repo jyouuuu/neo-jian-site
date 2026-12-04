@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "uc418h4pcA4",
+      "title": "Mina vs Pocket, Seven and Venator | Deadlock Animation Compilation Vol 1",
+      "date": "2026-12-04"
+    },
+    {
       "id": "XXMw1St50kw",
       "title": "Infernus Busts Mina's Fake ID | Deadlock Animation",
       "date": "2026-12-03"
@@ -36,11 +41,6 @@ window.JIAN_YT = {
       "id": "FlpjsT2yJ7c",
       "title": "Mina x Seven | Deadlock Animation",
       "date": "2026-11-20"
-    },
-    {
-      "id": "bb67_6vkgMg",
-      "title": "Pocket x Mina | Deadlock Animation",
-      "date": "2026-11-19"
     }
   ],
   "shorts": [
