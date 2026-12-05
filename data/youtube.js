@@ -45,6 +45,11 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "IuUgXG0CnkQ",
+      "title": "Calico Reminds Mina of Last Year's Fashion Week | Deadlock Animation",
+      "date": "2026-12-05"
+    },
+    {
       "id": "0GhODzF0FSI",
       "title": "Infernus Busts Mina's Fake ID | Deadlock Animation",
       "date": "2026-12-03"
@@ -78,11 +83,6 @@ window.JIAN_YT = {
       "id": "cOJZVy9v_Yo",
       "title": "Draft your Deadlock team. Who are you taking? 👀",
       "date": "2026-11-26"
-    },
-    {
-      "id": "Ew8CK9-6rMc",
-      "title": "Pause to see your Deadlock wife. Who did you get? 👀",
-      "date": "2026-11-25"
     }
   ]
 };
