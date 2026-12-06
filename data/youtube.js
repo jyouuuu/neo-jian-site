@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "kaVlb2NSmHE",
+      "title": "Calico Reminds Mina of Last Year's Fashion Week | Deadlock Animation",
+      "date": "2026-12-05"
+    },
+    {
       "id": "uc418h4pcA4",
       "title": "Mina vs Pocket, Seven and Venator | Deadlock Animation Compilation Vol 1",
       "date": "2026-12-04"
@@ -36,11 +41,6 @@ window.JIAN_YT = {
       "id": "UcwjG5Pc52E",
       "title": "Lash x Viscous | Deadlock Animation",
       "date": "2026-11-21"
-    },
-    {
-      "id": "FlpjsT2yJ7c",
-      "title": "Mina x Seven | Deadlock Animation",
-      "date": "2026-11-20"
     }
   ],
   "shorts": [
