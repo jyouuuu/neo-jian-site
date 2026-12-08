@@ -45,6 +45,11 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "gzZRnfiUm8E",
+      "title": "Mina Roasts Bebop's Scrapyard Job",
+      "date": "2026-12-07"
+    },
+    {
       "id": "IuUgXG0CnkQ",
       "title": "Calico Reminds Mina of Last Year's Fashion Week | Deadlock Animation",
       "date": "2026-12-05"
@@ -78,11 +83,6 @@ window.JIAN_YT = {
       "id": "4IAgLGmeNSk",
       "title": "Venator Puts Mina in Her Place | Deadlock Animation",
       "date": "2026-11-27"
-    },
-    {
-      "id": "cOJZVy9v_Yo",
-      "title": "Draft your Deadlock team. Who are you taking? 👀",
-      "date": "2026-11-26"
     }
   ]
 };
