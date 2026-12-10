@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "ZVy3PCJ9lyc",
+      "title": "Mina Calls Seven the Loser Who Got Executed | Deadlock Animation",
+      "date": "2026-12-09"
+    },
+    {
       "id": "kaVlb2NSmHE",
       "title": "Calico Reminds Mina of Last Year's Fashion Week | Deadlock Animation",
       "date": "2026-12-05"
@@ -36,14 +41,14 @@ window.JIAN_YT = {
       "id": "pj8nonMvfB0",
       "title": "Seven Roasts Mina's Fashion Week Look | Deadlock Animation",
       "date": "2026-11-22"
-    },
-    {
-      "id": "UcwjG5Pc52E",
-      "title": "Lash x Viscous | Deadlock Animation",
-      "date": "2026-11-21"
     }
   ],
   "shorts": [
+    {
+      "id": "0SPVFarRz9A",
+      "title": "Mina Calls Seven the Loser Who Got Executed | Deadlock Animation",
+      "date": "2026-12-09"
+    },
     {
       "id": "gzZRnfiUm8E",
       "title": "Mina Roasts Bebop's Scrapyard Job",
@@ -78,11 +83,6 @@ window.JIAN_YT = {
       "id": "M_rtYtojv6c",
       "title": "Infernus Roasts Mina's Fake ID",
       "date": "2026-11-29"
-    },
-    {
-      "id": "4IAgLGmeNSk",
-      "title": "Venator Puts Mina in Her Place | Deadlock Animation",
-      "date": "2026-11-27"
     }
   ]
 };
