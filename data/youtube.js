@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "S1Syqb3Q6lA",
+      "title": "Ivy Asks Victor What He's Doing After the Ritual | Deadlock Animation",
+      "date": "2026-12-10"
+    },
+    {
       "id": "ZVy3PCJ9lyc",
       "title": "Mina Calls Seven the Loser Who Got Executed | Deadlock Animation",
       "date": "2026-12-09"
@@ -36,14 +41,14 @@ window.JIAN_YT = {
       "id": "OTqXzOtgbO4",
       "title": "Venator Puts Mina in Her Place | Deadlock Animation",
       "date": "2026-11-27"
-    },
-    {
-      "id": "pj8nonMvfB0",
-      "title": "Seven Roasts Mina's Fashion Week Look | Deadlock Animation",
-      "date": "2026-11-22"
     }
   ],
   "shorts": [
+    {
+      "id": "RZE4TR2pGQQ",
+      "title": "Ivy Asks Victor What He's Doing After the Ritual | Deadlock Animation",
+      "date": "2026-12-10"
+    },
     {
       "id": "0SPVFarRz9A",
       "title": "Mina Calls Seven the Loser Who Got Executed | Deadlock Animation",
@@ -77,11 +82,6 @@ window.JIAN_YT = {
     {
       "id": "4LcCYW8SvSg",
       "title": "Pocket Calls Mina Out | Deadlock Animation",
-      "date": "2026-11-29"
-    },
-    {
-      "id": "M_rtYtojv6c",
-      "title": "Infernus Roasts Mina's Fake ID",
       "date": "2026-11-29"
     }
   ]
