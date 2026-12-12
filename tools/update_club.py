@@ -7,7 +7,7 @@ things like the sticker club").
 A PACK is a post of his whose text STARTS with the month and STICKER CLUB:
   "NOVEMBER STICKER CLUB / 2 stickers (1 holo) + 1 Mina bride postcard"
   "STICKER CLUB FEB 2026"
-The newest one is the pack the site leads with; when he posts the next reveal
+A reveal for the current month leads the site. When he posts the next reveal
 on Bluesky in that shape, the site picks it up at the next run by itself.
 EXTRA adds older club posts that are not in that shape (the club's first post).
 A "LAST CALL: ..." post never counts: the month has to come first.
@@ -51,7 +51,7 @@ CLEAN = {"3metixyfr2l2j", "3mmesegxah52t", "3lbvdb4mnz22y"}
 MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY",
           "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"]
 MON_RX = r"(JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUNE?|JULY?|AUG(?:UST)?|SEPT?(?:EMBER)?|OCT(?:OBER)?|NOV(?:EMBER)?|DEC(?:EMBER)?)"
-RX_A = re.compile(r"^\W*" + MON_RX + r"\s+STICKER\s+CLUB\b", re.I)
+RX_A = re.compile(r"^\W*" + MON_RX + r"\.?(?:\s+(\d{4}))?\s+STICKER\s+CLUB\b", re.I)
 RX_B = re.compile(r"^\W*STICKER\s+CLUB\s+" + MON_RX + r"\.?\s+(\d{4})\b", re.I)
 NOT_TEXT = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍]")
 
@@ -102,20 +102,19 @@ def pack_from(post, extra=None):
         return None
     rkey = post["uri"].rsplit("/", 1)[-1]
     year, mon = int(created[:4]), int(created[5:7])
-    first, _, rest = text.partition("\n")
     month_label = None
     m = RX_A.match(text)
     if m:
         mi = month_index(m.group(1))
-        y = year + 1 if (mi == 1 and mon == 12) else year      # a January reveal posted in late December
+        y = int(m.group(2)) if m.group(2) else year + int(mi == 1 and mon == 12) - int(mi == 12 and mon == 1)
         month_label, ym = "%s %d" % (MONTHS[mi - 1], y), "%04d-%02d" % (y, mi)
-        line = clean_line(rest)
+        line = clean_line(text[m.end():]).lstrip(":–—- ")
     else:
         m = RX_B.match(text)
         if m:
             mi, y = month_index(m.group(1)), int(m.group(2))
             month_label, ym = "%s %d" % (MONTHS[mi - 1], y), "%04d-%02d" % (y, mi)
-            line = clean_line(rest)
+            line = clean_line(text[m.end():]).lstrip(":–—- ")
         elif extra is not None:
             month_label, ym = "%s %d" % (MONTHS[mon - 1], year), "%04d-%02d" % (year, mon)
             line = ""

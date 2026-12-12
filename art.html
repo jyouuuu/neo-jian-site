@@ -6,7 +6,7 @@
   <title>THE WALL — jiansketch art archive</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <meta name="description" content="The full jiansketch archive. Sweep your cursor across the wall — every tile pops and sings." />
-  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="theme-color" content="#000000" />
   <link rel="alternate" type="application/rss+xml" title="jiansketch.com" href="feed.xml" />
   <meta property="og:title" content="JIAN · jiansketch.com" />
   <meta property="og:description" content="fast food for your eyes — art, fanart, and the singing wall" />
@@ -16,17 +16,16 @@
   <meta name="twitter:card" content="summary_large_image" />
   <!-- (Sep 5 2026, Justin: "drop the .html in the url for each page".) Internal links are extensionless — GitHub Pages serves about.html at /about on its own, and the local test server in TOOLS + SCRIPTS does the same fallback. -->
   <link rel="stylesheet" href="assets/css/style.css" />
-  <!-- (Sep 4 2026) BLACKOUT is the default now, not just the OS preference: every
-       poster, sheet and shop ad he made this year is printed on black, and the cream
-       skin reads as a different studio next to them. Still a toggle, still persisted —
-       one visit to the sun/moon switch and a visitor keeps light forever. To go back to
-       following the OS, restore the prefers-color-scheme test here. -->
-  <script>(function(){var t=localStorage.getItem("jian_dark");if(t==null)t="on";if(t==="on")document.documentElement.classList.add("dark");})();</script>
+  <link rel="stylesheet" href="assets/css/wall-extra.css" />
+
+  <script>try{if(localStorage.getItem("jian_dark")==="on")document.documentElement.classList.add("dark")}catch{}</script>
   <!-- analytics (Oct 7 2026): counts visits and which links people click. Same Google Analytics
        property as the shop, read by the Post Scheduler's Visitors page. Explained on /privacy. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRPNK1EVQ2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NRPNK1EVQ2");</script>
   <script defer src="assets/js/clicks.js"></script>
+  <link rel="stylesheet" href="assets/css/jian.css" />
+  <link rel="stylesheet" href="assets/css/channel.css?v=2026121203" />
 </head>
 <body>
 
@@ -38,48 +37,54 @@
        the STAGE to its right, running to the screen edge. Under 1000px the
        rail is a top bar and main.js's MENU toggle opens the page list.
        ==================================================== -->
-  <aside class="rail">
-    <div class="brand">
-      <a class="brand__logo" href="home"><img class="brand__logo-img" src="assets/img/logo.png" alt="JIAN" /></a>
-      <span class="brand__tag">fast food for your eyes</span>
-      <span class="brand__who">Justin You — <b>illustrator, NYC.</b></span>
-    </div>
-
-    <!-- (Nov 29 2026, site 4.0) stamped by tools/stamp_chrome.py: edit it there, not here.
-         STICKER CLUB and COMMISSIONS are pages in the list now; BLOG moved to the footer.
-         COMMS OPEN still goes straight to VGen (Sep 5 2026, Justin). -->
-    <nav class="navbar">
-      <button class="nav-btn nav-btn--menu" type="button">MENU ☰</button>
-      <a class="nav-btn" href="home">HOME</a>
-      <a class="nav-btn is-here" href="art">ART</a>
-      <a class="nav-btn nav-btn--club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">STICKER CLUB</a>
-      <a class="nav-btn" href="commissions">COMMISSIONS</a>
-      <a class="nav-btn" href="free">FREE STUFF</a>
-      <a class="nav-btn" href="about">ABOUT</a>
-      <a class="nav-btn nav-btn--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
-      <a class="nav-btn nav-btn--comms" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS OPEN</a>
-      <a class="nav-btn nav-btn--img nav-btn--patreon" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener"><img src="assets/img/patreon02.png" alt="Patreon" /></a>
-      <a class="nav-btn nav-btn--kofi" href="https://ko-fi.com/N4N426AHW" target="_blank" rel="noopener"><span class="nav-btn__cup" aria-hidden="true">&#9749;</span>KO-FI</a>
+  <header class="channel-head">
+    <nav class="channel-nav" aria-label="Main">
+      <a class="channel-logo" href="home"><img src="assets/img/logo.png" alt="Jiansketch home" width="130" height="77" /></a>
+      <button type="button" class="nav-btn--menu" aria-controls="channel-menu" aria-expanded="false">MENU ☰</button>
+      <div id="channel-menu">
+        <div class="station-links">
+          <a class="station-link" href="home">Home</a>
+          <a class="station-link" href="art" aria-current="page">Art</a>
+          <a class="station-link" href="animations">Animations</a>
+          <a class="station-link" href="stickerclub">Sticker Club</a>
+          <a class="station-link" href="commissions">Commissions</a>
+          <a class="station-link" href="free">Free stuff</a>
+          <a class="station-link" href="about">About</a>
+        </div>
+        <div class="station-tools">
+          <span class="station-motto">[fast food for your eyes]</span>
+          <a class="station-book" href="guestbook">Guestbook</a>
+          <a href="https://vgen.co/jiansketch" class="nav-btn--comms" target="_blank" rel="noopener">Comms open</a>
+          <button type="button" class="nav-btn--sug" aria-pressed="true">Suggestive on</button>
+          <button type="button" class="nav-btn--sound" aria-pressed="true">Sound on</button>
+          <button type="button" class="nav-btn--dark" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch color theme">☾</button>
+        </div>
+      </div>
+      <a class="channel-shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16l1.5 14h-19zM8 10V6a4 4 0 0 1 8 0v4"/></svg> Shop</a>
     </nav>
-
-    <!-- the club, on every page: the newest pack's picture from data/club.js (live.js) -->
-    <a class="rail-club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener" aria-label="The Sticker Club, 15 dollars a month">
-      <span class="rail-club__pic"><img data-club-img="0" alt="" /></span>
-      <span class="rail-club__txt"><b>STICKER CLUB</b><span>THE <span data-club-monthword>NOVEMBER</span> PACK</span><i class="tag">$15/MO</i></span>
-    </a>
-
-    <div class="util-bar">
-      <button class="nav-btn nav-btn--sug" type="button" aria-pressed="true">SUGGESTIVE: ON</button>
-      <button class="nav-btn nav-btn--sound" type="button" aria-pressed="true">SOUND: ON</button>
-      <button class="nav-btn nav-btn--dark theme-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
-        <span class="theme-switch__track">
-          <span class="theme-switch__sun">☀</span>
-          <span class="theme-switch__moon">☾</span>
-          <span class="theme-switch__knob"></span>
-        </span>
-      </button>
-    </div>
-  </aside>
+    <nav class="cast" aria-label="Art by character">
+      <div class="cast-intro">
+        <strong>art by character</strong>
+        <a class="cast-all" href="art">all art →</a>
+      </div>
+      <button type="button" class="cast-prev" aria-controls="cast-list" aria-label="Previous characters">‹</button>
+      <div class="cast-line" id="cast-list">
+        <a href="art#tag=Mina" data-character="Mina" title="Mina" aria-label="Browse Mina art" style="--zoom:155%;--x:51%;--y:34%"><span class="cast-photo"><img src="art/thumbs/2026/104.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Mina<small></small></span></a>
+        <a href="art#tag=Skully" data-character="Skully" title="Skully" aria-label="Browse Skully art" style="--zoom:126%;--x:45%;--y:44%"><span class="cast-photo"><img src="art/thumbs/2026/116.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Skully<small></small></span></a>
+        <a href="art#tag=Ivy" data-character="Ivy" title="Ivy" aria-label="Browse Ivy art" style="--zoom:210%;--x:44%;--y:20.5%"><span class="cast-photo"><img src="art/thumbs/2026/158.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Ivy<small></small></span></a>
+        <a href="art#tag=Silver" data-character="Silver" title="Silver" aria-label="Browse Silver art" style="--zoom:253%;--x:33%;--y:83%"><span class="cast-photo"><img src="art/thumbs/2026/23.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Silver<small></small></span></a>
+        <a href="art#tag=Team%20Leader" data-character="Team Leader" title="Team Leader" aria-label="Browse Team Leader art" style="--zoom:130%;--x:49%;--y:35%"><span class="cast-photo"><img src="art/thumbs/2026/124.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Team Leader<small></small></span></a>
+        <a href="art#tag=Holliday" data-character="Holliday" title="Holliday" aria-label="Browse Holliday art" style="--zoom:174%;--x:58%;--y:35%"><span class="cast-photo"><img src="art/thumbs/2026/72.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Holliday<small></small></span></a>
+        <a href="art#tag=Vyper" data-character="Vyper" title="Vyper" aria-label="Browse Vyper art" style="--zoom:133%;--x:51%;--y:48%"><span class="cast-photo"><img src="art/thumbs/2026/39.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Vyper<small></small></span></a>
+        <a href="art#tag=Meow%20Skulls" data-character="Meow Skulls" title="Meow Skulls" aria-label="Browse Meow Skulls art" style="--zoom:128%;--x:50%;--y:34%"><span class="cast-photo"><img src="art/thumbs/2026/78.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Meow Skulls<small></small></span></a>
+        <a href="art#tag=Rivet" data-character="Rivet" title="Rivet" aria-label="Browse Rivet art" style="--zoom:117%;--x:53%;--y:53%"><span class="cast-photo"><img src="art/thumbs/2025/icon_rivety.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Rivet<small></small></span></a>
+        <a href="art#tag=Graves" data-character="Graves" title="Graves" aria-label="Browse Graves art" style="--zoom:149%;--x:51%;--y:40%"><span class="cast-photo"><img src="art/thumbs/2026/21.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Graves<small></small></span></a>
+        <a href="art#tag=Miku" data-character="Miku" title="Miku" aria-label="Browse Miku art" style="--zoom:113%;--x:48%;--y:45%"><span class="cast-photo"><img src="art/thumbs/2025/mikuaura.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Miku<small></small></span></a>
+        <a href="art#tag=Peni%20Parker" data-character="Peni Parker" title="Peni Parker" aria-label="Browse Peni Parker art" style="--zoom:134%;--x:39%;--y:48%"><span class="cast-photo"><img src="art/thumbs/2025/omg_peni_eto.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Peni Parker<small></small></span></a>
+      </div>
+      <button type="button" class="cast-next" aria-controls="cast-list" aria-label="Next characters">›</button>
+    </nav>
+  </header>
 
   <main class="stage">
   <div class="marquee" aria-hidden="true">
@@ -89,19 +94,38 @@
     </div>
   </div>
 
-    <div class="container">
+    <div class="container wall-page">
 
-      <!-- (Sep 24 2026, Justin: "300 pieces is blocking party mode".) The badge sat
-           on the S / M / L + PARTY row; it rides the right end of the masthead
-           line now, above the buttons and below the ticker.
-           (Nov 29 2026) 450+ since the 2026 set: 493 pieces that day, kept as a round number below the count. -->
-      <div class="burst" style="top: -52px; right: 30px;">450+<br>PIECES!</div>
+      <div class="burst"><span id="art-total">493</span> PIECES</div>
 
       <div class="tooth">
-        <div class="tooth__tab">THE <span class="accent">WALL</span></div>
+        <h1 class="tooth__tab">THE <span class="accent">WALL</span></h1>
         <div class="tooth__bar"></div>
       </div>
 
+      <div class="character-heading" hidden>
+        <div><h1 id="character-name"></h1><span id="character-count" role="status"></span></div>
+        <button type="button" id="character-filters" aria-controls="wall-settings" aria-expanded="false">filters</button>
+      </div>
+      <div id="wall-settings">
+      <div class="wall-tools" aria-label="Find artwork" role="search">
+        <div class="wall-lookup">
+          <input type="search" id="wall-search" aria-label="Search artwork" placeholder="Search the wall" autocomplete="off" />
+          <select id="wall-year" aria-label="Year"></select>
+          <select id="wall-series" aria-label="Franchise"><option value="">All series</option></select>
+          <select id="wall-character" aria-label="Character"><option value="">All characters</option></select>
+        </div>
+        <div class="wall-actions">
+          <button type="button" class="chip" id="wall-favorites" aria-pressed="false">Favorites</button>
+          <button type="button" class="chip" id="wall-recent" aria-pressed="false">Recent</button>
+          <button type="button" class="chip" id="wall-achievements" aria-expanded="false" aria-controls="wall-prizes">Badges</button>
+          <button type="button" class="chip" id="wall-random">Random</button>
+        </div>
+      </div>
+      <div id="wall-prizes" hidden>
+        <p>Earn badges as you explore. Your badges, favorites and last 24 pieces stay in this browser.</p>
+        <ul></ul>
+      </div>
       <div class="wall-bar">
         <button class="chip is-on" data-filter="ALL">ALL</button>
         <button class="chip" data-filter="2026">2026</button>
@@ -112,17 +136,23 @@
         <button class="chip" data-filter="2021">2021</button>
         <button class="chip" data-filter="2020">2020</button>
         <button class="chip" data-filter="PROJ">PROJ</button>
-        <span class="grid-ctl">
+        <span class="grid-ctl" role="group" aria-label="Tile size">
           <span>GRID:</span>
           <button class="chip" data-grid="S">S</button>
           <button class="chip" data-grid="M">M</button>
           <button class="chip" data-grid="L">L</button>
         </span>
         <button class="chip chip--party" id="partyBtn" type="button">PARTY</button>
+        <button class="wall-clear" type="button" id="wall-reset" hidden>Reset</button>
       </div>
 
-      <p class="wall-hint"><kbd>click</kbd> a tile for the full piece, <kbd>←</kbd> <kbd>→</kbd> browse, <kbd>esc</kbd> closes. every piece you view builds your rank, <b>D</b> to <b>SSS</b>.</p>
+      <p class="wall-hint">Open a piece to save or share it. <span>Use <kbd>←</kbd> <kbd>→</kbd> to browse and <kbd>Esc</kbd> to close.</span> Keep going to reach <b>SSS</b> rank.</p>
 
+      <div class="wall-readout">
+        <span id="wall-summary" role="status"></span>
+        <button type="button" id="wall-clear-recent" class="wall-clear" hidden>Clear recent</button>
+      </div>
+      </div>
       <div id="wall"></div>
 
     </div>
@@ -132,8 +162,9 @@
       <span><img class="footer__sig" src="assets/img/signature.png" alt=""> jiansketch, 2026</span>
       <span>character design &amp; illustration, New York City.</span>
       <span class="footer__links">
-        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="https://www.patreon.com/jiansketch">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
+        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="stickerclub">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
         <span><em>FOLLOW</em><a href="https://www.youtube.com/@jiansketch">youtube</a><a href="https://www.tiktok.com/@jiansketch">tiktok</a><a href="https://www.instagram.com/jiansketch/">ig</a><a href="https://x.com/jiansketch">x</a><a href="https://bsky.app/profile/jiansketch.com">bsky</a></span>
+        <span><em>EXPLORE</em><a href="animations">animations</a><a href="guestbook">guestbook</a></span>
         <span><em>MORE</em><a href="https://www.patreon.com/jiansketch">patreon</a><a href="https://ko-fi.com/N4N426AHW">ko-fi</a><a href="blog">blog</a><a href="feed.xml">rss</a><a href="privacy">privacy</a></span>
       </span>
     </div>
@@ -149,17 +180,19 @@
   <nav class="dock" aria-label="Quick links">
     <a class="dock--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
     <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS</a>
-    <a class="dock--club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">♥ CLUB</a>
+    <a class="dock--club" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">Sticker Club</a>
   </nav>
 
   <script src="assets/js/sfx.js"></script>
   <script src="data/art.js"></script>
-  <script src="assets/js/wall.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/wall.js?v=2026121203"></script>
   <script src="data/slots.js"></script>
   <script src="assets/js/slots.js"></script>
   <script src="assets/js/hype.js"></script>
   <script src="data/club.js"></script>
-  <script src="assets/js/live.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/live.js?v=2026121203"></script>
+  <script src="assets/js/main.js?v=2026121203"></script>
 </body>
 </html>

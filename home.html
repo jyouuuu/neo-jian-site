@@ -6,7 +6,7 @@
   <title>jiansketch.com — fast food for your eyes</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <meta name="description" content="Justin You, jiansketch: holo stickers, charms and photo cards, the monthly Sticker Club, Deadlock animations and commissions." />
-  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="theme-color" content="#000000" />
   <link rel="alternate" type="application/rss+xml" title="jiansketch.com" href="feed.xml" />
   <meta property="og:title" content="JIAN · jiansketch.com" />
   <meta property="og:description" content="holo stickers, charms and photo cards · the Sticker Club · Deadlock animations · commissions on VGen" />
@@ -16,103 +16,87 @@
   <meta name="twitter:card" content="summary_large_image" />
   <!-- (Sep 5 2026, Justin: "drop the .html in the url for each page".) Internal links are extensionless — GitHub Pages serves about.html at /about on its own, and the local test server in TOOLS + SCRIPTS does the same fallback. -->
   <link rel="stylesheet" href="assets/css/style.css" />
-  <!-- (Sep 4 2026) BLACKOUT is the default now, not just the OS preference: every
-       poster, sheet and shop ad he made this year is printed on black, and the cream
-       skin reads as a different studio next to them. Still a toggle, still persisted —
-       one visit to the sun/moon switch and a visitor keeps light forever. To go back to
-       following the OS, restore the prefers-color-scheme test here. -->
-  <script>(function(){var t=localStorage.getItem("jian_dark");if(t==null)t="on";if(t==="on")document.documentElement.classList.add("dark");})();</script>
+
+  <script>try{if(localStorage.getItem("jian_dark")==="on")document.documentElement.classList.add("dark")}catch{}</script>
   <!-- analytics (Oct 7 2026): counts visits and which links people click. Same Google Analytics
        property as the shop, read by the Post Scheduler's Visitors page. Explained on /privacy. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRPNK1EVQ2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NRPNK1EVQ2");</script>
   <script defer src="assets/js/clicks.js"></script>
+  <link rel="stylesheet" href="assets/css/reel-extra.css" />
+  <link rel="stylesheet" href="assets/css/jian.css" />
+  <link rel="stylesheet" href="assets/css/channel.css?v=2026121203" />
 </head>
 <body>
 
 
-  <aside class="rail">
-    <div class="brand">
-      <a class="brand__logo" href="home"><img class="brand__logo-img" src="assets/img/logo.png" alt="JIAN" /></a>
-      <span class="brand__tag">fast food for your eyes</span>
-      <span class="brand__who">Justin You — <b>illustrator, NYC.</b></span>
-    </div>
-
-    <!-- (Nov 29 2026, site 4.0) stamped by tools/stamp_chrome.py: edit it there, not here.
-         STICKER CLUB and COMMISSIONS are pages in the list now; BLOG moved to the footer.
-         COMMS OPEN still goes straight to VGen (Sep 5 2026, Justin). -->
-    <nav class="navbar">
-      <button class="nav-btn nav-btn--menu" type="button">MENU ☰</button>
-      <a class="nav-btn is-here" href="home">HOME</a>
-      <a class="nav-btn" href="art">ART</a>
-      <a class="nav-btn nav-btn--club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">STICKER CLUB</a>
-      <a class="nav-btn" href="commissions">COMMISSIONS</a>
-      <a class="nav-btn" href="free">FREE STUFF</a>
-      <a class="nav-btn" href="about">ABOUT</a>
-      <a class="nav-btn nav-btn--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
-      <a class="nav-btn nav-btn--comms" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS OPEN</a>
-      <a class="nav-btn nav-btn--img nav-btn--patreon" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener"><img src="assets/img/patreon02.png" alt="Patreon" /></a>
-      <a class="nav-btn nav-btn--kofi" href="https://ko-fi.com/N4N426AHW" target="_blank" rel="noopener"><span class="nav-btn__cup" aria-hidden="true">&#9749;</span>KO-FI</a>
+  <header class="channel-head">
+    <nav class="channel-nav" aria-label="Main">
+      <a class="channel-logo" href="home"><img src="assets/img/logo.png" alt="Jiansketch home" width="130" height="77" /></a>
+      <button type="button" class="nav-btn--menu" aria-controls="channel-menu" aria-expanded="false">MENU ☰</button>
+      <div id="channel-menu">
+        <div class="station-links">
+          <a class="station-link" href="home" aria-current="page">Home</a>
+          <a class="station-link" href="art">Art</a>
+          <a class="station-link" href="animations">Animations</a>
+          <a class="station-link" href="stickerclub">Sticker Club</a>
+          <a class="station-link" href="commissions">Commissions</a>
+          <a class="station-link" href="free">Free stuff</a>
+          <a class="station-link" href="about">About</a>
+        </div>
+        <div class="station-tools">
+          <span class="station-motto">[fast food for your eyes]</span>
+          <a class="station-book" href="guestbook">Guestbook</a>
+          <a href="https://vgen.co/jiansketch" class="nav-btn--comms" target="_blank" rel="noopener">Comms open</a>
+          <button type="button" class="nav-btn--sug" aria-pressed="true">Suggestive on</button>
+          <button type="button" class="nav-btn--sound" aria-pressed="true">Sound on</button>
+          <button type="button" class="nav-btn--dark" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch color theme">☾</button>
+        </div>
+      </div>
+      <a class="channel-shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16l1.5 14h-19zM8 10V6a4 4 0 0 1 8 0v4"/></svg> Shop</a>
     </nav>
-
-    <!-- the club, on every page: the newest pack's picture from data/club.js (live.js) -->
-    <a class="rail-club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener" aria-label="The Sticker Club, 15 dollars a month">
-      <span class="rail-club__pic"><img data-club-img="0" alt="" /></span>
-      <span class="rail-club__txt"><b>STICKER CLUB</b><span>THE <span data-club-monthword>NOVEMBER</span> PACK</span><i class="tag">$15/MO</i></span>
-    </a>
-
-    <div class="util-bar">
-      <button class="nav-btn nav-btn--sug" type="button" aria-pressed="true">SUGGESTIVE: ON</button>
-      <button class="nav-btn nav-btn--sound" type="button" aria-pressed="true">SOUND: ON</button>
-      <button class="nav-btn nav-btn--dark theme-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
-        <span class="theme-switch__track">
-          <span class="theme-switch__sun">☀</span>
-          <span class="theme-switch__moon">☾</span>
-          <span class="theme-switch__knob"></span>
-        </span>
-      </button>
-    </div>
-  </aside>
+    <nav class="cast" aria-label="Art by character">
+      <div class="cast-intro">
+        <strong>art by character</strong>
+        <a class="cast-all" href="art">all art →</a>
+      </div>
+      <button type="button" class="cast-prev" aria-controls="cast-list" aria-label="Previous characters">‹</button>
+      <div class="cast-line" id="cast-list">
+        <a href="art#tag=Mina" data-character="Mina" title="Mina" aria-label="Browse Mina art" style="--zoom:155%;--x:51%;--y:34%"><span class="cast-photo"><img src="art/thumbs/2026/104.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Mina<small></small></span></a>
+        <a href="art#tag=Skully" data-character="Skully" title="Skully" aria-label="Browse Skully art" style="--zoom:126%;--x:45%;--y:44%"><span class="cast-photo"><img src="art/thumbs/2026/116.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Skully<small></small></span></a>
+        <a href="art#tag=Ivy" data-character="Ivy" title="Ivy" aria-label="Browse Ivy art" style="--zoom:210%;--x:44%;--y:20.5%"><span class="cast-photo"><img src="art/thumbs/2026/158.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Ivy<small></small></span></a>
+        <a href="art#tag=Silver" data-character="Silver" title="Silver" aria-label="Browse Silver art" style="--zoom:253%;--x:33%;--y:83%"><span class="cast-photo"><img src="art/thumbs/2026/23.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Silver<small></small></span></a>
+        <a href="art#tag=Team%20Leader" data-character="Team Leader" title="Team Leader" aria-label="Browse Team Leader art" style="--zoom:130%;--x:49%;--y:35%"><span class="cast-photo"><img src="art/thumbs/2026/124.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Team Leader<small></small></span></a>
+        <a href="art#tag=Holliday" data-character="Holliday" title="Holliday" aria-label="Browse Holliday art" style="--zoom:174%;--x:58%;--y:35%"><span class="cast-photo"><img src="art/thumbs/2026/72.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Holliday<small></small></span></a>
+        <a href="art#tag=Vyper" data-character="Vyper" title="Vyper" aria-label="Browse Vyper art" style="--zoom:133%;--x:51%;--y:48%"><span class="cast-photo"><img src="art/thumbs/2026/39.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Vyper<small></small></span></a>
+        <a href="art#tag=Meow%20Skulls" data-character="Meow Skulls" title="Meow Skulls" aria-label="Browse Meow Skulls art" style="--zoom:128%;--x:50%;--y:34%"><span class="cast-photo"><img src="art/thumbs/2026/78.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Meow Skulls<small></small></span></a>
+        <a href="art#tag=Rivet" data-character="Rivet" title="Rivet" aria-label="Browse Rivet art" style="--zoom:117%;--x:53%;--y:53%"><span class="cast-photo"><img src="art/thumbs/2025/icon_rivety.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Rivet<small></small></span></a>
+        <a href="art#tag=Graves" data-character="Graves" title="Graves" aria-label="Browse Graves art" style="--zoom:149%;--x:51%;--y:40%"><span class="cast-photo"><img src="art/thumbs/2026/21.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Graves<small></small></span></a>
+        <a href="art#tag=Miku" data-character="Miku" title="Miku" aria-label="Browse Miku art" style="--zoom:113%;--x:48%;--y:45%"><span class="cast-photo"><img src="art/thumbs/2025/mikuaura.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Miku<small></small></span></a>
+        <a href="art#tag=Peni%20Parker" data-character="Peni Parker" title="Peni Parker" aria-label="Browse Peni Parker art" style="--zoom:134%;--x:39%;--y:48%"><span class="cast-photo"><img src="art/thumbs/2025/omg_peni_eto.webp" alt="" width="320" height="320" decoding="async" /></span><span class="cast-caption">Peni Parker<small></small></span></a>
+      </div>
+      <button type="button" class="cast-next" aria-controls="cast-list" aria-label="Next characters">›</button>
+    </nav>
+  </header>
 
   <main class="stage">
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track" data-live-ticker data-words="HOLO STICKERS · PHOTO CARDS · CHARMS · THE STICKER CLUB · COMMISSIONS OPEN ON VGEN">
-      HOLO STICKERS · PHOTO CARDS · CHARMS · THE STICKER CLUB · COMMISSIONS OPEN ON VGEN ·
-      HOLO STICKERS · PHOTO CARDS · CHARMS · THE STICKER CLUB · COMMISSIONS OPEN ON VGEN · &nbsp;
-    </div>
-  </div>
 
-    <div class="container">
 
-      <!-- ===================== THE DECK =====================
-           (Sep 4 2026, Justin: "make it a slide show of all the latest news".)
-           (Nov 29 2026, site 4.1, Justin on the 4.0 split slides: "too much dead
-           space in the sticker club panel and slide shows i liked how
-           everything had personality in the big slide bring back the
-           colorfulness".) Full bleed art again behind every slide, the copy on
-           the old scrim, and each slide in its section's color (club pink,
-           shop orange, animation violet, commissions lime):
-             1 THE STICKER CLUB  his sticker collage; the pack line from data/club.js
-             2 JUST IN           the newest products from the live shop (live.js)
-             3 THE ANIMATION     the newest videos from data/youtube.js
-             4 GET DRAWN         his commission pieces; the VGen roster read Nov 29
-           .deck__mosaic lays whole pictures edge to edge (more of them on a
-           wide screen) instead of stretching one. What is typed below is the
-           no script fallback, true as written.
-           ===================================================== -->
+    <div class="container channel-home">
+      <h1 class="jian-sr">Jiansketch · Art, animations and merch by Justin You</h1>
+
       <section class="deck" id="deck" aria-roledescription="carousel" aria-label="What's new">
         <div class="deck__track">
 
           <article class="deck__slide is-on" data-deck="club">
             <img class="deck__art" src="assets/img/hero_stickers.webp" alt="Sticker Club stickers, fanned out" style="object-position: center 20%;" fetchpriority="high" />
             <div class="hero__panel">
-              <span class="hero__flag">MONTHLY · MAILED TO YOU</span>
-              <div class="hero__title">THE STICKER<br /><span>CLUB</span></div>
-              <p class="hero__offer"><b>2 STICKERS + 1 POSTCARD</b> in your mailbox, every month.<br /><b><span data-club-monthword>NOVEMBER</span>:</b> <span data-club-line>2 stickers (1 holo) + 1 Mina bride postcard</span>.</p>
+              <span class="hero__flag">monthly mail</span>
+              <h2 class="hero__title">sticker <span>club.</span></h2>
+              <p class="hero__offer"><b>2 stickers + 1 postcard.</b> $15/month.</p>
               <div class="hero__cta">
-                <a class="btn btn--zzz btn--zzz--pink" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">JOIN THE CLUB →</a>
-                <span class="hero__price">$15/MO</span>
-                <a class="btn btn--zzz" href="stickerclub">SEE THE PACKS →</a>
+                <a class="btn btn--zzz btn--zzz--pink" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">join the club ↗</a>
+                <a class="btn btn--zzz" href="stickerclub">see the packs →</a>
               </div>
               <p class="hero__note" data-club-deadline hidden></p>
             </div>
@@ -129,7 +113,7 @@
             </div>
             <div class="hero__panel">
               <span class="hero__flag" data-shop-flag>THE SHOP</span>
-              <div class="hero__title" data-shop-title>STICKERS, CHARMS + <span>CARDS</span></div>
+              <div class="hero__title is-long" data-shop-title>STICKERS, CHARMS + <span>CARDS</span></div>
               <p class="hero__offer" data-shop-line>Holo stickers, photo cards and acrylic charms.</p>
               <div class="hero__cta">
                 <a class="btn btn--zzz btn--zzz--pink" data-shop-top href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP IT →</a>
@@ -144,7 +128,7 @@
               <img data-yt-img data-yt-index="1" data-big alt="" loading="lazy" />
             </div>
             <div class="hero__panel">
-              <span class="hero__flag">NEW ON YOUTUBE · <span data-yt-kick>DEADLOCK ANIMATION</span></span>
+              <span class="hero__flag">new on youtube</span>
               <div class="hero__title is-long" data-yt-title>VENATOR PUTS MINA IN HER <span>PLACE</span></div>
               <p class="hero__offer">The Deadlock heroes, <b>drawn and talking</b>.</p>
               <div class="hero__cta">
@@ -161,12 +145,11 @@
               <img src="assets/img/comms/ych-selfie.webp" alt="" loading="lazy" />
             </div>
             <div class="hero__panel">
-              <span class="hero__flag">COMMISSIONS · OPEN ON VGEN <em data-until="2026-12-01T04:59:00Z">15% OFF THROUGH NOV 30</em></span>
-              <div class="hero__title">GET YOUR CHARACTER<br /><span>DRAWN</span></div>
-              <p class="hero__offer"><b>Icons, full body pieces and the D.Va selfie YCH.</b> You approve the sketch before I render.</p>
+              <span class="hero__flag">commissions</span>
+              <div class="hero__title">get your character <span>drawn.</span></div>
+              <p class="hero__offer">Icons and full body commissions from $30. You approve the sketch before I render.</p>
               <div class="hero__cta">
                 <a class="btn btn--zzz btn--zzz--pink" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">ORDER ON VGEN →</a>
-                <span class="hero__price">FROM $30</span>
                 <a class="btn btn--zzz" href="commissions">SEE PRICES →</a>
               </div>
             </div>
@@ -174,48 +157,38 @@
 
         </div>
 
-        <div class="deck__tabs" aria-label="What's new">
+        <div class="deck__tabs" role="tablist" aria-label="Featured sections">
           <span class="deck__disc" aria-hidden="true"><i></i><span><b data-deck-count>01</b>/04<small>NOW SHOWING</small></span></span>
           <button class="deck__arrow deck__arrow--prev" type="button" aria-label="Previous">‹</button>
-          <button class="deck__tab is-on" type="button" role="tab" aria-selected="true" data-deck-to="0"><b>MONTHLY</b><span>STICKER CLUB</span></button>
-          <button class="deck__tab" type="button" role="tab" aria-selected="false" data-deck-to="1"><b>JUST IN</b><span>THE SHOP</span></button>
-          <button class="deck__tab" type="button" role="tab" aria-selected="false" data-deck-to="2"><b>NEW</b><span>ANIMATION</span></button>
-          <button class="deck__tab" type="button" role="tab" aria-selected="false" data-deck-to="3"><b>OPEN</b><span>COMMISSIONS</span></button>
+          <button class="deck__tab is-on" type="button" role="tab" aria-selected="true" data-deck-to="0"><b>MONTHLY</b><span>Sticker Club</span></button>
+          <button class="deck__tab" type="button" role="tab" aria-selected="false" data-deck-to="1"><b>JUST IN</b><span>shop</span></button>
+          <button class="deck__tab" type="button" role="tab" aria-selected="false" data-deck-to="2"><b>NEW</b><span>videos</span></button>
+          <button class="deck__tab" type="button" role="tab" aria-selected="false" data-deck-to="3"><b>OPEN</b><span>comms</span></button>
           <button class="deck__arrow deck__arrow--next" type="button" aria-label="Next">›</button>
         </div>
         <div class="deck__bar" aria-hidden="true"></div>
       </section>
 
-      <!-- ===================== THE DOORS =====================
-           (Sep 5 2026, Justin: "Make the site easy to understand upon clicking
-           on the site".) START HERE, five ways in. 4.0: compact doors in one
-           row instead of four 540px squares on a wide screen; on a phone they
-           scroll sideways. The shop door's picture and floor price come from
-           the live shop, the club's from the newest pack, the animations' from
-           the newest video. -->
-      <nav class="doors" aria-label="Start here">
-        <a class="door" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener" data-shop-door>
-          <span class="door__pic"><img src="assets/img/drop/sticker-cate.webp" alt="" loading="lazy" width="240" height="240" /></span>
-          <span class="door__txt"><b class="door__title">THE <span>SHOP</span></b><span class="door__foot"><span data-shop-from></span><span class="door__go">GO →</span></span></span>
-        </a>
-        <a class="door" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">
-          <span class="door__pic"><img data-club-img="0" alt="" /></span>
-          <span class="door__txt"><b class="door__title">STICKER <span>CLUB</span></b><span class="door__foot"><span class="tag">$15/MO</span><span class="door__go">GO →</span></span></span>
-        </a>
-        <a class="door" href="#watch">
-          <span class="door__pic"><img data-yt-img alt="" /></span>
-          <span class="door__txt"><b class="door__title">THE <span>ANIMATIONS</span></b><span class="door__foot"><span>FREE</span><span class="door__go">WATCH →</span></span></span>
-        </a>
-        <a class="door" href="https://vgen.co/jiansketch" target="_blank" rel="noopener">
-          <span class="door__pic"><img src="assets/img/comms/icon.webp" alt="" loading="lazy" width="240" height="288" /></span>
-          <span class="door__txt"><b class="door__title">GET <span>DRAWN</span></b><span class="door__foot"><span class="tag">FROM $30</span><span class="door__go">GO →</span></span></span>
-        </a>
-        <a class="door" href="free">
-          <span class="door__pic"><img src="assets/img/thumbs/sketch.webp" alt="" loading="lazy" width="240" height="240" /></span>
-          <span class="door__txt"><b class="door__title">FREE <span>STUFF</span></b><span class="door__foot"><span class="tag">$0</span><span class="door__go">GO →</span></span></span>
-        </a>
-      </nav>
+      <div class="highlights">
+        <section class="spot spot-gallery" aria-label="Latest art">
+          <div class="spot-title"><h2>new on the wall</h2><a class="spot-all" href="art">all art →</a></div>
+          <div id="fresh-pieces"></div>
+        </section>
+        <section class="spot spot-watch" aria-label="Latest video">
+          <div class="spot-title"><h2>now playing</h2><a class="spot-all" href="animations">all videos →</a></div>
+          <a class="new-clip" href="animations" data-yt-link target="_blank" rel="noopener">
+            <img data-yt-img alt="" />
+            <span data-yt-title>Watch the newest animation</span>
+          </a>
+        </section>
+      </div>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" data-live-ticker data-words="HOLO STICKERS · PHOTO CARDS · CHARMS · THE STICKER CLUB · COMMISSIONS OPEN ON VGEN">
+      HOLO STICKERS · PHOTO CARDS · CHARMS · THE STICKER CLUB · COMMISSIONS OPEN ON VGEN ·
+      HOLO STICKERS · PHOTO CARDS · CHARMS · THE STICKER CLUB · COMMISSIONS OPEN ON VGEN · &nbsp;
+    </div>
+  </div>
       <!-- ===================== THE SHOP, LIVE =====================
            (Nov 29 2026, site 4.0.) This used to be the Sep 4 drop typed in by
            hand; by Nov 29 two of its products no longer existed and four
@@ -225,13 +198,23 @@
            be reached, the button below is all that shows. Nothing to update by
            hand here, ever. -->
       <section class="shelfsec" id="shop" data-shelf aria-label="The shop">
-        <div class="tooth tooth--h2">
-          <div class="tooth__tab">THE <span class="accent">SHOP</span></div>
-          <div class="tooth__bar"><span class="tooth__note">STRAIGHT FROM THE STORE · NEWEST FIRST · PICK A SHELF</span></div>
+        <div class="shop-title">
+          <h2>the shop</h2>
+          <a href="https://jiansketch.bigcartel.com/products" target="_blank" rel="noopener">VIEW ALL<span data-shelf-count></span> ↗</a>
         </div>
         <div class="chipbar" data-shelf-chips hidden></div>
-        <div class="shelf-live" data-shelf-grid></div>
+        <div class="ship-offer">
+          <span>Free US shipping on $25+ with</span>
+          <button class="tag" type="button" data-copy-shipping aria-label="Copy free shipping code FREESHIP25">FREESHIP25</button>
+          <small data-copy-status role="status"></small>
+        </div>
+        <div class="shelf-feedback">
+          <span data-shelf-status role="status" hidden></span>
+          <a data-shelf-art hidden></a>
+        </div>
+        <div class="shelf-live" id="shelf-items" data-shelf-grid></div>
         <div class="shelf-more" data-shelf-more>
+          <button class="btn btn--zzz btn--zzz--pink" type="button" hidden>SHOW MORE ↓</button>
           <a class="btn btn--zzz btn--zzz--pink" href="https://jiansketch.bigcartel.com/products" target="_blank" rel="noopener">OPEN THE SHOP →</a>
         </div>
       </section>
@@ -248,7 +231,7 @@
         <div class="clubband__copy">
           <span class="clubband__flag">MONTHLY · MAILED TO YOU</span>
           <h2 class="clubband__title">THE STICKER<br />CLUB</h2>
-          <p class="clubband__pack"><b data-club-month>NOVEMBER 2026</b><span data-club-line>2 stickers (1 holo) + 1 Mina bride postcard</span></p>
+          <p class="clubband__pack"><b data-club-month>MONTHLY PACK</b><span data-club-line>2 stickers + 1 postcard</span></p>
           <ul class="clubband__perks">
             <li><span><b>2 stickers + 1 postcard</b> in your mailbox every month, a new theme each time</span></li>
             <li><span><b>Every hi res piece</b>, sorted by month, plus the archive drive</span></li>
@@ -256,12 +239,12 @@
             <li><span><b>All of Sketchbox</b>, my Discord</span></li>
           </ul>
           <div class="clubband__cta">
-            <a class="btn btn--ink" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">JOIN THE CLUB →</a>
+            <a class="btn btn--ink" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">JOIN THE CLUB →</a>
             <span class="tag">$15/MO</span>
-            <a class="clubband__more" href="stickerclub">SEE PAST PACKS →</a>
+            <a class="clubband__more" href="stickerclub#packs">SEE PAST PACKS →</a>
           </div>
           <p class="clubband__deadline" data-club-deadline hidden></p>
-          <p class="clubband__fine">Billed monthly on Patreon. US shipping. Cancel any time. <a href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">Tiers start at $3.</a></p>
+          <p class="clubband__fine">Billed monthly on Patreon. US shipping. Cancel any time. <a href="stickerclub#tiers">Tiers start at $3.</a></p>
         </div>
         <div class="clubband__art">
           <div class="packgrid" data-club-grid></div>
@@ -281,7 +264,7 @@
       <div class="watch" data-yt-grid data-yt-count="4"></div>
       <div class="watch-foot">
         <a class="btn btn--zzz btn--zzz--pink" href="https://www.youtube.com/@jiansketch?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE ON YOUTUBE →</a>
-        <a class="btn btn--zzz" href="https://www.youtube.com/@jiansketch/videos" target="_blank" rel="noopener">EVERY VIDEO →</a>
+        <a class="btn btn--zzz" href="animations">ALL ANIMATIONS →</a>
       </div>
       </section>
 
@@ -296,9 +279,10 @@
            its Dec 6 order cutoff, the sale chip after the sale. If the VGen
            roster changes, change this AND commissions.html. -->
       <section class="commsad">
-        <span class="commsad__flag" data-slots-flag>COMMISSIONS OPEN ON VGEN</span><span class="commsad__deal" data-until="2026-12-01T04:59:00Z">15% OFF EVERY CARD THROUGH NOV 30</span>
-        <h2 class="commsad__title">GET YOUR CHARACTER<br /><span>DRAWN</span></h2>
+        <span class="commsad__flag" data-slots-flag>COMMISSIONS OPEN ON VGEN</span>
+        <h2 class="commsad__title">get your character <span>drawn.</span></h2>
         <p class="commsad__blurb">You approve the sketch before I render. Files at print size.</p>
+        <a class="vgen-score" href="https://vgen.co/jiansketch" target="_blank" rel="noopener"><span aria-hidden="true">★</span> 5.0 · 20 VGen reviews ↗</a>
 
         <div class="comms-promo__grid comms-promo__grid--three">
           <a class="comms-promo__item" href="https://vgen.co/jiansketch/service/icon-profile-picture/70acf6b0-7dac-4789-abd8-62891cdd7d60" target="_blank" rel="noopener">
@@ -319,7 +303,6 @@
           <span class="spicy-row__label">SPICY REQUESTS · 18+</span>
           <a class="bundle" href="https://vgen.co/jiansketch/service/spicy-full-body-commission/8870a72a-03b1-436b-90c4-7ee297953f96" target="_blank" rel="noopener">FULL BODY <b>FROM $100</b></a>
           <a class="bundle" href="https://vgen.co/jiansketch/service/spicy-surprise-me/472fe4d5-1c19-4e3d-a875-0b23b20c99c7" target="_blank" rel="noopener">SURPRISE ME <b>$80</b></a>
-          <a class="bundle" href="https://vgen.co/jiansketch/service/christmas-pinup/e21e9d90-b8fa-46c7-b77b-8811497ab2ef" target="_blank" rel="noopener" data-until="2026-12-07T05:00:00Z">CHRISTMAS PINUP <b>$65</b></a>
           <a class="bundle" href="https://vgen.co/jiansketch/service/animated-pinup-loop/da199fd5-4bc9-435c-999d-69a5964fe813" target="_blank" rel="noopener">ANIMATED PINUP LOOP <b>FROM $115</b></a>
         </div>
 
@@ -335,7 +318,10 @@
         <div class="tooth__bar"><span class="tooth__note">BY YOU · CLICK A FRAME</span></div>
       </div>
       <div id="fanReel"></div>
-      <p style="margin:16px 0 4px;"><a class="btn" href="art">ENTER THE WALL →</a></p>
+      <nav class="fan-actions" aria-label="Explore">
+        <a class="btn" href="art">ENTER THE WALL →</a>
+        <a class="btn" href="guestbook">SIGN THE GUESTBOOK →</a>
+      </nav>
 
     </div>
 
@@ -344,8 +330,9 @@
       <span><img class="footer__sig" src="assets/img/signature.png" alt=""> jiansketch, 2026</span>
       <span>character design &amp; illustration, New York City.</span>
       <span class="footer__links">
-        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="https://www.patreon.com/jiansketch">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
+        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="stickerclub">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
         <span><em>FOLLOW</em><a href="https://www.youtube.com/@jiansketch">youtube</a><a href="https://www.tiktok.com/@jiansketch">tiktok</a><a href="https://www.instagram.com/jiansketch/">ig</a><a href="https://x.com/jiansketch">x</a><a href="https://bsky.app/profile/jiansketch.com">bsky</a></span>
+        <span><em>EXPLORE</em><a href="animations">animations</a><a href="guestbook">guestbook</a></span>
         <span><em>MORE</em><a href="https://www.patreon.com/jiansketch">patreon</a><a href="https://ko-fi.com/N4N426AHW">ko-fi</a><a href="blog">blog</a><a href="feed.xml">rss</a><a href="privacy">privacy</a></span>
       </span>
     </div>
@@ -360,19 +347,22 @@
   <nav class="dock" aria-label="Quick links">
     <a class="dock--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
     <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS</a>
-    <a class="dock--club" href="https://www.patreon.com/jiansketch" target="_blank" rel="noopener">♥ CLUB</a>
+    <a class="dock--club" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">Sticker Club</a>
   </nav>
 
   <script src="assets/js/sfx.js"></script>
   <script src="data/fanart.js"></script>
-  <script src="assets/js/reel.js"></script>
+  <script src="assets/js/reel.js?v=2026121203"></script>
+  <script src="data/art.js"></script>
+  <script src="data/catalog.js"></script>
   <script src="data/slots.js"></script>
   <script src="assets/js/slots.js"></script>
   <script src="data/club.js"></script>
   <script src="data/youtube.js"></script>
-  <script src="assets/js/live.js"></script>
-  <script src="assets/js/deck.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/live.js?v=2026121203"></script>
+  <script src="assets/js/deck.js?v=2026121203"></script>
   <script src="assets/js/hype.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2026121203"></script>
 </body>
 </html>

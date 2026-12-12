@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUESTBOOK — jiansketch</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <meta name="description" content="Sign the jiansketch guestbook with a public Bluesky post and read notes from other visitors." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="alternate" type="application/rss+xml" title="jiansketch.com" href="feed.xml" />
+  <meta property="og:title" content="GUESTBOOK · jiansketch.com" />
+  <meta property="og:description" content="Leave a note for Jian and read messages from other visitors." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jiansketch.com/guestbook" />
+  <meta property="og:image" content="https://jiansketch.com/assets/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- (Sep 5 2026, Justin: "drop the .html in the url for each page".) Internal links are extensionless — GitHub Pages serves about.html at /about on its own, and the local test server in TOOLS + SCRIPTS does the same fallback. -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/guestbook.css" />
+
+  <script>try{if(localStorage.getItem("jian_dark")==="on")document.documentElement.classList.add("dark")}catch{}</script>
+  <!-- analytics (Oct 7 2026): counts visits and which links people click. Same Google Analytics
+       property as the shop, read by the Post Scheduler's Visitors page. Explained on /privacy. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRPNK1EVQ2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NRPNK1EVQ2");</script>
+  <script defer src="assets/js/clicks.js"></script>
+  <link rel="stylesheet" href="assets/css/jian.css" />
+  <link rel="stylesheet" href="assets/css/channel.css?v=2026121203" />
+</head>
+<body>
+
+
+  <!-- ===================== THE RAIL =====================
+       (Sep 5 2026, Justin: "a reconfiguration of how this site looks
+       structurally ... not using the full layout".) The centred box is
+       gone. Navigation lives in this fixed left rail; everything else is
+       the STAGE to its right, running to the screen edge. Under 1000px the
+       rail is a top bar and main.js's MENU toggle opens the page list.
+       ==================================================== -->
+  <header class="channel-head">
+    <nav class="channel-nav" aria-label="Main">
+      <a class="channel-logo" href="home"><img src="assets/img/logo.png" alt="Jiansketch home" width="130" height="77" /></a>
+      <button type="button" class="nav-btn--menu" aria-controls="channel-menu" aria-expanded="false">MENU ☰</button>
+      <div id="channel-menu">
+        <div class="station-links">
+          <a class="station-link" href="home">Home</a>
+          <a class="station-link" href="art">Art</a>
+          <a class="station-link" href="animations">Animations</a>
+          <a class="station-link" href="stickerclub">Sticker Club</a>
+          <a class="station-link" href="commissions">Commissions</a>
+          <a class="station-link" href="free">Free stuff</a>
+          <a class="station-link" href="about">About</a>
+        </div>
+        <div class="station-tools">
+          <span class="station-motto">[fast food for your eyes]</span>
+          <a class="station-book" href="guestbook">Guestbook</a>
+          <a href="https://vgen.co/jiansketch" class="nav-btn--comms" target="_blank" rel="noopener">Comms open</a>
+          <button type="button" class="nav-btn--sug" aria-pressed="true">Suggestive on</button>
+          <button type="button" class="nav-btn--sound" aria-pressed="true">Sound on</button>
+          <button type="button" class="nav-btn--dark" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch color theme">☾</button>
+        </div>
+      </div>
+      <a class="channel-shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16l1.5 14h-19zM8 10V6a4 4 0 0 1 8 0v4"/></svg> Shop</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        JIAN WAS HERE · YOU WERE HERE · LEAVE A NOTE · SIGN THE GUESTBOOK ·
+        JIAN WAS HERE · YOU WERE HERE · LEAVE A NOTE · SIGN THE GUESTBOOK ·&nbsp;
+      </div>
+    </div>
+    <div class="container guestbook">
+      <div class="tooth">
+        <h1 class="tooth__tab">GUEST<span class="accent">BOOK</span></h1>
+        <div class="tooth__bar"></div>
+      </div>
+
+      <section class="gb-write" aria-labelledby="gb-title">
+        <div class="gb-intro">
+          <h2 id="gb-title">YOU WERE <br />HERE<span>.</span></h2>
+          <p>Which piece got you here? Tell me about it, request a character, or just say hi.</p>
+          <p>Sign with a public Bluesky post. I pick notes to feature here with your handle. Please keep personal details out.</p>
+        </div>
+        <div class="gb-postcard" id="gb-editor" hidden>
+          <div class="gb-line">
+            <label for="gb-note">YOUR NOTE</label>
+            <span id="gb-count">0 / 240</span>
+          </div>
+          <textarea id="gb-note" rows="3" maxlength="240" placeholder="Hey Jian…" aria-describedby="gb-help gb-count" autocomplete="off"></textarea>
+          <p class="gb-signature" id="gb-signature">@jiansketch.com #JianGuestbook</p>
+          <div class="gb-actions">
+            <button type="button" class="btn btn--ink" id="gb-compose" disabled>OPEN BLUESKY ↗</button>
+            <button type="button" class="gb-copy" id="gb-copy" disabled>COPY POST</button>
+          </div>
+          <p id="gb-help">Your draft includes the tags above. You decide when to post on Bluesky.</p>
+          <div id="gb-copy-state" role="status"></div>
+          <textarea aria-label="Full post for copying" id="gb-manual" rows="4" readonly hidden></textarea>
+        </div>
+        <noscript>
+          <p>Include @jiansketch.com and #JianGuestbook in your post to sign.</p>
+          <a class="btn btn--ink" href="https://bsky.app/intent/compose?text=%40jiansketch.com%20%23JianGuestbook" target="_blank" rel="noreferrer">OPEN BLUESKY ↗</a>
+        </noscript>
+      </section>
+
+      <section class="gb-read" aria-labelledby="gb-title-read">
+        <div class="gb-heading">
+          <h2 id="gb-title-read">FEATURED NOTES</h2>
+          <a href="https://bsky.app/search?q=%23JianGuestbook" target="_blank" rel="noreferrer">Search all posts on Bluesky ↗</a>
+        </div>
+        <p id="gb-state" role="status"></p>
+        <div id="gb-list"></div>
+        <button type="button" class="btn" id="gb-more" hidden>OLDER NOTES ↓</button>
+      </section>
+    </div>
+
+  <footer class="footer">
+    <div class="footer__bar">
+      <span><img class="footer__sig" src="assets/img/signature.png" alt=""> jiansketch, 2026</span>
+      <span>character design &amp; illustration, New York City.</span>
+      <span class="footer__links">
+        <span><em>BUY</em><a href="https://jiansketch.bigcartel.com/">shop</a><a href="stickerclub">sticker club</a><a href="https://vgen.co/jiansketch">commissions</a></span>
+        <span><em>FOLLOW</em><a href="https://www.youtube.com/@jiansketch">youtube</a><a href="https://www.tiktok.com/@jiansketch">tiktok</a><a href="https://www.instagram.com/jiansketch/">ig</a><a href="https://x.com/jiansketch">x</a><a href="https://bsky.app/profile/jiansketch.com">bsky</a></span>
+        <span><em>EXPLORE</em><a href="animations">animations</a><a href="guestbook">guestbook</a></span>
+        <span><em>MORE</em><a href="https://www.patreon.com/jiansketch">patreon</a><a href="https://ko-fi.com/N4N426AHW">ko-fi</a><a href="blog">blog</a><a href="feed.xml">rss</a><a href="privacy">privacy</a></span>
+      </span>
+    </div>
+    <div class="barcode-zone">
+      <div class="barcode"></div>
+      <span class="barcode-label">GUESTBOOK / JIANSKETCH</span>
+    </div>
+    <a class="footer__top" href="#">↑ top of page</a>
+  </footer>
+  </main>
+
+  <!-- the phone dock: shop, comms, club — one thumb away on every page (hype.js hides it over the footer) -->
+  <nav class="dock" aria-label="Quick links">
+    <a class="dock--shop" href="https://jiansketch.bigcartel.com/" target="_blank" rel="noopener">SHOP</a>
+    <a href="https://vgen.co/jiansketch" target="_blank" rel="noopener">COMMS</a>
+    <a class="dock--club" href="https://www.patreon.com/checkout/jiansketch?rid=24478264" target="_blank" rel="noopener">Sticker Club</a>
+  </nav>
+
+  <script src="assets/js/sfx.js"></script>
+  <script src="data/slots.js"></script>
+  <script src="assets/js/slots.js"></script>
+  <script src="assets/js/hype.js"></script>
+  <script src="data/club.js"></script>
+  <script src="assets/js/live.js?v=2026121203"></script>
+  <script src="assets/js/main.js?v=2026121203"></script>
+  <script src="assets/js/guestbook.js"></script>
+</body>
+</html>

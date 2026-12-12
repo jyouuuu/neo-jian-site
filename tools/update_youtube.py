@@ -33,7 +33,7 @@ CHANNEL_ID = "UCh4E7OHXh46ZfRDUKqqQewg"          # youtube.com/@jiansketch
 CHANNEL_URL = "https://www.youtube.com/@jiansketch"
 FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=%s" + CHANNEL_ID[2:]
 LISTS = {"videos": "UULF", "shorts": "UUSH"}
-KEEP = 8
+KEEP = 15  # /animations uses both feeds. Home still selects its first four videos.
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 

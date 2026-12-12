@@ -1,0 +1,90 @@
+/* Film-strip viewport reserves its complete height before any thumbnail loads. */
+#fanReel .reel__view {
+  height: 124px;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+#fanReel .reel__track, #fanReel .reel__item { height: 100%; }
+#fanReel .reel__item img { width: 100%; object-fit: contain; }
+#fanReel .reel__item:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: -4px;
+}
+#fanReel .reel__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.reel__controls {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+}
+#fanReel .reel__controls { margin-top: 13px; }
+.reel__controls button {
+  background: #151518;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 3px 3px 0 #fff;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  font: 16px/1 var(--font-shout);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  touch-action: manipulation;
+}
+.reel__controls [data-dir] { font: bold 26px/1 sans-serif; }
+.reel__controls .reel__pause, .reel__controls .reel__close {
+  min-width: 88px;
+  background: var(--yellow);
+  color: #101012;
+}
+.reel__controls button:is(:hover, :focus-visible) {
+  background: white;
+  color: #101012;
+}
+.reel__controls button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.reel__controls button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 white; }
+
+dialog.reelbox:not([open]) { display: none; }
+dialog.reelbox[open] {
+  opacity: 1;
+  pointer-events: auto;
+  margin: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 12px 12px max(env(safe-area-inset-bottom), 16px);
+  gap: 12px;
+  overscroll-behavior: contain;
+}
+dialog.reelbox::backdrop { background: rgba(0, 0, 0, .45); }
+dialog.reelbox img {
+  touch-action: pan-y pinch-zoom;
+  cursor: zoom-out;
+  max-height: min(80vh, calc(100vh - 182px));
+  max-height: min(80dvh, calc(100dvh - 182px));
+  object-fit: contain;
+}
+dialog.reelbox .reelbox__cap {
+  max-width: min(94vw, 680px);
+  font-size: clamp(14px, 3vw, 18px);
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: #101012;
+}
+html:has(dialog.reelbox[open]) { overflow: hidden; }
+@media (max-width: 600px) {
+  #fanReel .reel__view { height: 106px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fanReel .reel__item:hover { transform: none; }
+}

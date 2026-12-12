@@ -36,10 +36,13 @@
 
     // SUGGESTIVE toggle — site-wide SFW switch (persisted)
     const SUG_KEY = "jian_suggestive";
+    let clean = false;
+    try { clean = localStorage.getItem(SUG_KEY) === "off"; } catch {}
     const SFW_API = {
-      isSFW() { return localStorage.getItem(SUG_KEY) === "off"; },
+      isSFW() { return clean; },
       setSFW(v) {
-        localStorage.setItem(SUG_KEY, v ? "off" : "on");
+        clean = v;
+        try { localStorage.setItem(SUG_KEY, v ? "off" : "on"); } catch {}
         applySug();
         document.dispatchEvent(new CustomEvent("jian:sfw", { detail: { sfw: v } }));
       },
@@ -61,18 +64,92 @@
     });
     applySug();
 
+    // The strip scrolls by one screenful and wraps at either end.
+    const strip = document.querySelector(".cast-line");
+    if (strip) {
+      const portraits = [...strip.querySelectorAll("a[data-character]")];
+      function updateCounts() {
+        if (!window.JIAN_ART || !window.JIAN_CATALOG) return;
+        const counts = new Map();
+        for (const piece of window.JIAN_ART) {
+          if (clean && piece.sug) continue;
+          const info = window.JIAN_CATALOG[piece.y + "/" + piece.n];
+          for (const tag of info?.tags || []) counts.set(tag, (counts.get(tag) || 0) + 1);
+        }
+        for (const link of portraits) {
+          const name = link.dataset.character;
+          const n = counts.get(name) || 0;
+          const text = n + (n === 1 ? " piece" : " pieces");
+          link.querySelector("small").textContent = n;
+          link.setAttribute("aria-label", "Browse " + name + " art, " + text);
+          link.title = name + " · " + text;
+        }
+      }
+      updateCounts();
+      document.addEventListener("jian:sfw", updateCounts);
+      strip.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const index = portraits.indexOf(event.target);
+        if (index < 0) return;
+        const next = {ArrowLeft:index - 1, ArrowRight:index + 1, Home:0, End:portraits.length - 1}[event.key];
+        if (typeof next !== "number") return;
+        event.preventDefault();
+        portraits[(next + portraits.length) % portraits.length].focus();
+      });
+      const scrollByPage = direction => {
+        const max = strip.scrollWidth - strip.clientWidth;
+        const start = strip.scrollLeft;
+        const left = direction > 0 && start >= max - 2 ? 0 :
+          direction < 0 && start <= 2 ? max : start + direction * strip.clientWidth;
+        strip.scrollTo({left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+      };
+      document.querySelector(".cast-prev").onclick = () => scrollByPage(-1);
+      document.querySelector(".cast-next").onclick = () => scrollByPage(1);
+    }
+    const artTotal = document.getElementById("art-total");
+    if (artTotal && window.JIAN_ART) artTotal.textContent = window.JIAN_ART.length;
+    const latest = document.getElementById("fresh-pieces");
+    if (latest) {
+      const paint = () => {
+        const list = (window.JIAN_ART || []).filter(p => !p.sug).slice(0, 3);
+        latest.replaceChildren(...list.map(p => {
+          const id = p.y + "/" + p.n;
+          const a = document.createElement("a");
+          a.href = "art#p=" + id;
+          const image = new Image();
+          image.alt = window.JIAN_CATALOG?.[id]?.title || "Piece " + p.n;
+          image.src = p.t;
+          image.width = image.height = 320;
+          a.append(image);
+          return a;
+        }));
+      };
+      paint();
+    }
+
     // mobile hamburger nav
     const menuBtn = document.querySelector(".nav-btn--menu");
-    const navbar = document.querySelector(".navbar");
+    const navbar = document.querySelector(".channel-nav");
     if (menuBtn && navbar) {
       menuBtn.addEventListener("click", () => {
         const open = navbar.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
         menuBtn.textContent = open ? "CLOSE ✕" : "MENU ☰";
         SFX.tick();
       });
-      navbar.querySelectorAll("a.nav-btn").forEach((a) => {
+      document.addEventListener("click", event => {
+        if (navbar.classList.contains("is-open") && !navbar.contains(event.target)) menuBtn.click();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && navbar.classList.contains("is-open")) {
+          menuBtn.click();
+          menuBtn.focus();
+        }
+      });
+      navbar.querySelectorAll("a").forEach((a) => {
         a.addEventListener("click", () => {
           navbar.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
           menuBtn.textContent = "MENU ☰";
         });
       });
@@ -89,12 +166,15 @@
       });
     });
 
-    // dark mode sun/moon switch (persisted; default follows OS, pre-paint in <head>)
+    // dark mode sun/moon switch (persisted; light by default, pre-paint in <head>)
     const darkBtns = document.querySelectorAll(".nav-btn--dark");
     const setDark = (on, save) => {
       document.documentElement.classList.toggle("dark", on);
-      if (save) localStorage.setItem("jian_dark", on ? "on" : "off");
-      darkBtns.forEach((b) => b.setAttribute("aria-checked", on ? "true" : "false"));
+      if (save) try { localStorage.setItem("jian_dark", on ? "on" : "off"); } catch {}
+      darkBtns.forEach(b => {
+        b.setAttribute("aria-checked", String(on));
+        b.textContent = on ? "☀" : "☾";
+      });
     };
     darkBtns.forEach((b) => b.addEventListener("click", () => {
       setDark(!document.documentElement.classList.contains("dark"), true);

@@ -46,6 +46,7 @@
     slides.forEach((s, k) => {
       s.classList.toggle("is-on", k === at);
       s.setAttribute("aria-hidden", k === at ? "false" : "true");
+      s.inert = k !== at;
     });
     const cnt = deck.querySelector("[data-deck-count]");
     if (cnt) cnt.textContent = (at + 1 < 10 ? "0" : "") + (at + 1);
@@ -91,6 +92,8 @@
   deck.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1, true); }
     else if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1, true); }
+    else return;
+    tabs[at].focus({preventScroll:true});
   });
 
   // ---- pause while the reader is ON it ------------------------------------

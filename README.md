@@ -16,16 +16,32 @@ Static site: plain HTML/CSS/JS, no build step, no dependencies. Fast everywhere.
 
 | file        | what it is                                                        |
 | ----------- | ----------------------------------------------------------------- |
-| `index.html`| the red 18+ gate (keep it as it is)                               |
-| `home` | the deck, five doors, the live shop, the club band, the animations, commissions, fanart |
+| `index.html`| the red 18+ gate with a direct shop link                               |
+| `home` | the rotating feature, recent artwork, shop, club, videos, commissions and fanart |
 | `stickerclub` | **THE STICKER CLUB** — the newest pack, the three Patreon tiers, past packs (site 4.0) |
 | `commissions` | the VGen roster, card for card, plus extras and how it works |
 | `art`  | **THE WALL** — the whole archive as interactive musical tiles     |
 | `free` | free books / sketchbooks / icon packs                             |
 | `about`| bio, contact, socials, webring                                    |
 | `blog` | dated posts (linked from the footer since 4.0)                    |
+| `animations` | searchable YouTube videos and Shorts |
+| `guestbook` | public visitor notes curated by Jian |
 
-## Site 4.0: the site reads the real world (Nov 29 2026)
+## Channel layout
+
+The checkerboard fades along the desktop margins. A small checker mark labels the character browser on the home and art pages. Edit `assets/css/channel.css` for the layout. The light and dark modes change reading surfaces while the main feature stays black.
+
+Each portrait opens a character gallery. Edit `CAST` in `tools/stamp_chrome.py` to change the order or face crops. Use a character tag from `data/catalog.js` and a thumbnail without the suggestive flag. Counts update automatically from the catalog and the visitor's content settings. The Filters button reveals the full gallery controls. All art returns to the unfiltered wall.
+
+## Keeping the site current
+
+- **Shop.** The shelf and matching art read live stock and prices in `assets/js/store.js`. Update the four product slugs in `featured` in `assets/js/live.js` when the Best Sellers row changes. Update the US shipping offer in `home.html` and its copy button in `live.js` if the code changes. Check the VGen review count in `commissions.html` when updating services.
+- **Art.** Add titles and tags in `data/catalog.js` using the year and piece number from `data/art.js`. For an exact product match, add its Big Cartel slug in `product`. New tiles still work without a catalog entry. Example links include `/art#p=2026/163`, `/art#tag=Mina` and `/home#shop/sets`.
+- **Club.** The signup deadline rolls over at New York midnight after the last day of the month. Start a Bluesky image post with the month and STICKER CLUB. The scheduled feed job picks it up. The site dates past packs and waits for the current reveal.
+- **Guestbook.** To feature a public Bluesky note that includes #JianGuestbook, reply to it from @jiansketch.com with #signed. Delete the approval reply to remove the note on the next refresh. Visitors choose whether to post. The site stores no visitor messages.
+- **Navigation.** Edit `tools/stamp_chrome.py`, run `python tools/stamp_chrome.py`, then run it with `--check`.
+
+## Earlier changes in site 4.0 (Nov 29 2026)
 
 Justin: "check jiansketch.com, what can be made better, overhaul the site to look better and have more
 usability and more advertisement for other things like the sticker club". Every list that used to be
