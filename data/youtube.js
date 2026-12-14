@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "JhuV3aBV7GI",
+      "title": "Mina Wants to Dress Apollo for Her Fashion Show | Deadlock Animation",
+      "date": "2026-12-13"
+    },
+    {
       "id": "S1Syqb3Q6lA",
       "title": "Ivy Asks Victor What He's Doing After the Ritual | Deadlock Animation",
       "date": "2026-12-10"
@@ -71,14 +76,14 @@ window.JIAN_YT = {
       "id": "gMGw_GbkwC0",
       "title": "My Neighbor Skully",
       "date": "2025-06-07"
-    },
-    {
-      "id": "EUiCmJnMgrs",
-      "title": "How Did I Make Pikmin RAP",
-      "date": "2025-03-05"
     }
   ],
   "shorts": [
+    {
+      "id": "tvCiiuaERCA",
+      "title": "Mina Wants to Dress Apollo for Her Fashion Show | Deadlock Animation",
+      "date": "2026-12-13"
+    },
     {
       "id": "RZE4TR2pGQQ",
       "title": "Ivy Asks Victor What He's Doing After the Ritual | Deadlock Animation",
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "QJkR9zbL4cA",
       "title": "Seven Roasts Mina's Fashion Week Look | Deadlock Animation",
       "date": "2026-11-22"
-    },
-    {
-      "id": "wYxox_cddzg",
-      "title": "Mina",
-      "date": "2026-11-20"
     }
   ]
 };
