@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "8bVXr8KZ1gY",
+      "title": "Mina Tells Infernus His Bar Sucks | Deadlock Animation",
+      "date": "2026-12-16"
+    },
+    {
       "id": "JhuV3aBV7GI",
       "title": "Mina Wants to Dress Apollo for Her Fashion Show | Deadlock Animation",
       "date": "2026-12-13"
@@ -71,14 +76,14 @@ window.JIAN_YT = {
       "id": "ssh5HF2jYJ8",
       "title": "Average Doorman Interaction",
       "date": "2026-05-13"
-    },
-    {
-      "id": "gMGw_GbkwC0",
-      "title": "My Neighbor Skully",
-      "date": "2025-06-07"
     }
   ],
   "shorts": [
+    {
+      "id": "02VebPrwNHM",
+      "title": "Mina Tells Infernus His Bar Sucks | Deadlock Animation",
+      "date": "2026-12-15"
+    },
     {
       "id": "tvCiiuaERCA",
       "title": "Mina Wants to Dress Apollo for Her Fashion Show | Deadlock Animation",
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "i238qMx0xw0",
       "title": "Pocket x Mina",
       "date": "2026-11-24"
-    },
-    {
-      "id": "QJkR9zbL4cA",
-      "title": "Seven Roasts Mina's Fashion Week Look | Deadlock Animation",
-      "date": "2026-11-22"
     }
   ]
 };
