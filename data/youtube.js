@@ -80,6 +80,11 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "jJJ6BquHMkM",
+      "title": "Mina vs Seven, Every Roast | Deadlock Animation",
+      "date": "2026-12-17"
+    },
+    {
       "id": "02VebPrwNHM",
       "title": "Mina Tells Infernus His Bar Sucks | Deadlock Animation",
       "date": "2026-12-15"
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "Ew8CK9-6rMc",
       "title": "Pause to see your Deadlock wife. Who did you get? 👀",
       "date": "2026-11-25"
-    },
-    {
-      "id": "i238qMx0xw0",
-      "title": "Pocket x Mina",
-      "date": "2026-11-24"
     }
   ]
 };
