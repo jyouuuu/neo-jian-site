@@ -80,6 +80,16 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "1rnUhOcbcEg",
+      "title": "Abrams Asks Mina How Old She Really Is | Deadlock Animation",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "AFWPxPWZe9Q",
+      "title": "Pause to see your Deadlock wife for Christmas. Who did you get? 👀",
+      "date": "2026-12-18"
+    },
+    {
       "id": "jJJ6BquHMkM",
       "title": "Mina vs Seven, Every Roast | Deadlock Animation",
       "date": "2026-12-17"
@@ -143,16 +153,6 @@ window.JIAN_YT = {
       "id": "4IAgLGmeNSk",
       "title": "Venator Puts Mina in Her Place | Deadlock Animation",
       "date": "2026-11-27"
-    },
-    {
-      "id": "cOJZVy9v_Yo",
-      "title": "Draft your Deadlock team. Who are you taking? 👀",
-      "date": "2026-11-26"
-    },
-    {
-      "id": "Ew8CK9-6rMc",
-      "title": "Pause to see your Deadlock wife. Who did you get? 👀",
-      "date": "2026-11-25"
     }
   ]
 };
