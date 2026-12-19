@@ -2,6 +2,17 @@
 window.JIAN_CLUB = {
   "packs": [
     {
+      "ym": "2026-12",
+      "month": "DECEMBER 2026",
+      "line": "2 holo stickers (Santa Mina + Santa Silver) + 1 Violet Christmas postcard",
+      "img": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vccm47t7uma2b2xsjvnoo5wa/bafkreia3ezicole727rtlaa3tdpglpldxofbnhqte3ioausdkb3aqcbzz4",
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vccm47t7uma2b2xsjvnoo5wa/bafkreia3ezicole727rtlaa3tdpglpldxofbnhqte3ioausdkb3aqcbzz4",
+      "w": 1440,
+      "h": 1800,
+      "post": "https://bsky.app/profile/jiansketch.com/post/3n4zyoq3jsy2n",
+      "sug": 1
+    },
+    {
       "ym": "2026-11",
       "month": "NOVEMBER 2026",
       "line": "2 stickers (1 holo) + 1 Mina bride postcard",
