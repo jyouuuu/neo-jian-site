@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "e1ZE0SzxiIE",
+      "title": "Mina vs Seven, Every Roast | Deadlock Animation Compilation Vol 2",
+      "date": "2026-12-20"
+    },
+    {
       "id": "8bVXr8KZ1gY",
       "title": "Mina Tells Infernus His Bar Sucks | Deadlock Animation",
       "date": "2026-12-16"
@@ -71,14 +76,14 @@ window.JIAN_YT = {
       "id": "bb67_6vkgMg",
       "title": "Pocket x Mina | Deadlock Animation",
       "date": "2026-11-19"
-    },
-    {
-      "id": "ssh5HF2jYJ8",
-      "title": "Average Doorman Interaction",
-      "date": "2026-05-13"
     }
   ],
   "shorts": [
+    {
+      "id": "Vf2yBxBc-NQ",
+      "title": "Mina vs Infernus, Every Roast | Deadlock Animation",
+      "date": "2026-12-20"
+    },
     {
       "id": "1rnUhOcbcEg",
       "title": "Abrams Asks Mina How Old She Really Is | Deadlock Animation",
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "M_rtYtojv6c",
       "title": "Infernus Roasts Mina's Fake ID",
       "date": "2026-11-29"
-    },
-    {
-      "id": "4IAgLGmeNSk",
-      "title": "Venator Puts Mina in Her Place | Deadlock Animation",
-      "date": "2026-11-27"
     }
   ]
 };
