@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "EsUXoyATxmU",
+      "title": "Abrams Asks Mina How Old She Really Is | Deadlock Animation",
+      "date": "2026-12-21"
+    },
+    {
       "id": "e1ZE0SzxiIE",
       "title": "Mina vs Seven, Every Roast | Deadlock Animation Compilation Vol 2",
       "date": "2026-12-20"
@@ -71,14 +76,14 @@ window.JIAN_YT = {
       "id": "FlpjsT2yJ7c",
       "title": "Mina x Seven | Deadlock Animation",
       "date": "2026-11-20"
-    },
-    {
-      "id": "bb67_6vkgMg",
-      "title": "Pocket x Mina | Deadlock Animation",
-      "date": "2026-11-19"
     }
   ],
   "shorts": [
+    {
+      "id": "yccFcLh3PhA",
+      "title": "Mina vs Pocket, Every Fight | Deadlock Animation",
+      "date": "2026-12-22"
+    },
     {
       "id": "Vf2yBxBc-NQ",
       "title": "Mina vs Infernus, Every Roast | Deadlock Animation",
@@ -147,11 +152,6 @@ window.JIAN_YT = {
     {
       "id": "4LcCYW8SvSg",
       "title": "Pocket Calls Mina Out | Deadlock Animation",
-      "date": "2026-11-29"
-    },
-    {
-      "id": "M_rtYtojv6c",
-      "title": "Infernus Roasts Mina's Fake ID",
       "date": "2026-11-29"
     }
   ]
