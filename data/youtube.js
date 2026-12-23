@@ -80,6 +80,11 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "tQewOOOeS5M",
+      "title": "Mina Can't Stand The Doorman | Deadlock Animation",
+      "date": "2026-12-23"
+    },
+    {
       "id": "yccFcLh3PhA",
       "title": "Mina vs Pocket, Every Fight | Deadlock Animation",
       "date": "2026-12-22"
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "b-EomENY-Ik",
       "title": "Mina Roasts Dynamo's Teacher Pay",
       "date": "2026-12-02"
-    },
-    {
-      "id": "4LcCYW8SvSg",
-      "title": "Pocket Calls Mina Out | Deadlock Animation",
-      "date": "2026-11-29"
     }
   ]
 };
