@@ -80,6 +80,11 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "34FqU6W8INI",
+      "title": "Mina Roasts Victor's Stitches | Deadlock Animation",
+      "date": "2026-12-24"
+    },
+    {
       "id": "tQewOOOeS5M",
       "title": "Mina Can't Stand The Doorman | Deadlock Animation",
       "date": "2026-12-23"
@@ -147,11 +152,6 @@ window.JIAN_YT = {
     {
       "id": "iRt7bcGoo9Y",
       "title": "Mina Hates Drifter's Coat | Deadlock Animation",
-      "date": "2026-12-02"
-    },
-    {
-      "id": "b-EomENY-Ik",
-      "title": "Mina Roasts Dynamo's Teacher Pay",
       "date": "2026-12-02"
     }
   ]
