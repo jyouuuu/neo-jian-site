@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "-9LYrheFhQg",
+      "title": "Mina Roasts Victor's Stitches | Deadlock Animation",
+      "date": "2026-12-25"
+    },
+    {
       "id": "EsUXoyATxmU",
       "title": "Abrams Asks Mina How Old She Really Is | Deadlock Animation",
       "date": "2026-12-21"
@@ -71,11 +76,6 @@ window.JIAN_YT = {
       "id": "UcwjG5Pc52E",
       "title": "Lash x Viscous | Deadlock Animation",
       "date": "2026-11-21"
-    },
-    {
-      "id": "FlpjsT2yJ7c",
-      "title": "Mina x Seven | Deadlock Animation",
-      "date": "2026-11-20"
     }
   ],
   "shorts": [
