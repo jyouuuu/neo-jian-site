@@ -3,11 +3,6 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
-      "id": "xjmbWedAN3w",
-      "title": "Mina Begs Seven to Put On Real Pants | Deadlock Animation",
-      "date": "2026-12-26"
-    },
-    {
       "id": "-9LYrheFhQg",
       "title": "Mina Roasts Victor's Stitches | Deadlock Animation",
       "date": "2026-12-25"
@@ -76,9 +71,19 @@ window.JIAN_YT = {
       "id": "pj8nonMvfB0",
       "title": "Seven Roasts Mina's Fashion Week Look | Deadlock Animation",
       "date": "2026-11-22"
+    },
+    {
+      "id": "UcwjG5Pc52E",
+      "title": "Lash x Viscous | Deadlock Animation",
+      "date": "2026-11-21"
     }
   ],
   "shorts": [
+    {
+      "id": "xjmbWedAN3w",
+      "title": "Mina Begs Seven to Put On Real Pants | Deadlock Animation",
+      "date": "2026-12-26"
+    },
     {
       "id": "34FqU6W8INI",
       "title": "Mina Roasts Victor's Stitches | Deadlock Animation",
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "0GhODzF0FSI",
       "title": "Infernus Busts Mina's Fake ID | Deadlock Animation",
       "date": "2026-12-03"
-    },
-    {
-      "id": "iRt7bcGoo9Y",
-      "title": "Mina Hates Drifter's Coat | Deadlock Animation",
-      "date": "2026-12-02"
     }
   ]
 };
