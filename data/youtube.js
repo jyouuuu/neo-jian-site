@@ -80,6 +80,11 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "VbcZSnzFcgU",
+      "title": "Mina Is Too Rich for Wraith | Deadlock Animation",
+      "date": "2026-12-27"
+    },
+    {
       "id": "xjmbWedAN3w",
       "title": "Mina Begs Seven to Put On Real Pants | Deadlock Animation",
       "date": "2026-12-26"
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "IuUgXG0CnkQ",
       "title": "Calico Reminds Mina of Last Year's Fashion Week | Deadlock Animation",
       "date": "2026-12-05"
-    },
-    {
-      "id": "0GhODzF0FSI",
-      "title": "Infernus Busts Mina's Fake ID | Deadlock Animation",
-      "date": "2026-12-03"
     }
   ]
 };
