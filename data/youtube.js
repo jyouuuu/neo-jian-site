@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "qxmmpnw7mVE",
+      "title": "Billy Roasts Mina for Being Spoiled | Deadlock Animation",
+      "date": "2026-12-29"
+    },
+    {
       "id": "efdIfeZKvGE",
       "title": "Mina Is Too Rich for Wraith | Deadlock Animation",
       "date": "2026-12-27"
@@ -71,14 +76,14 @@ window.JIAN_YT = {
       "id": "OTqXzOtgbO4",
       "title": "Venator Puts Mina in Her Place | Deadlock Animation",
       "date": "2026-11-27"
-    },
-    {
-      "id": "pj8nonMvfB0",
-      "title": "Seven Roasts Mina's Fashion Week Look | Deadlock Animation",
-      "date": "2026-11-22"
     }
   ],
   "shorts": [
+    {
+      "id": "w4WtvC6enMI",
+      "title": "Billy Roasts Mina for Being Spoiled | Deadlock Animation",
+      "date": "2026-12-29"
+    },
     {
       "id": "VbcZSnzFcgU",
       "title": "Mina Is Too Rich for Wraith | Deadlock Animation",
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "gzZRnfiUm8E",
       "title": "Mina Roasts Bebop's Scrapyard Job",
       "date": "2026-12-07"
-    },
-    {
-      "id": "IuUgXG0CnkQ",
-      "title": "Calico Reminds Mina of Last Year's Fashion Week | Deadlock Animation",
-      "date": "2026-12-05"
     }
   ]
 };
