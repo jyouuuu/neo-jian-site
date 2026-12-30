@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "m6abDPIHdSA",
+      "title": "Mina vs Infernus, Every Roast | Deadlock Animation Compilation Vol 3",
+      "date": "2026-12-30"
+    },
+    {
       "id": "qxmmpnw7mVE",
       "title": "Billy Roasts Mina for Being Spoiled | Deadlock Animation",
       "date": "2026-12-29"
@@ -71,14 +76,14 @@ window.JIAN_YT = {
       "id": "zOlaRO-992U",
       "title": "Pocket Calls Mina Out | Deadlock Animation",
       "date": "2026-11-30"
-    },
-    {
-      "id": "OTqXzOtgbO4",
-      "title": "Venator Puts Mina in Her Place | Deadlock Animation",
-      "date": "2026-11-27"
     }
   ],
   "shorts": [
+    {
+      "id": "Krwxc3AM360",
+      "title": "Drifter Wants Celeste's Unicorn Blood | Deadlock Animation",
+      "date": "2026-12-30"
+    },
     {
       "id": "w4WtvC6enMI",
       "title": "Billy Roasts Mina for Being Spoiled | Deadlock Animation",
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "0SPVFarRz9A",
       "title": "Mina Calls Seven the Loser Who Got Executed | Deadlock Animation",
       "date": "2026-12-09"
-    },
-    {
-      "id": "gzZRnfiUm8E",
-      "title": "Mina Roasts Bebop's Scrapyard Job",
-      "date": "2026-12-07"
     }
   ]
 };
