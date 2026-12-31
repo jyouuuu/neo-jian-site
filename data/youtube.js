@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "_ES6Lfu1lZQ",
+      "title": "Drifter Wants Celeste's Unicorn Blood | Deadlock Animation",
+      "date": "2026-12-31"
+    },
+    {
       "id": "m6abDPIHdSA",
       "title": "Mina vs Infernus, Every Roast | Deadlock Animation Compilation Vol 3",
       "date": "2026-12-30"
@@ -71,14 +76,14 @@ window.JIAN_YT = {
       "id": "fAwz2x6llmI",
       "title": "Mina Hates Drifter's Coat | Deadlock Animation",
       "date": "2026-12-02"
-    },
-    {
-      "id": "zOlaRO-992U",
-      "title": "Pocket Calls Mina Out | Deadlock Animation",
-      "date": "2026-11-30"
     }
   ],
   "shorts": [
+    {
+      "id": "EI65QTLXhN0",
+      "title": "The Shopkeeper Calls Mina a Bad Person | Deadlock Animation",
+      "date": "2026-12-31"
+    },
     {
       "id": "Krwxc3AM360",
       "title": "Drifter Wants Celeste's Unicorn Blood | Deadlock Animation",
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "RZE4TR2pGQQ",
       "title": "Ivy Asks Victor What He's Doing After the Ritual | Deadlock Animation",
       "date": "2026-12-10"
-    },
-    {
-      "id": "0SPVFarRz9A",
-      "title": "Mina Calls Seven the Loser Who Got Executed | Deadlock Animation",
-      "date": "2026-12-09"
     }
   ]
 };
