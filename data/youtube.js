@@ -80,6 +80,11 @@ window.JIAN_YT = {
   ],
   "shorts": [
     {
+      "id": "MY7ZfDGnG5g",
+      "title": "Mina Tells the Team to Ignore Pocket | Deadlock Animation",
+      "date": "2027-01-01"
+    },
+    {
       "id": "EI65QTLXhN0",
       "title": "The Shopkeeper Calls Mina a Bad Person | Deadlock Animation",
       "date": "2026-12-31"
@@ -148,11 +153,6 @@ window.JIAN_YT = {
       "id": "tvCiiuaERCA",
       "title": "Mina Wants to Dress Apollo for Her Fashion Show | Deadlock Animation",
       "date": "2026-12-13"
-    },
-    {
-      "id": "RZE4TR2pGQQ",
-      "title": "Ivy Asks Victor What He's Doing After the Ritual | Deadlock Animation",
-      "date": "2026-12-10"
     }
   ]
 };
