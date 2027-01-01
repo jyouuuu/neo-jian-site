@@ -3,6 +3,11 @@ window.JIAN_YT = {
   "channel": "https://www.youtube.com/@jiansketch",
   "videos": [
     {
+      "id": "CyIcBB3KZBc",
+      "title": "The Shopkeeper Calls Mina a Bad Person | Deadlock Animation",
+      "date": "2026-12-31"
+    },
+    {
       "id": "_ES6Lfu1lZQ",
       "title": "Drifter Wants Celeste's Unicorn Blood | Deadlock Animation",
       "date": "2026-12-31"
@@ -71,11 +76,6 @@ window.JIAN_YT = {
       "id": "XXMw1St50kw",
       "title": "Infernus Busts Mina's Fake ID | Deadlock Animation",
       "date": "2026-12-03"
-    },
-    {
-      "id": "fAwz2x6llmI",
-      "title": "Mina Hates Drifter's Coat | Deadlock Animation",
-      "date": "2026-12-02"
     }
   ],
   "shorts": [
